@@ -194,68 +194,73 @@ const Home = () => {
 
         {/* Content */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-auto py-8">
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, ease: 'easeOut' }}
-            className="max-w-2xl"
-          >
+          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#b81d24] text-white rounded-sm text-[10px] font-bold uppercase tracking-widest mb-6"
+              initial={{ opacity: 0, x: -40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.9, ease: 'easeOut' }}
+              className="max-w-2xl"
             >
-              <span className="font-serif italic font-bold">H</span> GENUINE HONDA PARTS SPECIALIST
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#b81d24] text-white rounded-sm text-[10px] font-bold uppercase tracking-widest mb-6"
+              >
+                <span className="font-serif italic font-bold">H</span> GENUINE HONDA PARTS SPECIALIST
+              </motion.div>
+
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.08] mb-5 text-white tracking-tight">
+                Genuine Parts.<br />
+                <span className="text-[#e32636]">Perfect Fit.</span><br />
+                Honda Performance.
+              </h1>
+
+              <p className="text-base md:text-lg text-gray-300 mb-8 leading-relaxed font-light max-w-lg">
+                Original Honda, BMW &amp; Mercedes auto spare parts in Mumbai — engineered for durability, reliability, and peak performance since 1980.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link
+                  to="/categories"
+                  className="bg-[#cc0000] hover:bg-[#aa0000] text-white px-8 py-4 rounded-md font-bold flex items-center justify-center transition-all"
+                >
+                  Explore Parts Catalog <ArrowRight size={20} className="ml-2" />
+                </Link>
+                <Link
+                  to="/quote"
+                  className="bg-transparent hover:bg-white/10 text-white border border-white/40 px-8 py-4 rounded-md font-bold flex items-center justify-center transition-all"
+                >
+                  Request a Quote
+                </Link>
+              </div>
             </motion.div>
 
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.08] mb-5 text-white tracking-tight">
-              Genuine Parts.<br />
-              <span className="text-[#e32636]">Perfect Fit.</span><br />
-              Honda Performance.
-            </h1>
-
-            <p className="text-base md:text-lg text-gray-300 mb-7 leading-relaxed font-light max-w-lg">
-              Original Honda, BMW &amp; Mercedes auto spare parts in Mumbai — engineered for durability, reliability, and peak performance since 1980.
-            </p>
-
-            {/* Sleek Glassmorphic Part Search Bar */}
-            <form
+            {/* Curved Glassmorphic Part Search Bar (Top-Right on Desktop) */}
+            <motion.form
+              initial={{ opacity: 0, y: -15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
               onSubmit={handleHeroSearch}
-              className="flex items-center bg-white/10 backdrop-blur-md border border-white/20 focus-within:border-white/50 rounded-xl p-1.5 mb-6 max-w-lg transition-colors"
+              className="w-full lg:w-[420px] lg:mt-1 shrink-0 flex items-center bg-black/55 backdrop-blur-md border border-white/25 focus-within:border-white/60 rounded-full p-1.5 shadow-2xl transition-colors"
             >
-              <Search size={18} className="text-gray-300 ml-3 mr-2.5 shrink-0" />
+              <Search size={18} className="text-gray-300 ml-4 mr-2.5 shrink-0" />
               <input
                 type="text"
                 value={heroQuery}
                 onChange={(e) => setHeroQuery(e.target.value)}
-                placeholder="Search part or car (e.g. City brake pads, CVT belt)..."
+                placeholder="Search part or car (e.g. City brake pads)..."
                 aria-label="Search spare parts or car model"
                 className="w-full bg-transparent text-white placeholder-gray-300/80 text-sm py-2 pr-3 focus:outline-none"
               />
               <button
                 type="submit"
-                className="bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-lg font-semibold text-xs uppercase tracking-wider whitespace-nowrap transition-colors"
+                className="bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-colors"
               >
                 Search
               </button>
-            </form>
-
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                to="/categories"
-                className="bg-[#cc0000] hover:bg-[#aa0000] text-white px-8 py-4 rounded-md font-bold flex items-center justify-center transition-all"
-              >
-                Explore Parts Catalog <ArrowRight size={20} className="ml-2" />
-              </Link>
-              <Link
-                to="/quote"
-                className="bg-transparent hover:bg-white/10 text-white border border-white/40 px-8 py-4 rounded-md font-bold flex items-center justify-center transition-all"
-              >
-                Request a Quote
-              </Link>
-            </div>
-          </motion.div>
+            </motion.form>
+          </div>
         </div>
 
         {/* Bottom Stats Bar (flex flow — never overlaps buttons) */}
