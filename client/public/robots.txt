@@ -1,3 +1,25 @@
+# robots.txt for Beena Auto Accessories
+# https://www.robotstxt.org/robotstxt.html
+
+# Allow all well-behaved crawlers to index the full site
 User-agent: *
 Allow: /
+Allow: /about
+Allow: /categories
+Allow: /models
+Allow: /products
+Allow: /quote
+Allow: /contact
+
+# Block backend API routes from being indexed
 Disallow: /api/
+
+# Block common sensitive paths
+Disallow: /admin/
+Disallow: /private/
+Disallow: /.env
+Disallow: /.git/
+Disallow: /node_modules/
+
+# Point crawlers to the sitemap
+Sitemap: https://beena-auto.vercel.app/sitemap.xml
