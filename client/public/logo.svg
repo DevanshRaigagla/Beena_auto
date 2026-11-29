@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" width="220" height="60">
+  <defs>
+    <!-- Gradient for the ring -->
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#CC0000;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8B0000;stop-opacity:1" />
+    </linearGradient>
+    <!-- Gold accent gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4AF37;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#B8962E;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- === MONOGRAM RING === -->
+  <!-- Outer ring -->
+  <circle cx="30" cy="30" r="27" fill="none" stroke="url(#ringGrad)" stroke-width="2.5"/>
+  <!-- Inner ring (double-ring luxury effect) -->
+  <circle cx="30" cy="30" r="23" fill="none" stroke="url(#ringGrad)" stroke-width="0.8" opacity="0.6"/>
+  <!-- Gold tick marks at 12, 3, 6, 9 o'clock -->
+  <circle cx="30" cy="4"  r="1.4" fill="url(#goldGrad)"/>
+  <circle cx="30" cy="56" r="1.4" fill="url(#goldGrad)"/>
+  <circle cx="4"  cy="30" r="1.4" fill="url(#goldGrad)"/>
+  <circle cx="56" cy="30" r="1.4" fill="url(#goldGrad)"/>
+
+  <!-- Inner filled circle (dark background for monogram) -->
+  <circle cx="30" cy="30" r="21" fill="#0F172A"/>
+
+  <!-- BA Monogram -->
+  <!-- B letter -->
+  <text x="20" y="37" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700"
+        fill="#CC0000" text-anchor="middle" letter-spacing="-1">B</text>
+  <!-- A letter -->
+  <text x="39" y="37" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700"
+        fill="white" text-anchor="middle" letter-spacing="-1">A</text>
+
+  <!-- === WORDMARK === -->
+  <!-- BEENA AUTO -->
+  <text x="68" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700"
+        fill="#0F172A" letter-spacing="1.5">BEENA AUTO</text>
+  <!-- Thin gold divider line -->
+  <line x1="68" y1="32" x2="210" y2="32" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.8"/>
+  <!-- ACCESSORIES subtext -->
+  <text x="68" y="44" font-family="'Trebuchet MS', Arial, sans-serif" font-size="8.5" font-weight="400"
+        fill="#CC0000" letter-spacing="4">ACCESSORIES</text>
+  <!-- Est. year -->
+  <text x="210" y="44" font-family="Georgia, serif" font-size="7" fill="#888"
+        text-anchor="end" letter-spacing="1">EST. 1980</text>
+</svg>
