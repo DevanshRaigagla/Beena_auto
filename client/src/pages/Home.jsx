@@ -101,18 +101,30 @@ const HOME_SEO = {
 };
 
 const MODELS = [
-  { brand: 'Honda', name: 'Honda City', type: 'Premium Sedan', img: '/images/honda-city-gen.png' },
-  { brand: 'Honda', name: 'Honda Amaze', type: 'Compact Sedan', img: '/images/honda-amaze.png' },
-  { brand: 'Honda', name: 'Honda Civic', type: 'Sport Sedan', img: '/images/honda-civic.png' },
-  { brand: 'Honda', name: 'Honda Jazz', type: 'Premium Hatchback', img: '/images/honda-jazz.png' },
-  { brand: 'Honda', name: 'Honda CR-V', type: 'Premium SUV', img: '/images/honda-crv.png' },
-  { brand: 'Honda', name: 'Honda Elevate', type: 'Compact SUV', img: '/images/honda-elevate.png' },
-  { brand: 'BMW', name: 'BMW 3 Series', type: 'Luxury Sedan', img: '/images/3series.png' },
-  { brand: 'BMW', name: 'BMW X5', type: 'Luxury SUV', img: 'https://images.unsplash.com/photo-1608660601449-cd0586e92b3a?auto=format&fit=crop&w=800&q=80' },
-  { brand: 'BMW', name: 'BMW 5 Series', type: 'Executive Sedan', img: 'https://images.unsplash.com/photo-1556800572-1b8aeef2c54f?auto=format&fit=crop&w=800&q=80' },
-  { brand: 'Mercedes', name: 'Mercedes C-Class', type: 'Luxury Sedan', img: '/images/c-class.png' },
-  { brand: 'Mercedes', name: 'Mercedes E-Class', type: 'Executive Sedan', img: '/images/E-class.png' },
-  { brand: 'Mercedes', name: 'Mercedes GLE', type: 'Luxury SUV', img: '/images/GLE.png' },
+  { id: 'honda-city', brand: 'Honda', name: 'Honda City', type: 'Premium Sedan', img: '/images/honda-city-gen.png' },
+  { id: 'honda-amaze', brand: 'Honda', name: 'Honda Amaze', type: 'Compact Sedan', img: '/images/honda-amaze.png' },
+  { id: 'honda-civic', brand: 'Honda', name: 'Honda Civic', type: 'Sport Sedan', img: '/images/honda-civic.png' },
+  { id: 'honda-jazz', brand: 'Honda', name: 'Honda Jazz', type: 'Premium Hatchback', img: '/images/honda-jazz.png' },
+  { id: 'honda-cr-v', brand: 'Honda', name: 'Honda CR-V', type: 'Premium SUV', img: '/images/honda-crv.png' },
+  { id: 'honda-elevate', brand: 'Honda', name: 'Honda Elevate', type: 'Compact SUV', img: '/images/honda-elevate.png' },
+  { id: 'bmw-3', brand: 'BMW', name: 'BMW 3 Series', type: 'Luxury Sedan', img: '/images/3series.png' },
+  { id: 'bmw-x5', brand: 'BMW', name: 'BMW X5', type: 'Luxury SUV', img: 'https://images.unsplash.com/photo-1608660601449-cd0586e92b3a?auto=format&fit=crop&w=800&q=80' },
+  { id: 'bmw-5', brand: 'BMW', name: 'BMW 5 Series', type: 'Executive Sedan', img: 'https://images.unsplash.com/photo-1556800572-1b8aeef2c54f?auto=format&fit=crop&w=800&q=80' },
+  { id: 'mercedes-c', brand: 'Mercedes', name: 'Mercedes C-Class', type: 'Luxury Sedan', img: '/images/c-class.png' },
+  { id: 'mercedes-e', brand: 'Mercedes', name: 'Mercedes E-Class', type: 'Executive Sedan', img: '/images/E-class.png' },
+  { id: 'mercedes-gle', brand: 'Mercedes', name: 'Mercedes GLE', type: 'Luxury SUV', img: '/images/GLE.png' },
+];
+
+const HOME_CATEGORIES = [
+  { name: 'Engine Parts', slug: 'engine-parts' },
+  { name: 'Brake Parts', slug: 'brake-parts' },
+  { name: 'Suspension Parts', slug: 'suspension-parts' },
+  { name: 'Steering Parts', slug: 'steering-parts' },
+  { name: 'Transmission', slug: 'transmission' },
+  { name: 'Filters', slug: 'filters' },
+  { name: 'Cooling System', slug: 'cooling-system' },
+  { name: 'Electrical Parts', slug: 'electrical-parts' },
+  { name: 'Body Parts', slug: 'body-parts' },
 ];
 
 const fadeUp = { hidden: { opacity: 0, y: 30 }, show: (i) => ({ opacity: 1, y: 0, transition: { delay: i * 0.12, duration: 0.6 } }) };
@@ -256,7 +268,8 @@ const Home = () => {
                 <div className="h-44 overflow-hidden relative bg-gray-50 flex items-center justify-center">
                   <img
                     src={model.img}
-                    alt={model.name}
+                    alt={`${model.name} genuine spare parts`}
+                    loading="lazy"
                     className={`w-full h-full group-hover:scale-105 transition-transform duration-700 ${model.brand === 'Honda' ? 'object-contain p-3' : 'object-cover'}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
@@ -267,7 +280,7 @@ const Home = () => {
                 <div className="p-5">
                   <h3 className="text-base font-bold text-secondary mb-4">{model.name}</h3>
                   <Link
-                    to={`/models/${model.name.toLowerCase().replace(/ /g, '-')}`}
+                    to={`/models/${model.id}`}
                     className="w-full block text-center py-2.5 bg-secondary text-white text-xs font-bold rounded-xl hover:bg-primary transition-all duration-300"
                   >
                     View Compatible Parts →
@@ -275,6 +288,36 @@ const Home = () => {
                 </div>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── SPARE PARTS CATEGORIES (CRAWLABLE LINKS) ────────────────────── */}
+      <section className="py-16 bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <p className="text-primary font-bold text-xs uppercase tracking-[0.2em] mb-2">Shop By Category</p>
+            <h2 className="text-3xl font-bold text-secondary mb-3">Genuine Honda, BMW &amp; Mercedes Spare Parts in Mumbai</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto font-light text-sm">
+              Supplying workshops and car owners from 428 Lamington Road, Opera House, Mumbai since 1980.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {HOME_CATEGORIES.map((cat) => (
+              <Link
+                key={cat.slug}
+                to={`/products?category=${cat.slug}`}
+                className="p-4 rounded-2xl bg-gray-50 border border-gray-100 hover:border-primary hover:bg-primary/5 transition-all text-center font-semibold text-sm text-secondary"
+              >
+                {cat.name}
+              </Link>
+            ))}
+            <Link
+              to="/products"
+              className="p-4 rounded-2xl bg-secondary text-white hover:bg-primary transition-all text-center font-bold text-sm"
+            >
+              View All 100+ Parts →
+            </Link>
           </div>
         </div>
       </section>

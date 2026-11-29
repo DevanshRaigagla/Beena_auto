@@ -9,7 +9,7 @@ const MODELS_SEO = {
   description:
     'Find genuine spare parts for Honda City, Amaze, Civic, Jazz, WR-V, CR-V, Elevate, BR-V, BMW 3 Series, X5, 5 Series, Mercedes C-Class, E-Class & GLE. OEM quality parts at Beena Auto Accessories Mumbai.',
   keywords:
-    'Honda City spare parts, Honda Amaze spare parts, Honda Civic spare parts, Honda Jazz spare parts, Honda WR-V spare parts, Honda CR-V spare parts, Honda Elevate spare parts, Honda BR-V spare parts, BMW 3 Series spare parts, BMW X5 spare parts, BMW 5 Series spare parts, Mercedes C-Class spare parts, Mercedes E-Class spare parts, Mercedes GLE spare parts, genuine parts for Honda models, OEM parts BMW Mumbai, Mercedes parts dealer Mumbai, compatible Honda parts by model',
+    'Honda City spare parts, Honda Amaze spare parts, Honda Civic spare parts, Honda Jazz spare parts, Honda WR-V spare parts, Honda CR-V spare parts, Honda Elevate spare parts, Honda BR-V spare parts, Honda i-VTEC spare parts, Honda i-DTEC parts, BMW 3 Series spare parts, BMW X5 spare parts, BMW 5 Series spare parts, BMW spare parts Opera House Mumbai, Mercedes C-Class spare parts, Mercedes E-Class spare parts, Mercedes GLE spare parts, Mercedes spare parts Opera House Mumbai, 4 wheeler spare parts Lamington Road, car spare parts wholesale Mumbai, genuine parts for Honda models, OEM parts BMW Mumbai, Mercedes parts dealer Mumbai, compatible Honda parts by model',
   canonical: '/models',
   schema: {
     '@context': 'https://schema.org',

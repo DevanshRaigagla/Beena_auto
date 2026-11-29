@@ -9,7 +9,7 @@ const CATEGORIES_SEO = {
   description:
     'Browse 9 genuine spare parts categories: Engine Parts, Brake Parts, Suspension, Steering, Transmission, Filters, Cooling System, Electrical & Body Parts. Available for Honda, BMW & Mercedes models in Mumbai.',
   keywords:
-    'Honda engine parts Mumbai, Honda brake pads Mumbai, Honda suspension parts, Honda steering parts, Honda transmission parts, Honda CVT belt, Honda oil filter, Honda air filter, Honda cabin filter, Honda cooling system, Honda electrical parts, BMW engine oil filter, BMW brake pads, BMW shock absorber, Mercedes brake pads, Mercedes cabin filter, AirMatic suspension, genuine spare parts categories, OEM auto parts India, spare parts catalog Mumbai',
+    'Honda engine parts Mumbai, Honda i-VTEC engine parts, Honda i-DTEC diesel spare parts, Honda brake pads Mumbai, Honda suspension parts, Honda steering parts, Honda transmission parts, Honda CVT belt, Honda oil filter, Honda air filter, Honda cabin filter, Honda cooling system, Honda electrical parts, BMW engine oil filter, BMW brake pads, BMW shock absorber, BMW spare parts Opera House Mumbai, Mercedes brake pads, Mercedes cabin filter, AirMatic suspension, Mercedes spare parts Opera House Mumbai, 4 wheeler spare parts Lamington Road, car spare parts wholesale Mumbai, genuine spare parts categories, OEM auto parts India, spare parts catalog Mumbai',
   canonical: '/categories',
   schema: {
     '@context': 'https://schema.org',
