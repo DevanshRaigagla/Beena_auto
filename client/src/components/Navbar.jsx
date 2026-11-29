@@ -38,14 +38,30 @@ const Navbar = () => {
         <div className="flex justify-between h-20 items-center">
 
           {/* Logo */}
-          <Link to="/" className="flex-shrink-0 flex items-center">
+          <Link to="/" className="flex-shrink-0 flex items-center gap-3 group">
             <img
-              src="/logo.svg"
+              src={solidBg ? '/logo-mark.png' : '/logo-mark-dark.png'}
               alt="Beena Auto Accessories"
-              className={`h-11 w-auto transition-all duration-300 ${solidBg ? '' : 'brightness-0 invert'}`}
-              width="220"
+              className="h-11 w-11 object-contain transition-transform duration-300 group-hover:scale-105"
+              width="44"
               height="44"
             />
+            <div className="flex flex-col leading-none">
+              <span
+                className={`text-lg font-extrabold tracking-[0.14em] uppercase transition-colors ${
+                  solidBg ? 'text-slate-900' : 'text-white'
+                }`}
+              >
+                Beena Auto
+              </span>
+              <span
+                className={`text-[10px] font-semibold tracking-[0.28em] uppercase mt-1 transition-colors ${
+                  solidBg ? 'text-primary' : 'text-red-500'
+                }`}
+              >
+                Accessories
+              </span>
+            </div>
           </Link>
 
           {/* Desktop links */}
