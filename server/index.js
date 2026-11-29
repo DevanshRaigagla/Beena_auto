@@ -7,10 +7,24 @@ dotenv.config();
 const app = express();
 
 // ── Middleware ────────────────────────────────────────────────────────────
-app.use(cors());
+const ALLOWED_ORIGINS = [
+  'https://beena-auto.vercel.app',
+  'http://localhost:5173',
+  'http://localhost:3000',
+];
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || ALLOWED_ORIGINS.includes(origin) || /^https:\/\/beena-auto[a-z0-9-]*\.vercel\.app$/.test(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+}));
 app.use(express.json());
 
-// ── Database (SQLite - connects & initialises tables synchronously) ───────
+// ── Database (PostgreSQL - connects & initialises tables) ─────────────────
 require('./config/db');
 
 // ── Routes ────────────────────────────────────────────────────────────────
@@ -21,13 +35,15 @@ app.use('/api/products', productRoutes);
 app.use('/api/inquiries', inquiryRoutes);
 
 app.get('/', (req, res) => {
-  res.send('Beena Auto API is running (SQLite)...');
+  res.send('Beena Auto API is running...');
 });
 
-// ── Start server ──────────────────────────────────────────────────────────
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`✅ Server running on http://localhost:${PORT}`);
-});
+// ── Start server (skip when imported as Vercel serverless function) ────────
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`✅ Server running on http://localhost:${PORT}`);
+  });
+}
 
 module.exports = app; // For Vercel

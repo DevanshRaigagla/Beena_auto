@@ -241,7 +241,7 @@ const Products = () => {
            {filteredProducts.map((part) => (
               <div key={part.id} className="bg-white rounded-3xl overflow-hidden border border-gray-100 hover:shadow-2xl transition-all group flex flex-col">
                  <div className="h-48 bg-gray-50 flex items-center justify-center p-6 relative">
-                    <img src={part.img} alt={part.name} className="max-w-full max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500" />
+                    <img src={part.img} alt={part.name} loading="lazy" className="max-w-full max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500" />
                  </div>
                  <div className="p-6 flex flex-col flex-grow">
                     <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-1">{part.category}</p>

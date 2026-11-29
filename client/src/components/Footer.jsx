@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { Globe, MessageCircle, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 
@@ -13,9 +12,9 @@ const Footer = () => {
               Premium multi-brand 4-Wheeler spare parts specialist. Providing genuine quality and precision engineering for all your automotive needs.
             </p>
             <div className="flex space-x-4 mt-6">
-              <a href="#" className="hover:text-primary transition-colors"><Globe size={20} /></a>
-              <a href="#" className="hover:text-primary transition-colors"><MessageCircle size={20} /></a>
-              <a href="#" className="hover:text-primary transition-colors"><ExternalLink size={20} /></a>
+              <Link to="/" aria-label="Beena Auto Home" className="hover:text-primary transition-colors"><Globe size={20} /></Link>
+              <a href="https://wa.me/918779732651" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Support" className="hover:text-primary transition-colors"><MessageCircle size={20} /></a>
+              <a href="https://maps.google.com/maps?q=428,+Lamington+Rd,+Opera+House,+Mumbai,+Maharashtra+400004" target="_blank" rel="noopener noreferrer" aria-label="View Store Location on Google Maps" className="hover:text-primary transition-colors"><ExternalLink size={20} /></a>
             </div>
           </div>
 
@@ -33,11 +32,11 @@ const Footer = () => {
           <div>
             <h4 className="text-white font-bold mb-6 uppercase tracking-wider text-sm">Categories</h4>
             <ul className="space-y-4 text-sm mt-2">
-              <li><Link to="/categories?cat=engine" className="hover:text-white transition-colors">Engine Parts</Link></li>
-              <li><Link to="/categories?cat=brake" className="hover:text-white transition-colors">Brake Systems</Link></li>
-              <li><Link to="/categories?cat=suspension" className="hover:text-white transition-colors">Suspension</Link></li>
-              <li><Link to="/categories?cat=electrical" className="hover:text-white transition-colors">Electricals</Link></li>
-              <li><Link to="/categories?cat=accessories" className="hover:text-white transition-colors">Accessories</Link></li>
+              <li><Link to="/products?category=engine-parts" className="hover:text-white transition-colors">Engine Parts</Link></li>
+              <li><Link to="/products?category=brake-parts" className="hover:text-white transition-colors">Brake Parts</Link></li>
+              <li><Link to="/products?category=suspension-parts" className="hover:text-white transition-colors">Suspension</Link></li>
+              <li><Link to="/products?category=electrical-parts" className="hover:text-white transition-colors">Electricals</Link></li>
+              <li><Link to="/products?category=body-parts" className="hover:text-white transition-colors">Body Parts</Link></li>
             </ul>
           </div>
 
@@ -46,27 +45,29 @@ const Footer = () => {
             <ul className="space-y-4 text-sm mt-2">
               <li className="flex items-start">
                 <MapPin size={18} className="mr-3 text-primary shrink-0" />
-                <span>428, Lamington Rd, Opera House, Mumbai, Maharashtra 400004</span>
+                <a href="https://maps.google.com/maps?q=428,+Lamington+Rd,+Opera+House,+Mumbai,+Maharashtra+400004" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                  428, Lamington Rd, Opera House, Mumbai, Maharashtra 400004
+                </a>
               </li>
               <li className="flex items-center">
                 <Phone size={18} className="mr-3 text-primary shrink-0" />
-                <span>+91 8779732651</span>
+                <a href="tel:+918779732651" className="hover:text-white transition-colors">+91 8779732651</a>
               </li>
               <li className="flex items-center">
                 <Mail size={18} className="mr-3 text-primary shrink-0" />
-                <span>mj6142@gmail.com</span>
+                <a href="mailto:mjr6142@gmail.com" className="hover:text-white transition-colors">mjr6142@gmail.com</a>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
-          <p>© 2024 Beena Auto Accessories. All Rights Reserved. Premium OEM Parts.</p>
+          <p>© {new Date().getFullYear()} Beena Auto Accessories. All Rights Reserved. Premium OEM Parts.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
-            <a href="#" className="hover:text-white">Privacy Policy</a>
-            <a href="#" className="hover:text-white">Terms of Service</a>
-            <a href="#" className="hover:text-white">Shipping info</a>
-            <a href="#" className="hover:text-white">Returns</a>
+            <Link to="/policies#privacy" className="hover:text-white">Privacy Policy</Link>
+            <Link to="/policies#terms" className="hover:text-white">Terms of Service</Link>
+            <Link to="/policies#shipping" className="hover:text-white">Shipping info</Link>
+            <Link to="/policies#returns" className="hover:text-white">Returns</Link>
           </div>
         </div>
       </div>

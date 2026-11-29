@@ -273,7 +273,7 @@ const Home = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
             {[
               { icon: <ShieldCheck size={32} />, title: '100% Genuine', desc: 'All parts sourced directly from authorized Honda manufacturers. Quality you can trust.' },
-              { icon: <Award size={32} />, title: '46 Years Trust', desc: 'Serving car owners and workshops since 1998 with dedication and expertise.' },
+              { icon: <Award size={32} />, title: '46 Years Trust', desc: 'Serving car owners and workshops since 1980 with dedication and expertise.' },
             ].map((item, idx) => (
               <div key={idx} className="text-center p-8 rounded-2xl bg-gray-50 border border-gray-100">
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 text-primary mb-5">

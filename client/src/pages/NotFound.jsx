@@ -1,8 +1,14 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { Settings, Home, ArrowLeft } from 'lucide-react';
+import { useSEO } from '../seo/useSEO';
 
 const NotFound = () => {
+  useSEO({
+    title: '404 – Page Not Found | Beena Auto Accessories',
+    description: 'The requested page or auto spare part could not be found in our catalog.',
+    noindex: true,
+  });
+
   return (
     <div className="min-h-screen bg-white flex items-center justify-center px-4 overflow-hidden">
       <div className="max-w-xl w-full text-center relative">

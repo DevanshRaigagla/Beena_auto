@@ -1,4 +1,3 @@
-import React from 'react';
 import { Mail, Phone, MapPin, Clock, MessageSquare } from 'lucide-react';
 import { useSEO } from '../seo/useSEO';
 
@@ -100,7 +99,7 @@ const Contact = () => {
                      <div>
                         <h4 className="text-xl font-bold text-secondary mb-1 italic">Email Support</h4>
                         <p className="text-gray-500 font-light">Bulk orders & dealership inquiries.</p>
-                        <a href="mailto:EMAIL_ADDRESS" className="text-primary font-bold text-lg mt-2 inline-block">mjr6142@gmail.com </a>
+                        <a href="mailto:mjr6142@gmail.com" className="text-primary font-bold text-lg mt-2 inline-block">mjr6142@gmail.com</a>
                      </div>
                   </div>
 
@@ -140,7 +139,7 @@ const Contact = () => {
                         ></iframe>
                      </div>
                      <a
-                        href="GOOGLE_MAPS_LINK"
+                        href="https://maps.google.com/maps?q=428,+Lamington+Rd,+Opera+House,+Mumbai,+Maharashtra+400004"
                         target="_blank"
                         rel="noreferrer"
                         className="w-full mt-8 block text-center py-4 bg-secondary text-white font-bold rounded-xl hover:bg-primary transition-all"

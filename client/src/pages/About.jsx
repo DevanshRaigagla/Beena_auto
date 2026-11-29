@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Target, Eye, ShieldCheck, Users, TrendingUp } from 'lucide-react';
 import { useSEO } from '../seo/useSEO';
@@ -67,7 +66,7 @@ const About = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl font-bold mb-6"
           >
-            Engineering Excellence Since 1998
+            Engineering Excellence Since 1980
           </motion.h1>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg font-light leading-relaxed">
             Beena Auto Accessories has been the trusted name for genuine Honda 4-wheeler parts, serving car owners and workshops with dedication.

@@ -1,45 +1,30 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Search, Filter, ArrowRight, ArrowLeft, MessageCircle } from 'lucide-react';
+import { Search, ArrowRight, ArrowLeft, MessageCircle } from 'lucide-react';
 import { ALL_PRODUCTS } from './Products';
+import { useSEO } from '../seo/useSEO';
 
-const ModelDetail = () => {
-  const { modelId } = useParams();
-  const [model, setModel] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState('');
+const MODELS_DATA = {
+  'honda-city':    { name: 'Honda City',    yearRange: '1998 - 2024', img: '/images/honda-city-gen.png'    },
+  'honda-amaze':   { name: 'Honda Amaze',   yearRange: '2013 - 2024', img: '/images/honda-amaze.png'   },
+  'honda-civic':   { name: 'Honda Civic',   yearRange: '2006 - 2024', img: '/images/honda-civic.png'   },
+  'honda-jazz':    { name: 'Honda Jazz',    yearRange: '2004 - 2022', img: '/images/honda-jazz.png'    },
+  'honda-wr-v':    { name: 'Honda WR-V',    yearRange: '2017 - 2024', img: '/images/honda-wrv.png'     },
+  'honda-cr-v':    { name: 'Honda CR-V',    yearRange: '2007 - 2024', img: '/images/honda-crv.png'     },
+  'honda-elevate': { name: 'Honda Elevate', yearRange: '2023 - 2024', img: '/images/honda-elevate.png' },
+  'bmw-3':         { name: 'BMW 3 Series',  yearRange: '1975 - 2024', img: '/images/3series.png' },
+  'bmw-x5':        { name: 'BMW X5',        yearRange: '1999 - 2024', img: 'https://images.unsplash.com/photo-1608660601449-cd0586e92b3a?auto=format&fit=crop&w=800&q=80' },
+  'bmw-5':         { name: 'BMW 5 Series',  yearRange: '1972 - 2024', img: 'https://images.unsplash.com/photo-1556800572-1b8aeef2c54f?auto=format&fit=crop&w=800&q=80' },
+  'mercedes-c':    { name: 'Mercedes C-Class', yearRange: '1993 - 2024', img: '/images/c-class.png' },
+  'mercedes-e':    { name: 'Mercedes E-Class', yearRange: '1993 - 2024', img: '/images/E-class.png' },
+  'mercedes-gle':  { name: 'Mercedes GLE',     yearRange: '2015 - 2024', img: '/images/GLE.png' },
+};
 
-  useEffect(() => {
-    // Mocking model data based on modelId
-    const models = {
-      'honda-city':    { name: 'Honda City',    yearRange: '1998 - 2024', img: '/images/honda-city-gen.png'    },
-      'honda-amaze':   { name: 'Honda Amaze',   yearRange: '2013 - 2024', img: '/images/honda-amaze.png'   },
-      'honda-civic':   { name: 'Honda Civic',   yearRange: '2006 - 2024', img: '/images/honda-civic.png'   },
-      'honda-jazz':    { name: 'Honda Jazz',    yearRange: '2004 - 2022', img: '/images/honda-jazz.png'    },
-      'honda-wr-v':    { name: 'Honda WR-V',    yearRange: '2017 - 2024', img: '/images/honda-wrv.png'     },
-      'honda-cr-v':    { name: 'Honda CR-V',    yearRange: '2007 - 2024', img: '/images/honda-crv.png'     },
-      'honda-elevate': { name: 'Honda Elevate', yearRange: '2023 - 2024', img: '/images/honda-elevate.png' },
-      'bmw-3':         { name: 'BMW 3 Series',  yearRange: '1975 - 2024', img: '/images/3series.png' },
-      'bmw-x5':        { name: 'BMW X5',        yearRange: '1999 - 2024', img: 'https://images.unsplash.com/photo-1608660601449-cd0586e92b3a?auto=format&fit=crop&w=800&q=80' },
-      'bmw-5':         { name: 'BMW 5 Series',  yearRange: '1972 - 2024', img: 'https://images.unsplash.com/photo-1556800572-1b8aeef2c54f?auto=format&fit=crop&w=800&q=80' },
-      'mercedes-c':    { name: 'Mercedes C-Class', yearRange: '1993 - 2024', img: '/images/c-class.png' },
-      'mercedes-e':    { name: 'Mercedes E-Class', yearRange: '1993 - 2024', img: '/images/E-class.png' },
-      'mercedes-gle':  { name: 'Mercedes GLE',     yearRange: '2015 - 2024', img: '/images/GLE.png' },
-    };
-    
-    setTimeout(() => {
-      setModel(models[modelId] || { name: modelId.toUpperCase(), yearRange: 'All Models', img: "https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=1200&q=80" });
-      setLoading(false);
-    }, 500);
-  }, [modelId]);
+function getCompatibleProducts(modelName) {
+  const brand = modelName.split(' ')[0].toLowerCase();
+  const subName = modelName.toLowerCase().replace(brand, '').trim();
 
-  if (loading) return <div className="h-screen flex items-center justify-center font-light italic text-gray-400 animate-pulse">Scanning Parts Network...</div>;
-
-  // Filter products compatible with this model
-  const brand = model.name.split(' ')[0].toLowerCase();
-  const subName = model.name.toLowerCase().replace(brand, '').trim();
-
-  const compatibleProducts = ALL_PRODUCTS.filter(p => {
+  return ALL_PRODUCTS.filter(p => {
     const carsLower = p.cars.toLowerCase();
     if (!carsLower.includes(brand)) return false;
 
@@ -49,7 +34,6 @@ const ModelDetail = () => {
     if (subName === 'c-class') return carsLower.includes('c-class');
     if (subName === 'e-class') return carsLower.includes('e-class');
     if (subName === 'gle') return carsLower.includes('gle');
-    
     if (subName === 'city') return carsLower.includes('city');
     if (subName === 'amaze') return carsLower.includes('amaze');
     if (subName === 'civic') return carsLower.includes('civic');
@@ -57,9 +41,77 @@ const ModelDetail = () => {
     if (subName === 'wr-v') return carsLower.includes('wr-v') || carsLower.includes('wrv');
     if (subName === 'cr-v') return carsLower.includes('cr-v') || carsLower.includes('crv');
     if (subName === 'elevate') return carsLower.includes('elevate');
-    
+
     return true;
   });
+}
+
+const ModelDetail = () => {
+  const { modelId } = useParams();
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const model = useMemo(
+    () =>
+      MODELS_DATA[modelId] || {
+        name: modelId.toUpperCase(),
+        yearRange: 'All Models',
+        img: 'https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=1200&q=80',
+      },
+    [modelId]
+  );
+
+  const compatibleProducts = useMemo(
+    () => getCompatibleProducts(model.name),
+    [model]
+  );
+
+  const seoConfig = useMemo(() => {
+    const ogImage = model.img.startsWith('http')
+      ? model.img
+      : `https://beena-auto.vercel.app${model.img}`;
+
+    return {
+      title: `${model.name} Genuine Spare Parts (${model.yearRange}) | Beena Auto Mumbai`,
+      description: `Shop ${compatibleProducts.length}+ genuine OEM spare parts for ${model.name} (${model.yearRange}). Engine, brake, suspension, filters & electrical components in Mumbai.`,
+      keywords: `${model.name} spare parts, ${model.name} OEM parts, ${model.name} brake pads, ${model.name} engine parts, ${model.name} suspension parts Mumbai, Beena Auto Accessories`,
+      canonical: `/models/${modelId}`,
+      ogImage,
+      schema: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'CollectionPage',
+            '@id': `https://beena-auto.vercel.app/models/${modelId}#webpage`,
+            url: `https://beena-auto.vercel.app/models/${modelId}`,
+            name: `${model.name} Spare Parts – Beena Auto Accessories`,
+            description: `Genuine OEM spare parts compatible with ${model.name} (${model.yearRange}).`,
+            isPartOf: { '@id': 'https://beena-auto.vercel.app/#website' },
+            breadcrumb: {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beena-auto.vercel.app/' },
+                { '@type': 'ListItem', position: 2, name: 'Models', item: 'https://beena-auto.vercel.app/models' },
+                { '@type': 'ListItem', position: 3, name: model.name, item: `https://beena-auto.vercel.app/models/${modelId}` },
+              ],
+            },
+          },
+          {
+            '@type': 'ItemList',
+            name: `${model.name} Compatible Spare Parts`,
+            numberOfItems: compatibleProducts.length,
+            itemListElement: compatibleProducts.slice(0, 20).map((part, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: part.name,
+              url: `https://beena-auto.vercel.app/products/${part.id}`,
+            })),
+          },
+        ],
+      },
+    };
+  }, [model, modelId, compatibleProducts]);
+
+  useSEO(seoConfig);
 
   const displayedProducts = compatibleProducts.filter(p => 
     p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -102,14 +154,14 @@ const ModelDetail = () => {
             {displayedProducts.map((part) => (
               <div key={part.id} className="bg-white rounded-3xl overflow-hidden border border-gray-100 hover:shadow-2xl transition-all group flex flex-col">
                  <div className="h-56 bg-gray-50 flex items-center justify-center p-8 relative">
-                    <img src={part.img} alt={part.name} className="max-w-full max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500" />
+                    <img src={part.img} alt={part.name} loading="lazy" className="max-w-full max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500" />
                  </div>
                  <div className="p-8 flex flex-col flex-grow">
                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">{part.category}</p>
                     <h4 className="text-xl font-bold text-secondary mb-4 italic leading-tight">{part.name}</h4>
                     <div className="flex gap-4 mt-auto">
                        <Link to={`/products/${part.id}`} className="flex-grow bg-gray-100 text-gray-600 py-3 rounded-lg text-center font-bold text-xs hover:bg-gray-200 transition-colors uppercase tracking-widest font-bold">Details</Link>
-                       <a href={`https://wa.me/919999999999?text=Hi,%20I'm%20interested%20in%20the%20${encodeURIComponent(part.name)}%20(OEM:%20${part.oem})%20for%20my%20${encodeURIComponent(model.name)}.`} target="_blank" rel="noopener noreferrer" className="bg-primary text-white p-3 rounded-lg hover:bg-primary-dark transition-colors"><MessageCircle size={18} /></a>
+                       <a href={`https://wa.me/918779732651?text=Hi,%20I'm%20interested%20in%20the%20${encodeURIComponent(part.name)}%20(OEM:%20${part.oem})%20for%20my%20${encodeURIComponent(model.name)}.`} target="_blank" rel="noopener noreferrer" aria-label={`Ask on WhatsApp about ${part.name}`} className="bg-primary text-white p-3 rounded-lg hover:bg-primary-dark transition-colors"><MessageCircle size={18} /></a>
                     </div>
                  </div>
               </div>

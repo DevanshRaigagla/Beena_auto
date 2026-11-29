@@ -1,10 +1,21 @@
-import React from 'react';
 import { MessageCircle, Phone } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 
 const WhatsAppButton = ({ productName }) => {
-  const message = productName 
-    ? `Hello Beena Auto Accessories. I am interested in ${productName}. Please share details.`
-    : "Hello Beena Auto Accessories. I am interested in Honda spare parts. Please assist me.";
+  const { pathname } = useLocation();
+
+  let contextLabel = productName;
+  if (!contextLabel && pathname.startsWith('/models/')) {
+    const slug = pathname.replace('/models/', '').replace(/-/g, ' ');
+    contextLabel = `${slug.replace(/\b\w/g, (c) => c.toUpperCase())} spare parts`;
+  } else if (!contextLabel && pathname.startsWith('/products/')) {
+    const titlePart = typeof document !== 'undefined' ? document.title.split('|')[0].trim() : '';
+    contextLabel = titlePart || `part #${pathname.replace('/products/', '')}`;
+  }
+
+  const message = contextLabel
+    ? `Hello Beena Auto Accessories. I am interested in ${contextLabel}. Please share availability and pricing.`
+    : 'Hello Beena Auto Accessories. I am interested in genuine spare parts. Please assist me.';
   
   const encodedMessage = encodeURIComponent(message);
   const whatsappUrl = `https://wa.me/918779732651?text=${encodedMessage}`;

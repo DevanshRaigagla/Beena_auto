@@ -33,6 +33,7 @@ function setLink(rel, href) {
 function injectSchema(schema) {
   // Remove any previously injected per-page schema
   document.querySelectorAll('script[data-page-schema]').forEach(s => s.remove());
+  if (!schema) return;
   const script = document.createElement('script');
   script.type = 'application/ld+json';
   script.setAttribute('data-page-schema', 'true');
@@ -46,10 +47,11 @@ function injectSchema(schema) {
  * @param {string} config.description  – Meta description (150-160 chars)
  * @param {string} config.keywords     – Comma-separated keyword string
  * @param {string} config.canonical    – Canonical URL path e.g. '/categories'
- * @param {Object} config.schema       – JSON-LD object (any Schema.org type)
+ * @param {Object} [config.schema]     – JSON-LD object (any Schema.org type)
  * @param {string} [config.ogImage]    – OG image URL (defaults to logo)
+ * @param {boolean} [config.noindex]   – Set true for 404/private pages
  */
-export function useSEO({ title, description, keywords, canonical, schema, ogImage }) {
+export function useSEO({ title, description, keywords, canonical, schema, ogImage, noindex = false }) {
   useEffect(() => {
     // Title
     if (title) document.title = title;
@@ -59,8 +61,13 @@ export function useSEO({ title, description, keywords, canonical, schema, ogImag
     setMeta('keywords', keywords);
 
     // Robots
-    setMeta('robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
-    setMeta('googlebot', 'index, follow');
+    if (noindex) {
+      setMeta('robots', 'noindex, nofollow');
+      setMeta('googlebot', 'noindex, nofollow');
+    } else {
+      setMeta('robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
+      setMeta('googlebot', 'index, follow');
+    }
 
     // Canonical
     if (canonical) setLink('canonical', `${BASE_URL}${canonical}`);
@@ -81,6 +88,6 @@ export function useSEO({ title, description, keywords, canonical, schema, ogImag
     setMeta('twitter:image', ogImage || DEFAULT_IMAGE);
 
     // JSON-LD Schema
-    if (schema) injectSchema(schema);
-  }, [title, description, keywords, canonical, schema, ogImage]);
+    injectSchema(schema);
+  }, [title, description, keywords, canonical, schema, ogImage, noindex]);
 }

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Search, Filter, ShieldCheck, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { Search, ShieldCheck, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ALL_PRODUCTS } from './Products';
 import { useSEO } from '../seo/useSEO';
@@ -134,7 +134,7 @@ const Categories = () => {
            {categories.filter(c => c.name.toLowerCase().includes(searchTerm.toLowerCase())).map((cat, idx) => (
              <div key={idx} className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-100 group cursor-pointer">
                 <div className="h-48 overflow-hidden relative">
-                  <img src={cat.img} alt={cat.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 shadow-inner" />
+                  <img src={cat.img} alt={cat.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 shadow-inner" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                   <div className="absolute bottom-4 left-6 text-white">
                     <span className="text-[10px] font-bold uppercase tracking-widest bg-primary px-2 py-0.5 rounded-sm">
