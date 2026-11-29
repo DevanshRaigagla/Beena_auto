@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Search, Filter, ArrowRight, ArrowLeft, MessageCircle } from 'lucide-react';
+import { ALL_PRODUCTS } from './Products';
 
 const ModelDetail = () => {
   const { modelId } = useParams();
   const [model, setModel] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
     // Mocking model data based on modelId
@@ -33,6 +35,38 @@ const ModelDetail = () => {
 
   if (loading) return <div className="h-screen flex items-center justify-center font-light italic text-gray-400 animate-pulse">Scanning Parts Network...</div>;
 
+  // Filter products compatible with this model
+  const brand = model.name.split(' ')[0].toLowerCase();
+  const subName = model.name.toLowerCase().replace(brand, '').trim();
+
+  const compatibleProducts = ALL_PRODUCTS.filter(p => {
+    const carsLower = p.cars.toLowerCase();
+    if (!carsLower.includes(brand)) return false;
+
+    if (subName === '3 series') return carsLower.includes('3 series') || carsLower.includes('3er');
+    if (subName === '5 series') return carsLower.includes('5 series') || carsLower.includes('5er');
+    if (subName === 'x5') return carsLower.includes('x5');
+    if (subName === 'c-class') return carsLower.includes('c-class');
+    if (subName === 'e-class') return carsLower.includes('e-class');
+    if (subName === 'gle') return carsLower.includes('gle');
+    
+    if (subName === 'city') return carsLower.includes('city');
+    if (subName === 'amaze') return carsLower.includes('amaze');
+    if (subName === 'civic') return carsLower.includes('civic');
+    if (subName === 'jazz') return carsLower.includes('jazz');
+    if (subName === 'wr-v') return carsLower.includes('wr-v') || carsLower.includes('wrv');
+    if (subName === 'cr-v') return carsLower.includes('cr-v') || carsLower.includes('crv');
+    if (subName === 'elevate') return carsLower.includes('elevate');
+    
+    return true;
+  });
+
+  const displayedProducts = compatibleProducts.filter(p => 
+    p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    p.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    p.oem.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   return (
     <div className="bg-white min-h-screen pt-20">
       {/* Hero */}
@@ -57,38 +91,36 @@ const ModelDetail = () => {
                  type="text" 
                  placeholder={`Search ${model.name} parts...`} 
                  className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-light"
+                 value={searchTerm}
+                 onChange={(e) => setSearchTerm(e.target.value)}
                />
                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
             </div>
          </div>
 
          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              { name: 'Iridium Spark Plug Set', category: 'Engine', oem: '12290-R48-H01', img: '/images/parts-engine.png' },
-              { name: 'Engine Air Filter Assembly', category: 'Filters', oem: '17220-5A2-A00', img: '/images/parts-filters.png' },
-              { name: 'Front Ceramic Brake Pads', category: 'Brakes', oem: '45022-T2G-A01', img: '/images/parts-brake.png' },
-              { name: 'Manual Clutch Plate', category: 'Transmission', oem: '22200-RNR-M01', img: '/images/parts-transmission.png' },
-              { name: 'Steering Ball Joint', category: 'Steering', oem: '51220-SDA-A02', img: '/images/parts-steering.png' },
-              { name: 'Outer Tie Rod End', category: 'Steering', oem: '53540-S04-013', img: '/images/parts-steering.png' },
-              { name: 'Front Lower Control Arm', category: 'Suspension', oem: '51350-TBA-A00', img: '/images/parts-suspension.png' },
-              { name: 'Ventilated Brake Disc', category: 'Brakes', oem: '45251-T2G-A01', img: '/images/parts-brake.png' },
-              { name: 'Clutch Pressure Plate', category: 'Transmission', oem: '22300-RNR-M01', img: '/images/parts-transmission.png' }
-            ].map((part, idx) => (
-              <div key={idx} className="bg-white rounded-3xl overflow-hidden border border-gray-100 hover:shadow-2xl transition-all group">
+            {displayedProducts.map((part) => (
+              <div key={part.id} className="bg-white rounded-3xl overflow-hidden border border-gray-100 hover:shadow-2xl transition-all group flex flex-col">
                  <div className="h-56 bg-gray-50 flex items-center justify-center p-8 relative">
-                    <img src={part.img} alt={part.name} className="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500" />
+                    <img src={part.img} alt={part.name} className="max-w-full max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500" />
                  </div>
-                 <div className="p-8">
+                 <div className="p-8 flex flex-col flex-grow">
                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">{part.category}</p>
                     <h4 className="text-xl font-bold text-secondary mb-4 italic leading-tight">{part.name}</h4>
-                    <div className="flex gap-4">
-                       <Link to={`/products/${idx}`} className="flex-grow bg-gray-100 text-gray-600 py-3 rounded-lg text-center font-bold text-xs hover:bg-gray-200 transition-colors uppercase tracking-widest">Details</Link>
-                       <a href="#" className="bg-primary text-white p-3 rounded-lg hover:bg-primary-dark transition-colors"><MessageCircle size={18} /></a>
+                    <div className="flex gap-4 mt-auto">
+                       <Link to={`/products/${part.id}`} className="flex-grow bg-gray-100 text-gray-600 py-3 rounded-lg text-center font-bold text-xs hover:bg-gray-200 transition-colors uppercase tracking-widest font-bold">Details</Link>
+                       <a href={`https://wa.me/919999999999?text=Hi,%20I'm%20interested%20in%20the%20${encodeURIComponent(part.name)}%20(OEM:%20${part.oem})%20for%20my%20${encodeURIComponent(model.name)}.`} target="_blank" rel="noopener noreferrer" className="bg-primary text-white p-3 rounded-lg hover:bg-primary-dark transition-colors"><MessageCircle size={18} /></a>
                     </div>
                  </div>
               </div>
             ))}
          </div>
+
+         {displayedProducts.length === 0 && (
+           <div className="text-center py-20">
+             <p className="text-gray-400 font-light text-lg italic">No parts found matching your criteria for {model.name}.</p>
+           </div>
+         )}
 
          <div className="mt-20 py-16 text-center border-t border-gray-100">
             <h2 className="text-3xl font-bold text-secondary mb-6 italic">Don't see your specific component?</h2>
