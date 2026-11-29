@@ -1,0 +1,123 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const distDir = path.resolve(__dirname, 'dist');
+const ssrDir = path.resolve(__dirname, 'dist-ssr');
+const BASE_URL = 'https://beena-auto.vercel.app';
+const DEFAULT_IMAGE = `${BASE_URL}/logo.png`;
+
+function escapeAttr(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeText(str = '') {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function replaceMeta(html, attr, name, content) {
+  if (!content) return html;
+  const escaped = escapeAttr(content);
+  const pattern = new RegExp(`<meta\\s+${attr}="${name}"\\s+content="[^"]*"\\s*/?>`, 'i');
+  if (pattern.test(html)) {
+    return html.replace(pattern, `<meta ${attr}="${name}" content="${escaped}" />`);
+  }
+  return html.replace('</head>', `  <meta ${attr}="${name}" content="${escaped}" />\n  </head>`);
+}
+
+function applySeoToHtml(template, appHtml, seo) {
+  let out = template.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+  if (!seo) return out;
+
+  const fullCanonical = seo.canonical ? `${BASE_URL}${seo.canonical}` : `${BASE_URL}/`;
+  const ogImg = seo.ogImage || DEFAULT_IMAGE;
+
+  if (seo.title) {
+    out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeText(seo.title)}</title>`);
+  }
+
+  out = replaceMeta(out, 'name', 'description', seo.description);
+  out = replaceMeta(out, 'name', 'keywords', seo.keywords);
+
+  if (seo.noindex) {
+    out = replaceMeta(out, 'name', 'robots', 'noindex, nofollow');
+    out = replaceMeta(out, 'name', 'googlebot', 'noindex, nofollow');
+  }
+
+  out = out.replace(
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+    `<link rel="canonical" href="${escapeAttr(fullCanonical)}" />`
+  );
+
+  out = replaceMeta(out, 'property', 'og:title', seo.title);
+  out = replaceMeta(out, 'property', 'og:description', seo.description);
+  out = replaceMeta(out, 'property', 'og:url', fullCanonical);
+  out = replaceMeta(out, 'property', 'og:image', ogImg);
+
+  out = replaceMeta(out, 'name', 'twitter:title', seo.title);
+  out = replaceMeta(out, 'name', 'twitter:description', seo.description);
+  out = replaceMeta(out, 'name', 'twitter:image', ogImg);
+
+  if (seo.schema) {
+    const jsonLd = JSON.stringify(seo.schema, null, 2).replace(/<\/script/gi, '<\\/script');
+    out = out.replace(
+      /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
+      `<script type="application/ld+json" data-page-schema="true">\n${jsonLd}\n    </script>`
+    );
+  }
+
+  return out;
+}
+
+async function run() {
+  const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+  const ssrEntryUrl = pathToFileURL(path.join(ssrDir, 'entry-server.js')).href;
+  const { render } = await import(ssrEntryUrl);
+
+  const staticRoutes = [
+    '/',
+    '/about',
+    '/categories',
+    '/models',
+    '/products',
+    '/quote',
+    '/contact',
+    '/policies',
+  ];
+
+  const modelIds = [
+    'honda-city', 'honda-amaze', 'honda-civic', 'honda-jazz', 'honda-wr-v',
+    'honda-cr-v', 'honda-elevate', 'bmw-3', 'bmw-x5', 'bmw-5',
+    'mercedes-c', 'mercedes-e', 'mercedes-gle',
+  ];
+
+  const routes = [
+    ...staticRoutes,
+    ...modelIds.map((m) => `/models/${m}`),
+    ...Array.from({ length: 101 }, (_, i) => `/products/${i}`),
+  ];
+
+  for (const route of routes) {
+    const { html: appHtml, seo } = render(route);
+    const fullHtml = applySeoToHtml(template, appHtml, seo);
+    const outFile =
+      route === '/'
+        ? path.join(distDir, 'index.html')
+        : path.join(distDir, route.slice(1), 'index.html');
+    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    fs.writeFileSync(outFile, fullHtml, 'utf8');
+  }
+
+  fs.rmSync(ssrDir, { recursive: true, force: true });
+  console.log(`✅ Pre-rendered ${routes.length} routes into client/dist`);
+}
+
+run().catch((err) => {
+  console.error('Pre-render failed:', err);
+  process.exit(1);
+});

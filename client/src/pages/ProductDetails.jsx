@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { MessageCircle, ShieldCheck, Truck, RotateCcw, ArrowLeft } from 'lucide-react';
 import { useSEO } from '../seo/useSEO';
@@ -9,75 +9,7 @@ const getMaskedOemPrefix = (oem = '') => {
   return oem.slice(0, splitIdx);
 };
 
-const ProductDetails = () => {
-  const { id } = useParams();
-  const [product, setProduct] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  const seoConfig = useMemo(() => {
-    if (!product) {
-      return {
-        title: 'Genuine Auto Spare Part | Beena Auto Accessories Mumbai',
-        description: 'Genuine OEM spare parts for Honda, BMW and Mercedes vehicles at Beena Auto Accessories Mumbai.',
-        canonical: `/products/${id}`,
-      };
-    }
-
-    const brand = (product.modelCompatibility?.[0] || 'Honda').split(' ')[0];
-    const imageUrl = product.imagePath?.startsWith('http')
-      ? product.imagePath
-      : `https://beena-auto.vercel.app${product.imagePath}`;
-    const availability =
-      product.stockStatus === 'In Stock'
-        ? 'https://schema.org/InStock'
-        : 'https://schema.org/PreOrder';
-
-    return {
-      title: `${product.name} | ${product.category} | Beena Auto Mumbai`,
-      description: `${product.description} Compatible with ${product.modelCompatibility.join(', ')}. Genuine ${brand} replacement part available at Beena Auto Accessories, Lamington Road, Mumbai.`,
-      keywords: `${product.name}, ${product.category}, ${product.modelCompatibility.join(', ')}, genuine ${brand} spare parts Mumbai, ${brand} ${product.name} price Mumbai, Beena Auto Accessories`,
-      canonical: `/products/${id}`,
-      ogImage: imageUrl,
-      schema: {
-        '@context': 'https://schema.org',
-        '@graph': [
-          {
-            '@type': 'Product',
-            '@id': `https://beena-auto.vercel.app/products/${id}#product`,
-            name: product.name,
-            description: product.description,
-            sku: `BA-${id}`,
-            category: product.category,
-            image: imageUrl,
-            brand: { '@type': 'Brand', name: brand },
-            offers: {
-              '@type': 'Offer',
-              url: `https://beena-auto.vercel.app/products/${id}`,
-              availability,
-              itemCondition: 'https://schema.org/NewCondition',
-              priceCurrency: 'INR',
-              seller: { '@type': 'Organization', name: 'Beena Auto Accessories' },
-            },
-          },
-          {
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beena-auto.vercel.app/' },
-              { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://beena-auto.vercel.app/products' },
-              { '@type': 'ListItem', position: 3, name: product.name, item: `https://beena-auto.vercel.app/products/${id}` },
-            ],
-          },
-        ],
-      },
-    };
-  }, [product, id]);
-
-  useSEO(seoConfig);
-
-  useEffect(() => {
-    const fetchProduct = async () => {
-      try {
-        const MOCK_PRODUCTS = {
+const MOCK_PRODUCTS = {
           '0': {
             name: 'Iridium Spark Plug Set (x4)',
             oemNumber: '12290-R48-H01',
@@ -989,26 +921,75 @@ const ProductDetails = () => {
           }
         };
 
-        setProduct(MOCK_PRODUCTS[id] || {
-          name: 'Genuine Honda Replacement Part',
-          oemNumber: 'OEM-HNDA-' + id,
-          category: 'Genuine Parts',
-          modelCompatibility: ['All Honda Models'],
-          description: 'Precision-engineered genuine Honda replacement part. Guaranteed to perfectly fit your vehicle and perform up to factory standards.',
-          stockStatus: 'Available to Order',
-          imagePath: '/images/parts-accessories.png'
-        });
-        setLoading(false);
-      } catch (err) {
-        console.error(err);
-        setLoading(false);
-      }
-    };
-    fetchProduct();
-  }, [id]);
+const ProductDetails = () => {
+  const { id } = useParams();
 
-  if (loading) return <div className="h-screen flex items-center justify-center"><div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary"></div></div>;
-  if (!product) return <div className="text-center py-20">Product not found.</div>;
+  const product = useMemo(
+    () =>
+      MOCK_PRODUCTS[id] || {
+        name: 'Genuine Honda Replacement Part',
+        oemNumber: 'OEM-HNDA-' + id,
+        category: 'Genuine Parts',
+        modelCompatibility: ['All Honda Models'],
+        description:
+          'Precision-engineered genuine Honda replacement part. Guaranteed to perfectly fit your vehicle and perform up to factory standards.',
+        stockStatus: 'Available to Order',
+        imagePath: '/images/parts-accessories.png',
+      },
+    [id]
+  );
+
+  const seoConfig = useMemo(() => {
+    const brand = (product.modelCompatibility?.[0] || 'Honda').split(' ')[0];
+    const imageUrl = product.imagePath?.startsWith('http')
+      ? product.imagePath
+      : `https://beena-auto.vercel.app${product.imagePath}`;
+    const availability =
+      product.stockStatus === 'In Stock'
+        ? 'https://schema.org/InStock'
+        : 'https://schema.org/PreOrder';
+
+    return {
+      title: `${product.name} | ${product.category} | Beena Auto Mumbai`,
+      description: `${product.description} Compatible with ${product.modelCompatibility.join(', ')}. Genuine ${brand} replacement part available at Beena Auto Accessories, Lamington Road, Mumbai.`,
+      keywords: `${product.name}, ${product.category}, ${product.modelCompatibility.join(', ')}, genuine ${brand} spare parts Mumbai, ${brand} ${product.name} price Mumbai, Beena Auto Accessories`,
+      canonical: `/products/${id}`,
+      ogImage: imageUrl,
+      schema: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Product',
+            '@id': `https://beena-auto.vercel.app/products/${id}#product`,
+            name: product.name,
+            description: product.description,
+            sku: `BA-${id}`,
+            category: product.category,
+            image: imageUrl,
+            brand: { '@type': 'Brand', name: brand },
+            offers: {
+              '@type': 'Offer',
+              url: `https://beena-auto.vercel.app/products/${id}`,
+              availability,
+              itemCondition: 'https://schema.org/NewCondition',
+              priceCurrency: 'INR',
+              seller: { '@type': 'Organization', name: 'Beena Auto Accessories' },
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beena-auto.vercel.app/' },
+              { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://beena-auto.vercel.app/products' },
+              { '@type': 'ListItem', position: 3, name: product.name, item: `https://beena-auto.vercel.app/products/${id}` },
+            ],
+          },
+        ],
+      },
+    };
+  }, [product, id]);
+
+  useSEO(seoConfig);
 
   return (
     <div className="bg-white pb-20 pt-20">

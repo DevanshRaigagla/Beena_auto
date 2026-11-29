@@ -3,7 +3,8 @@
  * Usage: call useSEO(config) at the top of each page component.
  */
 
-import { useEffect } from 'react';
+import { useEffect, useContext } from 'react';
+import { SeoContext } from './SeoContext';
 
 const BASE_URL = 'https://beena-auto.vercel.app';
 const DEFAULT_IMAGE = `${BASE_URL}/logo.png`;
@@ -51,7 +52,14 @@ function injectSchema(schema) {
  * @param {string} [config.ogImage]    – OG image URL (defaults to logo)
  * @param {boolean} [config.noindex]   – Set true for 404/private pages
  */
-export function useSEO({ title, description, keywords, canonical, schema, ogImage, noindex = false }) {
+export function useSEO(config) {
+  const { title, description, keywords, canonical, schema, ogImage, noindex = false } = config;
+  const captureSeo = useContext(SeoContext);
+
+  if (captureSeo) {
+    captureSeo(config);
+  }
+
   useEffect(() => {
     // Title
     if (title) document.title = title;
