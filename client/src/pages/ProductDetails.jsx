@@ -54,7 +54,7 @@ const ProductDetails = () => {
             modelCompatibility: ['Honda Civic 2006-2011', 'Honda Accord 2003-2007'],
             description: 'Original Equipment Honda steering ball joint. Precision engineered to restore crisp steering response and maintain accurate wheel alignment under all driving conditions.',
             stockStatus: 'In Stock',
-            imagePath: '/images/parts-steering.png'
+            imagePath: '/images/parts-ball-joint.png'
           },
           '5': {
             name: 'Outer Tie Rod End',
@@ -63,7 +63,7 @@ const ProductDetails = () => {
             modelCompatibility: ['Honda Jazz 2004-2013', 'Honda WR-V 2017-2022'],
             description: 'Genuine Honda outer tie rod end. Critical for precise steering control and tire wear prevention. Manufactured to exact Honda factory tolerances.',
             stockStatus: 'In Stock',
-            imagePath: '/images/parts-steering.png'
+            imagePath: '/images/parts-tie-rod-end.png'
           },
           '6': {
             name: 'Front Lower Control Arm',
@@ -90,7 +90,7 @@ const ProductDetails = () => {
             modelCompatibility: ['Honda City 2014-2020', 'Honda Amaze 2013-2024'],
             description: 'Honda OE clutch pressure plate. Provides the exact clamping force required by your Honda engine to prevent clutch slip while maintaining a light, comfortable pedal feel.',
             stockStatus: 'In Stock',
-            imagePath: '/images/parts-transmission.png'
+            imagePath: '/images/parts-clutch-plate.png'
           },
           '9': {
             name: 'Engine Timing Belt',
@@ -153,7 +153,7 @@ const ProductDetails = () => {
             modelCompatibility: ['Mercedes GLE'],
             description: 'Genuine Mercedes-Benz AirMatic front air suspension strut. Restores original ride comfort, vehicle leveling, and dynamic handling capabilities. Direct replacement for leaking or failed units.',
             stockStatus: 'Available to Order',
-            imagePath: '/images/parts-suspension.png'
+            imagePath: '/images/parts-shock-absorber.png'
           },
           '16': {
             name: 'Engine Main Bearing Set',
@@ -352,6 +352,573 @@ const ProductDetails = () => {
             description: 'Genuine Honda CVT (Continuously Variable Transmission) drive belt / push belt. This precision-engineered metal push belt is the heart of the Honda CVT gearbox, transferring power seamlessly between the drive and driven pulleys. Made from high-grade hardened steel elements and bands, it ensures smooth, stepless acceleration and optimal fuel efficiency. A worn or slipping CVT belt causes shuddering, hesitation, and loss of power. Direct OEM replacement for a factory-smooth driving experience. Recommended replacement with genuine Honda HMMF CVT fluid.',
             stockStatus: 'In Stock',
             imagePath: '/images/parts-cvt-belt.png'
+          },
+          '38': {
+            name: 'Engine Oil Filter (Honda)',
+            oemNumber: '15400-RAF-T01',
+            category: 'Filters',
+            modelCompatibility: ['Honda City 2008-2024', 'Honda Amaze 2013-2024', 'Honda Jazz 2009-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2006-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2007-2022'],
+            description: 'Genuine Honda engine oil filter. Ensures clean oil flow and traps contaminants, protecting engine internal components and ensuring smooth operation.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-filters.png'
+          },
+          '39': {
+            name: 'Fuel Filter (Honda)',
+            oemNumber: '17048-T5A-000',
+            category: 'Filters',
+            modelCompatibility: ['Honda City 2014-2024', 'Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'High-performance fuel filter designed to remove dirt, rust, and other particles from fuel before entering the engine, preventing fuel injector clogging and power loss.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-filters.png'
+          },
+          '40': {
+            name: 'Cabin (AC) Filter (Honda)',
+            oemNumber: '80291-T5R-A01',
+            category: 'Filters',
+            modelCompatibility: ['Honda City 2014-2024', 'Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Premium quality cabin air filter that cleans the air coming into the passenger compartment, trapping dust, pollen, and other airborne particles.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-filters.png'
+          },
+          '41': {
+            name: 'Timing Chain Kit (Honda)',
+            oemNumber: '14401-R1A-A01-K',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2014-2024', 'Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2012-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Complete engine timing chain kit including chain, guides, and sprockets. Restores precise crankshaft-camshaft synchronization for optimal engine timing and performance.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-timing-belt.png'
+          },
+          '42': {
+            name: 'Timing Chain Tensioner (Honda)',
+            oemNumber: '14510-R1A-A01',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2014-2024', 'Honda Amaze 2013-2024'],
+            description: 'Genuine timing chain hydraulic tensioner. Maintains appropriate tension on the timing chain to prevent chain slippage and noise.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-timing-tensioner.png'
+          },
+          '43': {
+            name: 'Valve Cover Gasket (Honda)',
+            oemNumber: '12030-R1A-A01',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2009-2024', 'Honda Amaze 2013-2024', 'Honda Jazz 2009-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2006-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2007-2022'],
+            description: 'High-grade elastomer valve cover gasket. Seals the engine valve cover to prevent oil leaks and protect spark plug wells.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-valve-cover-gasket.png'
+          },
+          '44': {
+            name: 'Thermostat (Honda)',
+            oemNumber: '19301-RAF-T01',
+            category: 'Cooling System',
+            modelCompatibility: ['Honda City 2009-2024', 'Honda Amaze 2013-2024', 'Honda Jazz 2009-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2006-2021', 'Honda CR-V 2007-2022'],
+            description: 'Genuine cooling system thermostat. Regulates coolant flow to maintain the optimal operating temperature of the engine, preventing overheating or slow warmups.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-thermostat.png'
+          },
+          '45': {
+            name: 'Radiator (Honda)',
+            oemNumber: '19010-R1A-A01',
+            category: 'Cooling System',
+            modelCompatibility: ['Honda City 2009-2024', 'Honda Amaze 2013-2024', 'Honda Jazz 2009-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2006-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2007-2022'],
+            description: 'High-efficiency cooling radiator. Dissipates engine heat to prevent overheating and maintain peak performance. Engineered to exact factory fitment specs.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-radiator.png'
+          },
+          '46': {
+            name: 'Radiator Fan Motor (Honda)',
+            oemNumber: '19030-R1A-A01',
+            category: 'Cooling System',
+            modelCompatibility: ['Honda City 2014-2024', 'Honda Amaze 2013-2024'],
+            description: 'High-torque radiator cooling fan motor. Powers the fan blade to draw air through the radiator, providing necessary cooling during idle or heavy traffic.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-fan-motor.png'
+          },
+          '47': {
+            name: 'Coolant Reservoir Tank (Honda)',
+            oemNumber: '19101-R1A-A01',
+            category: 'Cooling System',
+            modelCompatibility: ['Honda City 2014-2024', 'Honda Amaze 2013-2024'],
+            description: 'Genuine coolant overflow expansion tank. Collects expanded coolant from the radiator and feeds it back into the cooling system as it cools down.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-coolant-tank.png'
+          },
+          '48': {
+            name: 'Piston Kit (Honda City)',
+            oemNumber: '13010-R1A-A01',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2009-2024'],
+            description: 'Complete piston kit including precision-machined alloy pistons, wrist pins, and clips. Restores factory compression and power.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-piston.png'
+          },
+          '49': {
+            name: 'Piston Ring Set (Honda City)',
+            oemNumber: '13011-R1A-A01',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2009-2024'],
+            description: 'Engine piston ring set. Restores proper sealing of the combustion chamber, prevents blow-by, and regulates oil consumption.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-piston.png'
+          },
+          '50': {
+            name: 'Connecting Rod (Honda City)',
+            oemNumber: '13201-R1A-A01',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2009-2024'],
+            description: 'Genuine connecting rod. Connects the piston to the crankshaft, translating linear motion to rotational force. Forged steel construction for extreme durability.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-con-rod-bearing.png'
+          },
+          '51': {
+            name: 'Crankshaft (Honda City)',
+            oemNumber: '13310-R1A-A01',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2009-2024'],
+            description: 'Engine crankshaft. The core rotational component of the engine. Dynamically balanced to eliminate vibrations and ensure smooth, reliable power delivery.',
+            stockStatus: 'Available to Order',
+            imagePath: '/images/parts-crankshaft.png'
+          },
+          '52': {
+            name: 'Camshaft (Honda City)',
+            oemNumber: '14110-R1A-A01',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2009-2024'],
+            description: 'Engine camshaft. Precision ground lobes control the timing of intake and exhaust valves, maximizing volumetric efficiency and horsepower.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-camshaft.svg'
+          },
+          '53': {
+            name: 'PCV Valve (Honda)',
+            oemNumber: '17130-PND-A01',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2009-2024', 'Honda Amaze 2013-2024', 'Honda Jazz 2009-2022'],
+            description: 'Positive Crankcase Ventilation (PCV) valve. Channels blow-by gases back into the combustion chamber to reduce emissions and prevent moisture build-up in the oil.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-pcv-valve.png'
+          },
+          '54': {
+            name: 'Engine Belt (Serpentine Belt)',
+            oemNumber: '38920-R1A-A01',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2009-2024'],
+            description: 'High-strength serpentine belt. Drives the alternator, power steering pump, water pump, and AC compressor. Replace periodically to avoid breakdown.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-timing-belt.png'
+          },
+          '55': {
+            name: 'Belt Tensioner (Honda)',
+            oemNumber: '31170-R1A-A01',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2009-2024'],
+            description: 'Automatic serpentine belt tensioner. Ensures constant tension on the belt, preventing slip and extending the service life of engine accessories.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-belt-tensioner.png'
+          },
+          '56': {
+            name: 'Idler Pulley (Honda)',
+            oemNumber: '31190-R1A-A01',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2009-2024'],
+            description: 'Serpentine belt idler pulley. Guides the belt through its routing path. Sealed bearing design ensures quiet and frictionless rotation.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-idler-pulley.png'
+          },
+          '57': {
+            name: 'Engine Mounting (Honda)',
+            oemNumber: '50820-T5A-J01',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2014-2024', 'Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Heavy-duty engine rubber mounting. Dampens engine vibrations, secures the engine block to the chassis, and absorbs drivetrain shocks.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-engine-mounting.png'
+          },
+          '58': {
+            name: 'Oil Pan (Honda)',
+            oemNumber: '11200-R1A-A01',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2009-2024', 'Honda Amaze 2013-2024', 'Honda Jazz 2009-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2006-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2007-2022'],
+            description: 'Genuine engine oil pan sump. Replaces dented or cracked pans to prevent oil leaks and ensure proper lubricant reservoir capacity.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-oil-pan.png'
+          },
+          '59': {
+            name: 'Intake Manifold (Honda)',
+            oemNumber: '17110-R1A-A01',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2009-2024'],
+            description: 'High-flow intake manifold. Evenly distributes combustion air to each cylinder, optimizing air-fuel mixture and throttle response.',
+            stockStatus: 'Available to Order',
+            imagePath: '/images/parts-intake-manifold.png'
+          },
+          '60': {
+            name: 'Exhaust Manifold (Honda)',
+            oemNumber: '18100-R1A-A01',
+            category: 'Engine Components',
+            modelCompatibility: ['Honda City 2009-2024'],
+            description: 'Cast-iron exhaust manifold. Collects exhaust gases from cylinders and directs them to the catalytic converter. Heat-resistant and warp-free construction.',
+            stockStatus: 'Available to Order',
+            imagePath: '/images/parts-exhaust-manifold.png'
+          },
+          '61': {
+            name: 'Brake Drum (Honda)',
+            oemNumber: '42610-T5A-000',
+            category: 'Braking Systems',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda BR-V 2016-2021'],
+            description: 'Rear brake drum. Cast iron construction engineered to dissipate braking heat, prevent drum expansion, and ensure consistent rear braking power.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-brake-drum.png'
+          },
+          '62': {
+            name: 'Brake Caliper (Honda)',
+            oemNumber: '45018-T5A-000',
+            category: 'Braking Systems',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Front brake caliper assembly. Replaces sticky or leaking calipers to ensure even braking pressure across the pads, avoiding vehicle pulling.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-brake-caliper.png'
+          },
+          '63': {
+            name: 'ABS Wheel Speed Sensor (Honda)',
+            oemNumber: '57450-T5A-000',
+            category: 'Braking Systems',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Civic 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Anti-lock braking system wheel speed sensor. Transmits wheel rotation speed to the ABS control module, preventing wheel lockup during hard stops.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-abs-sensor.png'
+          },
+          '64': {
+            name: 'Brake Hose (Honda)',
+            oemNumber: '01464-T5A-000',
+            category: 'Braking Systems',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'Flexible hydraulic brake hose. Transmits fluid pressure from metal lines to the caliper. Reinforced rubber prevents hose expansion under high pressure.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-brake-hose.png'
+          },
+          '65': {
+            name: 'Inner Tie Rod (Honda)',
+            oemNumber: '53010-T5A-000',
+            category: 'Steering',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'Inner tie rod steering joint. Connects the steering rack to the outer tie rod end. Restores precise steering feel and eliminates play.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-inner-tie-rod.png'
+          },
+          '66': {
+            name: 'Steering Rack Assembly (Honda)',
+            oemNumber: '53601-T5A-000',
+            category: 'Steering',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Civic 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Complete steering rack and pinion assembly. Restores factory steering alignment, response, and effort. Eliminates clunking noises and fluid leaks.',
+            stockStatus: 'Available to Order',
+            imagePath: '/images/parts-steering-rack.png'
+          },
+          '67': {
+            name: 'Steering Rack Boot (Honda)',
+            oemNumber: '53534-T5A-000',
+            category: 'Steering',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'Steering rack bellows boot. Protects the internal rack gear from dirt, moisture, and road debris, preventing premature wear on steering seals.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-steering-boot.png'
+          },
+          '68': {
+            name: 'Stabilizer Link (Honda)',
+            oemNumber: '51320-T5A-000',
+            category: 'Suspension',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'Front sway bar stabilizer link. Connects the stabilizer bar to the strut. Restores vehicle stability during cornering and stops rattling noises.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-stabilizer-link.png'
+          },
+          '69': {
+            name: 'Stabilizer Bush (Honda)',
+            oemNumber: '51306-T5A-000',
+            category: 'Suspension',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'Sway bar insulator bushing. Dampens suspension noise and coordinates sway bar movements for balanced handling.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-stabilizer-bush.png'
+          },
+          '70': {
+            name: 'Coil Spring (Honda)',
+            oemNumber: '51401-T5A-000',
+            category: 'Suspension',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'Suspension coil spring. Supports vehicle weight, maintains proper ride height, and absorbs road impacts for passenger comfort.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-coil-spring.png'
+          },
+          '71': {
+            name: 'Wheel Hub Bearing (Honda)',
+            oemNumber: '44300-T5A-000',
+            category: 'Suspension',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda CR-V 2013-2022'],
+            description: 'Double-row wheel hub bearing. Provides friction-free wheel rotation and supports axial load. Solves humming or growling wheel noises.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-wheel-bearing.png'
+          },
+          '72': {
+            name: 'Shock Absorber (Honda)',
+            oemNumber: '51611-T5A-000',
+            category: 'Suspension',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Suspension shock absorber strut assembly. Restores factory dampening performance, steering stability, and tyre traction under braking.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-shock-absorber.png'
+          },
+          '73': {
+            name: 'Clutch Release Bearing (Honda)',
+            oemNumber: '22810-RP8-005',
+            category: 'Transmission',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'Manual clutch release (throw-out) bearing. Ensures smooth clutch disengagement with low friction and noise.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-clutch-bearing.svg'
+          },
+          '74': {
+            name: 'Flywheel Assembly (Honda)',
+            oemNumber: '22100-RP8-005',
+            category: 'Transmission',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Engine clutch flywheel. Provides rotational inertia for engine smoothing and forms the mating surface for the clutch friction disc.',
+            stockStatus: 'Available to Order',
+            imagePath: '/images/parts-flywheel.png'
+          },
+          '75': {
+            name: 'Clutch Master Cylinder (Honda)',
+            oemNumber: '46920-T5A-000',
+            category: 'Transmission',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'Hydraulic clutch master cylinder. Converts pedal movement into fluid pressure. Replaces leaking cylinders to resolve clutch pedal sticking.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-clutch-mc.svg'
+          },
+          '76': {
+            name: 'Clutch Slave Cylinder (Honda)',
+            oemNumber: '46930-T5A-000',
+            category: 'Transmission',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'Clutch slave cylinder. Converts hydraulic pressure back into mechanical force to actuate the clutch fork.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-clutch-slave.svg'
+          },
+          '77': {
+            name: 'Drive Shaft / CV Axle (Honda)',
+            oemNumber: '44305-T5A-000',
+            category: 'Transmission',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Constant Velocity (CV) drive shaft axle assembly. Transfers rotational torque from the differential to front wheels, allowing vertical suspension movement.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-drive-shaft.png'
+          },
+          '78': {
+            name: 'CV Joint Kit (Honda)',
+            oemNumber: '44018-T5A-000',
+            category: 'Transmission',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'CV joint rebuild kit including joint, boot, grease, and clamps. Restores smooth wheel rotation without clicking during turns.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-cv-joint.svg'
+          },
+          '79': {
+            name: 'Clutch Kit (Honda)',
+            oemNumber: '22125-RP8-005',
+            category: 'Transmission',
+            modelCompatibility: ['Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Complete manual clutch replacement kit containing friction plate, pressure plate, and release bearing. Restores full clutch grab and power transmission.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-clutch-kit.svg'
+          },
+          '80': {
+            name: 'CVT Transmission Filter',
+            oemNumber: '25420-5T0-003',
+            category: 'Transmission',
+            modelCompatibility: ['Honda CR-V 2013-2022'],
+            description: 'Genuine automatic/CVT transmission fluid filter. Captures metal shaving deposits and friction material debris, protecting the sensitive CVT valves.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-cvt-filter.svg'
+          },
+          '81': {
+            name: 'Fuel Pump Assembly (Honda)',
+            oemNumber: '17045-T5A-000',
+            category: 'Electrical Parts',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'In-tank electric fuel pump assembly with sending unit. Restores reliable fuel pressure and flow to fuel rail, solving engine sputtering.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-fuel-pump.png'
+          },
+          '82': {
+            name: 'Throttle Body (Honda)',
+            oemNumber: '16400-5A2-A01',
+            category: 'Electrical Parts',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'Electronic throttle valve body. Controls the amount of air flowing into the engine based on driver accelerator input. Replaces units causing rough idle or limp mode.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-throttle-body.svg'
+          },
+          '83': {
+            name: 'Alternator Assembly (Honda)',
+            oemNumber: '31100-5A2-A01',
+            category: 'Electrical Parts',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: '12V engine alternator. Recharges the battery and powers the vehicles electrical accessories while the engine is running.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-alternator.png'
+          },
+          '84': {
+            name: 'Starter Motor (Honda)',
+            oemNumber: '31200-5A2-A01',
+            category: 'Electrical Parts',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Electric starter motor. Cranks the engine for startup. Heavy-duty construction ensures reliable starting performance under hot or cold conditions.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-starter-motor.svg'
+          },
+          '85': {
+            name: 'Car Battery (Honda)',
+            oemNumber: '31500-T5A-000',
+            category: 'Electrical Parts',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'High-cranking maintenance-free lead-acid battery. Delivers strong starting power and supports the vehicle electrical loads.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-battery.svg'
+          },
+          '86': {
+            name: 'Oxygen Sensor (Honda)',
+            oemNumber: '36531-5A2-A01',
+            category: 'Electrical Parts',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda CR-V 2013-2022'],
+            description: 'Exhaust oxygen (O2) sensor. Monitors oxygen levels in exhaust gas to help the engine controller adjust fuel trims for optimal mileage.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-oxygen-sensor.svg'
+          },
+          '87': {
+            name: 'Crankshaft Position Sensor (Honda)',
+            oemNumber: '37500-R1A-A01',
+            category: 'Electrical Parts',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'Engine crankshaft speed and position sensor. Critical for ignition timing and fuel injection synchronization.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-crankshaft-sensor.svg'
+          },
+          '88': {
+            name: 'Camshaft Position Sensor (Honda)',
+            oemNumber: '37510-R1A-A01',
+            category: 'Electrical Parts',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'Engine camshaft phase position sensor. Determines cylinder combustion order and coordinates variable valve timing operation.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-camshaft-sensor.svg'
+          },
+          '89': {
+            name: 'MAP Sensor (Honda)',
+            oemNumber: '37830-RNA-A01',
+            category: 'Electrical Parts',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'Manifold Absolute Pressure (MAP) sensor. Measures air pressure in intake manifold to calculate correct engine load and fuel injection quantity.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-map-sensor.svg'
+          },
+          '90': {
+            name: 'Ignition Coil Pack (Honda)',
+            oemNumber: '30520-5A2-A01',
+            category: 'Electrical Parts',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda Civic 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'High voltage direct ignition coil. Fits over the spark plug to deliver intense spark energy, eliminating cylinder misfires.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-ignition-coil.svg'
+          },
+          '91': {
+            name: 'AC Compressor (Honda)',
+            oemNumber: '38810-5A2-A01',
+            category: 'Cooling System',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Air conditioning refrigerant compressor. Pumps and pressurizes the R134a gas through the AC system to generate ice-cold cabin temperatures.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-ac-compressor.svg'
+          },
+          '92': {
+            name: 'AC Condenser (Honda)',
+            oemNumber: '80110-T5A-000',
+            category: 'Cooling System',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'AC heat exchanger condenser. Sits in front of the radiator to cool down and liquefy hot high-pressure AC refrigerant.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-ac-condenser.svg'
+          },
+          '93': {
+            name: 'AC Blower Motor (Honda)',
+            oemNumber: '79310-T5A-000',
+            category: 'Cooling System',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'HVAC cabin blower motor with fan wheel. Circulates cooled or heated air through cabin dashboard vents.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-blower-motor.svg'
+          },
+          '94': {
+            name: 'AC Evaporator Core (Honda)',
+            oemNumber: '80211-T5A-000',
+            category: 'Cooling System',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'AC evaporator core. Located inside the dashboard HVAC box. Expands coolant gas to cool down the airflow pushed into cabin.',
+            stockStatus: 'Available to Order',
+            imagePath: '/images/parts-ac-evaporator.svg'
+          },
+          '95': {
+            name: 'Expansion Valve (AC)',
+            oemNumber: '80220-T5A-000',
+            category: 'Cooling System',
+            modelCompatibility: ['Honda Amaze 2013-2024'],
+            description: 'AC thermal expansion valve. Meters the liquid refrigerant flow into evaporator core for proper cooling control without freezing.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-expansion-valve.svg'
+          },
+          '96': {
+            name: 'Front Bumper (Honda)',
+            oemNumber: '71101-T5A-000',
+            category: 'Body Parts',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Genuine front bumper cover. Impact-resistant plastic primed and ready for painting. Perfect factory alignment and gaps.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-front-bumper.svg'
+          },
+          '97': {
+            name: 'Rear Bumper (Honda)',
+            oemNumber: '71501-T5A-000',
+            category: 'Body Parts',
+            modelCompatibility: ['Honda Amaze 2013-2024', 'Honda WR-V 2017-2023', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Genuine rear bumper cover face. Primed plastic bumper skin engineered to restore factory aesthetics.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-rear-bumper.svg'
+          },
+          '98': {
+            name: 'Headlamp Unit (Honda)',
+            oemNumber: '33100-T5A-000',
+            category: 'Body Parts',
+            modelCompatibility: ['Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Front headlamp assembly. Features clear UV-coated polycarbonate lens and internal reflector geometries for optimal light dispersion.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-headlamp.svg'
+          },
+          '99': {
+            name: 'Tail Lamp Unit (Honda)',
+            oemNumber: '33500-T5A-000',
+            category: 'Body Parts',
+            modelCompatibility: ['Honda Jazz 2015-2022', 'Honda WR-V 2017-2023', 'Honda Civic 2016-2021', 'Honda BR-V 2016-2021', 'Honda CR-V 2013-2022'],
+            description: 'Rear tail light assembly. Replaces cracked or faded tail lamps. Perfectly matches factory light output and harness connections.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-tail-lamp.svg'
+          },
+          '100': {
+            name: 'Side Door Mirror (Honda)',
+            oemNumber: '76200-T5A-000',
+            category: 'Body Parts',
+            modelCompatibility: ['Honda CR-V 2013-2022'],
+            description: 'Side view door mirror assembly. Electric adjustment with heated glass. Primed cover ready for paint.',
+            stockStatus: 'In Stock',
+            imagePath: '/images/parts-side-mirror.svg'
           }
         };
 

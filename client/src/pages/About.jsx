@@ -34,8 +34,7 @@ const About = () => {
             </p>
             <div className="grid grid-cols-2 gap-8">
               <div>
-                <h4 className="text-primary font-bold text-3xl mb-1">28+</h4>
-                <p className="text-gray-500 text-sm">Years of Experience</p>
+                <h4 className="text-primary font-bold text-3xl mb-1">Since 1980</h4>
               </div>
               <div>
                 <h4 className="text-primary font-bold text-3xl mb-1">50k+</h4>

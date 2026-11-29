@@ -1,0 +1,17 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <ellipse cx="200" cy="310" rx="110" ry="12" fill="rgba(0,0,0,0.05)" filter="blur(6px)"/>
+  <defs>
+    <linearGradient id="m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7f8c8d"/><stop offset="50%" stop-color="#bdc3c7"/><stop offset="100%" stop-color="#2c3e50"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(90, 100)">
+    <rect x="60" y="30" width="150" height="110" fill="url(#m)" rx="10" stroke="#7f8c8d" stroke-width="2"/>
+    <rect x="10" y="40" width="50" height="90" fill="url(#m)" stroke="#7f8c8d" stroke-width="2"/>
+    <circle cx="35" cy="85" r="45" fill="none" stroke="#7f8c8d" stroke-width="8"/>
+    <circle cx="35" cy="85" r="25" fill="#2c3e50"/>
+    <rect x="90" y="10" width="30" height="20" fill="url(#m)" rx="2"/>
+    <rect x="150" y="10" width="30" height="20" fill="url(#m)" rx="2"/>
+  </g>
+</svg>

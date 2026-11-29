@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <ellipse cx="200" cy="290" rx="90" ry="12" fill="rgba(0,0,0,0.05)" filter="blur(6px)"/>
+  <defs>
+    <linearGradient id="m1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7f8c8d"/><stop offset="50%" stop-color="#ecf0f1"/><stop offset="100%" stop-color="#95a5a6"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2c3e50"/><stop offset="50%" stop-color="#34495e"/><stop offset="100%" stop-color="#2c3e50"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(110, 80)">
+    <rect x="75" y="170" width="30" height="50" fill="url(#m1)" rx="2"/>
+    <line x1="75" y1="185" x2="105" y2="185" stroke="#7f8c8d" stroke-width="2"/>
+    <line x1="75" y1="195" x2="105" y2="195" stroke="#7f8c8d" stroke-width="2"/>
+    <line x1="75" y1="205" x2="105" y2="205" stroke="#7f8c8d" stroke-width="2"/>
+    <polygon points="50,110 130,110 145,170 35,170" fill="url(#m1)" stroke="#7f8c8d" stroke-width="1"/>
+    <rect x="60" y="40" width="60" height="70" fill="url(#m2)" rx="5"/>
+    <rect x="75" y="0" width="30" height="40" fill="url(#m1)" rx="2"/>
+    <path d="M 70 15 L 110 15 L 90 8 Z" fill="#7f8c8d"/>
+    <path d="M 70 28 L 110 28 L 90 21 Z" fill="#7f8c8d"/>
+  </g>
+</svg>

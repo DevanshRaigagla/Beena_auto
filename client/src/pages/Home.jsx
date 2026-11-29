@@ -103,7 +103,7 @@ const Home = () => {
             <div className="flex items-center gap-4 text-white">
               <div className="p-3 bg-white/5 rounded-full border border-white/10"><Award size={24} className="text-[#e32636]" /></div>
               <div>
-                <h4 className="text-sm font-bold mb-0.5">28+ Years of Trust</h4>
+                <h4 className="text-sm font-bold mb-0.5">46 Years of Experience</h4>
                 <p className="text-xs text-gray-400 font-light">Serving car owners and workshops</p>
               </div>
             </div>
@@ -189,7 +189,7 @@ const Home = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
             {[
               { icon: <ShieldCheck size={32} />, title: '100% Genuine', desc: 'All parts sourced directly from authorized Honda manufacturers. Quality you can trust.' },
-              { icon: <Award size={32} />, title: '28+ Years Trust', desc: 'Serving car owners and workshops since 1998 with dedication and expertise.' },
+              { icon: <Award size={32} />, title: '46 Years Trust', desc: 'Serving car owners and workshops since 1998 with dedication and expertise.' },
             ].map((item, idx) => (
               <div key={idx} className="text-center p-8 rounded-2xl bg-gray-50 border border-gray-100">
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 text-primary mb-5">
