@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ShieldCheck, Zap, Award, Search, Filter, Star, Truck, Clock } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Award, Truck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import bgImage from '../Images/background.png';
 import { useSEO } from '../seo/useSEO';
@@ -10,7 +10,7 @@ const HOME_SEO = {
   description:
     'Buy 100% genuine Honda, BMW & Mercedes spare parts in Mumbai. Engine, brake, suspension, transmission & electrical parts for City, Amaze, Civic, CR-V, 3 Series, C-Class & more. 46 years of trust since 1980.',
   keywords:
-    'genuine Honda spare parts Mumbai, Honda City parts, Honda Amaze parts, Honda Civic spare parts, Honda CR-V parts, Honda Jazz parts, Honda WR-V parts, Honda Elevate parts, Honda BR-V parts, Honda Accord parts, BMW spare parts Mumbai, BMW 3 Series parts, BMW X5 parts, BMW 5 Series parts, Mercedes spare parts Mumbai, Mercedes C-Class parts, Mercedes E-Class parts, Mercedes GLE parts, engine parts, brake pads, brake disc, suspension parts, steering parts, transmission parts, oil filter, air filter, CVT belt, timing chain, spark plug, Beena Auto Accessories, auto parts shop Lamington Road Mumbai, genuine OEM parts India',
+    'genuine Honda spare parts Mumbai, Honda City parts, Honda Amaze parts, Honda Civic spare parts, Honda CR-V parts, Honda Jazz parts, Honda WR-V parts, Honda Elevate parts, Honda BR-V parts, Honda Accord parts, Honda i-VTEC engine parts, Honda i-DTEC diesel parts, BMW spare parts Mumbai, BMW 3 Series parts, BMW X5 parts, BMW 5 Series parts, BMW spare parts Opera House Mumbai, Mercedes spare parts Mumbai, Mercedes C-Class parts, Mercedes E-Class parts, Mercedes GLE parts, Mercedes spare parts Opera House Mumbai, engine parts, brake pads, brake disc, suspension parts, steering parts, transmission parts, oil filter, air filter, CVT belt, timing chain, spark plug, Beena Auto Accessories, auto parts shop Lamington Road Mumbai, 4 wheeler spare parts Lamington Road, car spare parts wholesale Mumbai, genuine OEM parts India',
   canonical: '/',
   schema: {
     '@context': 'https://schema.org',
@@ -28,18 +28,32 @@ const HOME_SEO = {
         },
       },
       {
+        '@type': 'WebPage',
+        '@id': 'https://beena-auto.vercel.app/#webpage',
+        url: 'https://beena-auto.vercel.app/',
+        name: 'Beena Auto Accessories | Genuine Honda, BMW & Mercedes Spare Parts Mumbai',
+        isPartOf: { '@id': 'https://beena-auto.vercel.app/#website' },
+        about: { '@id': 'https://beena-auto.vercel.app/#business' },
+      },
+      {
         '@type': ['AutoPartsStore', 'LocalBusiness'],
         '@id': 'https://beena-auto.vercel.app/#business',
         name: 'Beena Auto Accessories',
         url: 'https://beena-auto.vercel.app/',
         logo: 'https://beena-auto.vercel.app/logo.png',
         image: 'https://beena-auto.vercel.app/logo.png',
-        description: '100% genuine Honda, BMW & Mercedes spare parts supplier in Mumbai. Authorized dealer with 46 years of experience.',
+        description: '100% genuine Honda, BMW & Mercedes spare parts supplier at Lamington Road, Opera House, Mumbai since 1980.',
         telephone: '+918779732651',
         email: 'mjr6142@gmail.com',
         priceRange: '₹₹',
         currenciesAccepted: 'INR',
         paymentAccepted: 'Cash, UPI, Bank Transfer',
+        areaServed: [
+          { '@type': 'City', name: 'Mumbai' },
+          { '@type': 'State', name: 'Maharashtra' },
+          { '@type': 'Country', name: 'India' },
+        ],
+        hasMap: 'https://maps.google.com/maps?q=428,+Lamington+Rd,+Opera+House,+Mumbai,+Maharashtra+400004',
         openingHoursSpecification: [
           { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens: '10:00', closes: '20:00' },
         ],
@@ -67,7 +81,6 @@ const HOME_SEO = {
             { '@type': 'OfferCatalog', name: 'Filters' },
           ],
         },
-        aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', reviewCount: '120', bestRating: '5' },
         sameAs: [],
       },
       {
@@ -106,9 +119,8 @@ const fadeUp = { hidden: { opacity: 0, y: 30 }, show: (i) => ({ opacity: 1, y: 0
 
 const Home = () => {
   useSEO(HOME_SEO);
-  const [selectedBrand, setSelectedBrand] = useState('Honda');
-  const filteredModels = MODELS.filter(m => m.brand === selectedBrand);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedBrand, setSelectedBrand] = useState('All');
+  const filteredModels = selectedBrand === 'All' ? MODELS : MODELS.filter(m => m.brand === selectedBrand);
 
   return (
     <div className="overflow-x-hidden">
@@ -214,8 +226,8 @@ const Home = () => {
           </div>
 
           {/* Brand Tabs */}
-          <div className="flex justify-center gap-2 md:gap-4 mb-12">
-            {['Honda', 'BMW', 'Mercedes'].map(brand => (
+          <div className="flex flex-wrap justify-center gap-2 md:gap-4 mb-12">
+            {['All', 'Honda', 'BMW', 'Mercedes'].map(brand => (
               <button
                 key={brand}
                 onClick={() => setSelectedBrand(brand)}
@@ -272,8 +284,9 @@ const Home = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
             {[
-              { icon: <ShieldCheck size={32} />, title: '100% Genuine', desc: 'All parts sourced directly from authorized Honda manufacturers. Quality you can trust.' },
-              { icon: <Award size={32} />, title: '46 Years Trust', desc: 'Serving car owners and workshops since 1980 with dedication and expertise.' },
+              { icon: <ShieldCheck size={32} />, title: '100% Genuine OEM', desc: 'Authentic replacement parts for Honda, BMW & Mercedes vehicles sourced from trusted OEM channels.' },
+              { icon: <Award size={32} />, title: '46 Years Trust', desc: 'Serving car owners, workshops & garages since 1980 from 428 Lamington Road, Opera House, Mumbai.' },
+              { icon: <Truck size={32} />, title: 'Fast Mumbai & Pan-India Dispatch', desc: 'Same-day Mumbai dispatch for in-stock engine, brake, suspension & CVT components across India.' },
             ].map((item, idx) => (
               <div key={idx} className="text-center p-8 rounded-2xl bg-gray-50 border border-gray-100">
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 text-primary mb-5">

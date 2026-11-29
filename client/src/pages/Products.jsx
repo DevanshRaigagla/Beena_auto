@@ -113,7 +113,7 @@ const Products = () => {
     description:
       'Shop 100+ genuine OEM spare parts for Honda City, Amaze, Civic, CR-V, Jazz, Elevate, BMW 3 Series, X5, 5 Series, Mercedes C-Class, E-Class & GLE. Engine, brake, suspension, filters, electrical & more. Mumbai.',
     keywords:
-      'buy Honda spare parts online India, Honda City brake pads price, Honda Amaze engine parts, genuine Honda oil filter, Honda CVT belt price, Honda timing chain kit, Honda suspension parts price, BMW M-Sport brake pads, BMW engine oil filter, Mercedes AirMatic shock absorber, Mercedes ceramic brake pads, OEM auto parts India, genuine replacement parts India, spare parts catalog online Mumbai, Honda parts OEM number India',
+      'buy Honda spare parts online India, Honda City brake pads price Mumbai, Honda Amaze engine parts, Honda i-VTEC engine parts, Honda i-DTEC diesel parts, genuine Honda oil filter, Honda CVT belt price, Honda timing chain kit, Honda suspension parts price, BMW M-Sport brake pads, BMW engine oil filter, Mercedes AirMatic shock absorber, Mercedes ceramic brake pads, OEM auto parts India, genuine replacement parts India, spare parts catalog online Mumbai, 4 wheeler spare parts Lamington Road',
     canonical: '/products',
     schema: {
       '@context': 'https://schema.org',
@@ -146,9 +146,8 @@ const Products = () => {
             item: {
               '@type': 'Product',
               name: p.name,
-              description: `Genuine OEM ${p.name} compatible with ${p.cars}. OEM Part: ${p.oem}`,
-              sku: p.oem,
-              mpn: p.oem,
+              description: `Genuine ${p.name} compatible with ${p.cars}. Available at Beena Auto Accessories Mumbai.`,
+              sku: `BA-${p.id}`,
               category: p.category,
               brand: { '@type': 'Brand', name: p.cars.split(',')[0].trim().split(' ')[0] },
               offers: { '@type': 'Offer', availability: 'https://schema.org/InStock', priceCurrency: 'INR', seller: { '@type': 'Organization', name: 'Beena Auto Accessories' } },

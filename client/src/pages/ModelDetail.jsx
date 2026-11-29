@@ -161,7 +161,7 @@ const ModelDetail = () => {
                     <h4 className="text-xl font-bold text-secondary mb-4 italic leading-tight">{part.name}</h4>
                     <div className="flex gap-4 mt-auto">
                        <Link to={`/products/${part.id}`} className="flex-grow bg-gray-100 text-gray-600 py-3 rounded-lg text-center font-bold text-xs hover:bg-gray-200 transition-colors uppercase tracking-widest font-bold">Details</Link>
-                       <a href={`https://wa.me/918779732651?text=Hi,%20I'm%20interested%20in%20the%20${encodeURIComponent(part.name)}%20(OEM:%20${part.oem})%20for%20my%20${encodeURIComponent(model.name)}.`} target="_blank" rel="noopener noreferrer" aria-label={`Ask on WhatsApp about ${part.name}`} className="bg-primary text-white p-3 rounded-lg hover:bg-primary-dark transition-colors"><MessageCircle size={18} /></a>
+                       <a href={`https://wa.me/918779732651?text=Hi,%20I'm%20interested%20in%20the%20${encodeURIComponent(part.name)}%20(Ref%20%23${part.id})%20for%20my%20${encodeURIComponent(model.name)}.`} target="_blank" rel="noopener noreferrer" aria-label={`Ask on WhatsApp about ${part.name}`} className="bg-primary text-white p-3 rounded-lg hover:bg-primary-dark transition-colors"><MessageCircle size={18} /></a>
                     </div>
                  </div>
               </div>

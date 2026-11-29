@@ -3,6 +3,12 @@ import { useParams, Link } from 'react-router-dom';
 import { MessageCircle, ShieldCheck, Truck, RotateCcw, ArrowLeft } from 'lucide-react';
 import { useSEO } from '../seo/useSEO';
 
+const getMaskedOemPrefix = (oem = '') => {
+  if (!oem) return 'OEM-';
+  const splitIdx = Math.max(4, Math.ceil(oem.length / 2));
+  return oem.slice(0, splitIdx);
+};
+
 const ProductDetails = () => {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
@@ -27,9 +33,9 @@ const ProductDetails = () => {
         : 'https://schema.org/PreOrder';
 
     return {
-      title: `${product.name} (${product.oemNumber}) | ${product.category} | Beena Auto Mumbai`,
-      description: `${product.description} Compatible with ${product.modelCompatibility.join(', ')}. Genuine OEM part (${product.oemNumber}) at Beena Auto Accessories Mumbai.`,
-      keywords: `${product.name}, ${product.oemNumber}, ${product.category}, ${product.modelCompatibility.join(', ')}, genuine ${brand} spare parts Mumbai, Beena Auto Accessories`,
+      title: `${product.name} | ${product.category} | Beena Auto Mumbai`,
+      description: `${product.description} Compatible with ${product.modelCompatibility.join(', ')}. Genuine ${brand} replacement part available at Beena Auto Accessories, Lamington Road, Mumbai.`,
+      keywords: `${product.name}, ${product.category}, ${product.modelCompatibility.join(', ')}, genuine ${brand} spare parts Mumbai, ${brand} ${product.name} price Mumbai, Beena Auto Accessories`,
       canonical: `/products/${id}`,
       ogImage: imageUrl,
       schema: {
@@ -40,8 +46,7 @@ const ProductDetails = () => {
             '@id': `https://beena-auto.vercel.app/products/${id}#product`,
             name: product.name,
             description: product.description,
-            sku: product.oemNumber,
-            mpn: product.oemNumber,
+            sku: `BA-${id}`,
             category: product.category,
             image: imageUrl,
             brand: { '@type': 'Brand', name: brand },
@@ -1022,12 +1027,21 @@ const ProductDetails = () => {
 
           {/* Details */}
           <div>
-             <div className="flex items-center space-x-3 mb-4">
-               <span className="bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-sm uppercase tracking-widest">Spare Part</span>
+             <div className="flex flex-wrap items-center gap-3 mb-4">
+               <span className="bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-sm uppercase tracking-widest">{product.category}</span>
                <span className="bg-gray-100 text-gray-600 text-[10px] font-bold px-3 py-1 rounded-sm uppercase tracking-widest italic">{product.stockStatus}</span>
              </div>
              
-             <h1 className="text-4xl font-extrabold text-secondary mb-2 italic tracking-tight leading-tight">{product.name}</h1>
+             <h1 className="text-4xl font-extrabold text-secondary mb-3 italic tracking-tight leading-tight">{product.name}</h1>
+
+             <div className="inline-flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-lg px-3.5 py-2 mb-6 text-xs text-gray-600">
+               <span className="font-bold uppercase tracking-wider text-secondary">Part Ref:</span>
+               <span className="font-mono font-semibold tracking-wider">
+                 {getMaskedOemPrefix(product.oemNumber)}
+                 <span className="blur-[4px] select-none ml-0.5 text-gray-500" aria-hidden="true">XXXXXX</span>
+               </span>
+               <span className="text-[10px] text-gray-400 italic ml-2">(Verify full fitment via WhatsApp)</span>
+             </div>
 
              <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 mb-8">
                <h4 className="text-xs font-bold text-secondary mb-3 uppercase tracking-widest">Compatible Models</h4>
