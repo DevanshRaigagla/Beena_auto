@@ -178,7 +178,7 @@ const Home = () => {
     <div className="overflow-x-hidden">
 
       {/* ── HERO ──────────────────────────────────────────────────────── */}
-      <section className="relative min-h-screen flex items-center bg-black overflow-hidden">
+      <section className="relative min-h-screen flex flex-col justify-between bg-black overflow-hidden pt-28 md:pt-32 pb-8">
         {/* Background image */}
         <div className="absolute inset-0 z-0">
           <img
@@ -188,12 +188,12 @@ const Home = () => {
             className="w-full h-full object-cover opacity-60"
           />
           {/* Gradient overlays */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30" />
         </div>
 
         {/* Content */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-auto py-8">
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
@@ -204,43 +204,44 @@ const Home = () => {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#b81d24] text-white rounded-sm text-[10px] font-bold uppercase tracking-widest mb-8"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#b81d24] text-white rounded-sm text-[10px] font-bold uppercase tracking-widest mb-6"
             >
               <span className="font-serif italic font-bold">H</span> GENUINE HONDA PARTS SPECIALIST
             </motion.div>
 
-            <h1 className="text-5xl md:text-7xl font-bold leading-[1.1] mb-6 text-white tracking-tight">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.08] mb-5 text-white tracking-tight">
               Genuine Parts.<br />
               <span className="text-[#e32636]">Perfect Fit.</span><br />
               Honda Performance.
             </h1>
 
-            <p className="text-lg text-gray-300 mb-8 leading-relaxed font-light max-w-lg">
+            <p className="text-base md:text-lg text-gray-300 mb-7 leading-relaxed font-light max-w-lg">
               Original Honda, BMW &amp; Mercedes auto spare parts in Mumbai — engineered for durability, reliability, and peak performance since 1980.
             </p>
 
-            {/* Quick Part Search Bar */}
-            <form onSubmit={handleHeroSearch} className="flex flex-col sm:flex-row gap-2 mb-6 max-w-xl">
-              <div className="relative flex-grow">
-                <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-                <input
-                  type="text"
-                  value={heroQuery}
-                  onChange={(e) => setHeroQuery(e.target.value)}
-                  placeholder="Search part or car (e.g. Honda City brake pads, CVT belt)..."
-                  aria-label="Search spare parts or car model"
-                  className="w-full pl-11 pr-4 py-3.5 rounded-md bg-white text-secondary placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-              </div>
+            {/* Sleek Glassmorphic Part Search Bar */}
+            <form
+              onSubmit={handleHeroSearch}
+              className="flex items-center bg-white/10 backdrop-blur-md border border-white/20 focus-within:border-white/50 rounded-xl p-1.5 mb-6 max-w-lg transition-colors"
+            >
+              <Search size={18} className="text-gray-300 ml-3 mr-2.5 shrink-0" />
+              <input
+                type="text"
+                value={heroQuery}
+                onChange={(e) => setHeroQuery(e.target.value)}
+                placeholder="Search part or car (e.g. City brake pads, CVT belt)..."
+                aria-label="Search spare parts or car model"
+                className="w-full bg-transparent text-white placeholder-gray-300/80 text-sm py-2 pr-3 focus:outline-none"
+              />
               <button
                 type="submit"
-                className="bg-primary hover:bg-primary-dark text-white px-6 py-3.5 rounded-md font-bold text-sm whitespace-nowrap transition-colors"
+                className="bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-lg font-semibold text-xs uppercase tracking-wider whitespace-nowrap transition-colors"
               >
-                Find Part
+                Search
               </button>
             </form>
 
-            <div className="flex flex-col sm:flex-row gap-4 mb-24">
+            <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 to="/categories"
                 className="bg-[#cc0000] hover:bg-[#aa0000] text-white px-8 py-4 rounded-md font-bold flex items-center justify-center transition-all"
@@ -257,18 +258,16 @@ const Home = () => {
           </motion.div>
         </div>
 
-        {/* Floating Stats Bar */}
-        <div className="absolute bottom-8 left-0 right-0 z-20 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl p-6 flex flex-col sm:flex-row justify-around items-center gap-6">
+        {/* Bottom Stats Bar (flex flow — never overlaps buttons) */}
+        <div className="relative z-20 w-full px-4 sm:px-6 lg:px-8 mt-6">
+          <div className="max-w-7xl mx-auto bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row justify-around items-center gap-6">
             <div className="flex items-center gap-4 text-white">
               <div className="p-3 bg-white/5 rounded-full border border-white/10"><ShieldCheck size={24} className="text-[#e32636]" /></div>
               <div>
                 <h4 className="text-sm font-bold mb-0.5">100% Genuine Parts</h4>
-                <p className="text-xs text-gray-400 font-light">Authorized & trusted by Honda</p>
+                <p className="text-xs text-gray-400 font-light">Authorized &amp; trusted quality</p>
               </div>
             </div>
-
-            {/* Removed Fast Shipping and Expert Support as requested */}
 
             <div className="flex items-center gap-4 text-white">
               <div className="p-3 bg-white/5 rounded-full border border-white/10"><Award size={24} className="text-[#e32636]" /></div>
@@ -278,11 +277,6 @@ const Home = () => {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/40 text-xs">
-          <div className="w-px h-12 bg-gradient-to-b from-white/40 to-transparent animate-pulse" />
         </div>
       </section>
 
