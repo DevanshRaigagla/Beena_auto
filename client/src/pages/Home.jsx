@@ -178,7 +178,7 @@ const Home = () => {
     <div className="overflow-x-hidden">
 
       {/* ── HERO ──────────────────────────────────────────────────────── */}
-      <section className="relative min-h-screen flex flex-col justify-between bg-black overflow-hidden pt-28 md:pt-32 pb-8">
+      <section className="relative min-h-screen flex flex-col justify-between bg-black overflow-hidden pt-24 pb-6">
         {/* Background image */}
         <div className="absolute inset-0 z-0">
           <img
@@ -189,67 +189,47 @@ const Home = () => {
           />
           {/* Gradient overlays */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
         </div>
 
         {/* Content */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-auto py-8">
-          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-auto py-4">
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.9, ease: 'easeOut' }}
+            className="max-w-2xl"
+          >
             <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.9, ease: 'easeOut' }}
-              className="max-w-2xl"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#b81d24] text-white rounded-sm text-[10px] font-bold uppercase tracking-widest mb-5"
             >
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#b81d24] text-white rounded-sm text-[10px] font-bold uppercase tracking-widest mb-6"
-              >
-                <span className="font-serif italic font-bold">H</span> GENUINE HONDA PARTS SPECIALIST
-              </motion.div>
-
-              <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.08] mb-5 text-white tracking-tight">
-                Genuine Parts.<br />
-                <span className="text-[#e32636]">Perfect Fit.</span><br />
-                Honda Performance.
-              </h1>
-
-              <p className="text-base md:text-lg text-gray-300 mb-8 leading-relaxed font-light max-w-lg">
-                Original Honda, BMW &amp; Mercedes auto spare parts in Mumbai — engineered for durability, reliability, and peak performance since 1980.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link
-                  to="/categories"
-                  className="bg-[#cc0000] hover:bg-[#aa0000] text-white px-8 py-4 rounded-md font-bold flex items-center justify-center transition-all"
-                >
-                  Explore Parts Catalog <ArrowRight size={20} className="ml-2" />
-                </Link>
-                <Link
-                  to="/quote"
-                  className="bg-transparent hover:bg-white/10 text-white border border-white/40 px-8 py-4 rounded-md font-bold flex items-center justify-center transition-all"
-                >
-                  Request a Quote
-                </Link>
-              </div>
+              <span className="font-serif italic font-bold">H</span> GENUINE HONDA PARTS SPECIALIST
             </motion.div>
 
-            {/* Curved Glassmorphic Part Search Bar (Top-Right on Desktop) */}
-            <motion.form
-              initial={{ opacity: 0, y: -15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] mb-4 text-white tracking-tight">
+              Genuine Parts.<br />
+              <span className="text-[#e32636]">Perfect Fit.</span><br />
+              Honda Performance.
+            </h1>
+
+            <p className="text-base text-gray-300 mb-6 leading-relaxed font-light max-w-lg">
+              Original Honda, BMW &amp; Mercedes auto spare parts in Mumbai — engineered for durability, reliability, and peak performance since 1980.
+            </p>
+
+            {/* Curved Glassmorphic Part Search Bar */}
+            <form
               onSubmit={handleHeroSearch}
-              className="w-full lg:w-[420px] lg:mt-1 shrink-0 flex items-center bg-black/55 backdrop-blur-md border border-white/25 focus-within:border-white/60 rounded-full p-1.5 shadow-2xl transition-colors"
+              className="w-full max-w-lg flex items-center bg-black/55 backdrop-blur-md border border-white/25 focus-within:border-white/60 rounded-full p-1.5 mb-5 shadow-2xl transition-colors"
             >
               <Search size={18} className="text-gray-300 ml-4 mr-2.5 shrink-0" />
               <input
                 type="text"
                 value={heroQuery}
                 onChange={(e) => setHeroQuery(e.target.value)}
-                placeholder="Search part or car (e.g. City brake pads)..."
+                placeholder="Search parts or car (e.g. City brake pads)..."
                 aria-label="Search spare parts or car model"
                 className="w-full bg-transparent text-white placeholder-gray-300/80 text-sm py-2 pr-3 focus:outline-none"
               />
@@ -259,15 +239,30 @@ const Home = () => {
               >
                 Search
               </button>
-            </motion.form>
-          </div>
+            </form>
+
+            <div className="flex flex-col sm:flex-row gap-3.5">
+              <Link
+                to="/categories"
+                className="bg-[#cc0000] hover:bg-[#aa0000] text-white px-7 py-3.5 rounded-md font-bold text-sm flex items-center justify-center transition-all"
+              >
+                Explore Parts Catalog <ArrowRight size={18} className="ml-2" />
+              </Link>
+              <Link
+                to="/quote"
+                className="bg-transparent hover:bg-white/10 text-white border border-white/40 px-7 py-3.5 rounded-md font-bold text-sm flex items-center justify-center transition-all"
+              >
+                Request a Quote
+              </Link>
+            </div>
+          </motion.div>
         </div>
 
         {/* Bottom Stats Bar (flex flow — never overlaps buttons) */}
-        <div className="relative z-20 w-full px-4 sm:px-6 lg:px-8 mt-6">
-          <div className="max-w-7xl mx-auto bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row justify-around items-center gap-6">
+        <div className="relative z-20 w-full px-4 sm:px-6 lg:px-8 mt-4">
+          <div className="max-w-7xl mx-auto bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl px-6 py-4 flex flex-col sm:flex-row justify-around items-center gap-4">
             <div className="flex items-center gap-4 text-white">
-              <div className="p-3 bg-white/5 rounded-full border border-white/10"><ShieldCheck size={24} className="text-[#e32636]" /></div>
+              <div className="p-2.5 bg-white/5 rounded-full border border-white/10"><ShieldCheck size={22} className="text-[#e32636]" /></div>
               <div>
                 <h4 className="text-sm font-bold mb-0.5">100% Genuine Parts</h4>
                 <p className="text-xs text-gray-400 font-light">Authorized &amp; trusted quality</p>
@@ -275,7 +270,7 @@ const Home = () => {
             </div>
 
             <div className="flex items-center gap-4 text-white">
-              <div className="p-3 bg-white/5 rounded-full border border-white/10"><Award size={24} className="text-[#e32636]" /></div>
+              <div className="p-2.5 bg-white/5 rounded-full border border-white/10"><Award size={22} className="text-[#e32636]" /></div>
               <div>
                 <h4 className="text-sm font-bold mb-0.5">46 Years of Experience</h4>
                 <p className="text-xs text-gray-400 font-light">Serving car owners and workshops</p>
