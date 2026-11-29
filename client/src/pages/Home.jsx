@@ -3,6 +3,89 @@ import { motion } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Zap, Award, Search, Filter, Star, Truck, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import bgImage from '../Images/background.png';
+import { useSEO } from '../seo/useSEO';
+
+const HOME_SEO = {
+  title: 'Beena Auto Accessories | Genuine Honda, BMW & Mercedes Spare Parts Mumbai',
+  description:
+    'Buy 100% genuine Honda, BMW & Mercedes spare parts in Mumbai. Engine, brake, suspension, transmission & electrical parts for City, Amaze, Civic, CR-V, 3 Series, C-Class & more. 46 years of trust since 1980.',
+  keywords:
+    'genuine Honda spare parts Mumbai, Honda City parts, Honda Amaze parts, Honda Civic spare parts, Honda CR-V parts, Honda Jazz parts, Honda WR-V parts, Honda Elevate parts, Honda BR-V parts, Honda Accord parts, BMW spare parts Mumbai, BMW 3 Series parts, BMW X5 parts, BMW 5 Series parts, Mercedes spare parts Mumbai, Mercedes C-Class parts, Mercedes E-Class parts, Mercedes GLE parts, engine parts, brake pads, brake disc, suspension parts, steering parts, transmission parts, oil filter, air filter, CVT belt, timing chain, spark plug, Beena Auto Accessories, auto parts shop Lamington Road Mumbai, genuine OEM parts India',
+  canonical: '/',
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': 'https://beena-auto.vercel.app/#website',
+        url: 'https://beena-auto.vercel.app/',
+        name: 'Beena Auto Accessories',
+        description: '100% Genuine Honda, BMW & Mercedes spare parts supplier in Mumbai since 1980.',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: { '@type': 'EntryPoint', urlTemplate: 'https://beena-auto.vercel.app/products?q={search_term_string}' },
+          'query-input': 'required name=search_term_string',
+        },
+      },
+      {
+        '@type': ['AutoPartsStore', 'LocalBusiness'],
+        '@id': 'https://beena-auto.vercel.app/#business',
+        name: 'Beena Auto Accessories',
+        url: 'https://beena-auto.vercel.app/',
+        logo: 'https://beena-auto.vercel.app/logo.png',
+        image: 'https://beena-auto.vercel.app/logo.png',
+        description: '100% genuine Honda, BMW & Mercedes spare parts supplier in Mumbai. Authorized dealer with 46 years of experience.',
+        telephone: '+918779732651',
+        email: 'mjr6142@gmail.com',
+        priceRange: '₹₹',
+        currenciesAccepted: 'INR',
+        paymentAccepted: 'Cash, UPI, Bank Transfer',
+        openingHoursSpecification: [
+          { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens: '10:00', closes: '20:00' },
+        ],
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: '428, Lamington Rd, Opera House',
+          addressLocality: 'Mumbai',
+          addressRegion: 'Maharashtra',
+          postalCode: '400004',
+          addressCountry: 'IN',
+        },
+        geo: { '@type': 'GeoCoordinates', latitude: '18.9548', longitude: '72.8259' },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Genuine Auto Spare Parts Catalog',
+          itemListElement: [
+            { '@type': 'OfferCatalog', name: 'Honda Spare Parts' },
+            { '@type': 'OfferCatalog', name: 'BMW Spare Parts' },
+            { '@type': 'OfferCatalog', name: 'Mercedes Spare Parts' },
+            { '@type': 'OfferCatalog', name: 'Engine Parts' },
+            { '@type': 'OfferCatalog', name: 'Brake Parts' },
+            { '@type': 'OfferCatalog', name: 'Suspension Parts' },
+            { '@type': 'OfferCatalog', name: 'Transmission Parts' },
+            { '@type': 'OfferCatalog', name: 'Electrical Parts' },
+            { '@type': 'OfferCatalog', name: 'Filters' },
+          ],
+        },
+        aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', reviewCount: '120', bestRating: '5' },
+        sameAs: [],
+      },
+      {
+        '@type': 'SiteNavigationElement',
+        name: ['Home', 'Categories', 'Models', 'Products', 'About', 'Contact', 'Request Quote'],
+        url: [
+          'https://beena-auto.vercel.app/',
+          'https://beena-auto.vercel.app/categories',
+          'https://beena-auto.vercel.app/models',
+          'https://beena-auto.vercel.app/products',
+          'https://beena-auto.vercel.app/about',
+          'https://beena-auto.vercel.app/contact',
+          'https://beena-auto.vercel.app/quote',
+        ],
+      },
+    ],
+  },
+};
 
 const MODELS = [
   { brand: 'Honda', name: 'Honda City', type: 'Premium Sedan', img: '/images/honda-city-gen.png' },
@@ -22,6 +105,7 @@ const MODELS = [
 const fadeUp = { hidden: { opacity: 0, y: 30 }, show: (i) => ({ opacity: 1, y: 0, transition: { delay: i * 0.12, duration: 0.6 } }) };
 
 const Home = () => {
+  useSEO(HOME_SEO);
   const [selectedBrand, setSelectedBrand] = useState('Honda');
   const filteredModels = MODELS.filter(m => m.brand === selectedBrand);
   const [searchQuery, setSearchQuery] = useState('');

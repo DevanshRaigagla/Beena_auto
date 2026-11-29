@@ -1,8 +1,62 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Target, Eye, ShieldCheck, Users, TrendingUp } from 'lucide-react';
+import { useSEO } from '../seo/useSEO';
+
+const ABOUT_SEO = {
+  title: 'About Beena Auto Accessories | Genuine Honda Parts Supplier Since 1980 | Mumbai',
+  description:
+    'Beena Auto Accessories is a trusted genuine Honda, BMW & Mercedes spare parts supplier in Mumbai since 1980. 46 years of experience, 50,000+ parts in catalog, authorized dealer support. Located at Lamington Road, Opera House.',
+  keywords:
+    'about Beena Auto Accessories, Honda parts dealer Mumbai, authorized Honda spare parts supplier India, genuine OEM auto parts dealer Mumbai, Honda parts shop Lamington Road, auto parts supplier Mumbai since 1980, 46 years auto parts experience Mumbai, Honda certified dealer Mumbai, wholesale Honda parts India, Honda City Amaze Civic parts dealer',
+  canonical: '/about',
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        '@id': 'https://beena-auto.vercel.app/about#webpage',
+        url: 'https://beena-auto.vercel.app/about',
+        name: 'About Beena Auto Accessories',
+        description: 'Learn about Beena Auto Accessories, Mumbai\'s trusted genuine Honda, BMW & Mercedes spare parts supplier since 1980.',
+        isPartOf: { '@id': 'https://beena-auto.vercel.app/#website' },
+        breadcrumb: {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beena-auto.vercel.app/' },
+            { '@type': 'ListItem', position: 2, name: 'About', item: 'https://beena-auto.vercel.app/about' },
+          ],
+        },
+      },
+      {
+        '@type': 'Organization',
+        '@id': 'https://beena-auto.vercel.app/#organization',
+        name: 'Beena Auto Accessories',
+        url: 'https://beena-auto.vercel.app/',
+        logo: { '@type': 'ImageObject', url: 'https://beena-auto.vercel.app/logo.png' },
+        foundingDate: '1980',
+        description: 'Premier distributor of 100% genuine Honda, BMW and Mercedes spare parts in Mumbai with over 46 years of experience.',
+        numberOfEmployees: { '@type': 'QuantitativeValue', value: 10 },
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: '428, Lamington Rd, Opera House',
+          addressLocality: 'Mumbai',
+          addressRegion: 'Maharashtra',
+          postalCode: '400004',
+          addressCountry: 'IN',
+        },
+        contactPoint: [
+          { '@type': 'ContactPoint', telephone: '+918779732651', contactType: 'customer service', availableLanguage: ['English', 'Hindi', 'Marathi'] },
+          { '@type': 'ContactPoint', email: 'mjr6142@gmail.com', contactType: 'sales', availableLanguage: ['English', 'Hindi'] },
+        ],
+        knowsAbout: ['Honda spare parts', 'BMW spare parts', 'Mercedes spare parts', 'OEM auto parts', 'Automotive components'],
+      },
+    ],
+  },
+};
 
 const About = () => {
+  useSEO(ABOUT_SEO);
   return (
     <div className="bg-white pt-20">
       {/* Hero Section */}

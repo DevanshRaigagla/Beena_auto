@@ -2,8 +2,60 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
+import { useSEO } from '../seo/useSEO';
+
+const MODELS_SEO = {
+  title: 'Honda, BMW & Mercedes Car Models | Genuine Spare Parts for Every Model | Beena Auto Mumbai',
+  description:
+    'Find genuine spare parts for Honda City, Amaze, Civic, Jazz, WR-V, CR-V, Elevate, BR-V, BMW 3 Series, X5, 5 Series, Mercedes C-Class, E-Class & GLE. OEM quality parts at Beena Auto Accessories Mumbai.',
+  keywords:
+    'Honda City spare parts, Honda Amaze spare parts, Honda Civic spare parts, Honda Jazz spare parts, Honda WR-V spare parts, Honda CR-V spare parts, Honda Elevate spare parts, Honda BR-V spare parts, BMW 3 Series spare parts, BMW X5 spare parts, BMW 5 Series spare parts, Mercedes C-Class spare parts, Mercedes E-Class spare parts, Mercedes GLE spare parts, genuine parts for Honda models, OEM parts BMW Mumbai, Mercedes parts dealer Mumbai, compatible Honda parts by model',
+  canonical: '/models',
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': 'https://beena-auto.vercel.app/models#webpage',
+        url: 'https://beena-auto.vercel.app/models',
+        name: 'Vehicle Models – Beena Auto Accessories',
+        description: 'Select your Honda, BMW or Mercedes model to browse compatible genuine spare parts.',
+        isPartOf: { '@id': 'https://beena-auto.vercel.app/#website' },
+        breadcrumb: {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beena-auto.vercel.app/' },
+            { '@type': 'ListItem', position: 2, name: 'Models', item: 'https://beena-auto.vercel.app/models' },
+          ],
+        },
+      },
+      {
+        '@type': 'ItemList',
+        name: 'Supported Car Models',
+        description: 'All Honda, BMW and Mercedes models supported by Beena Auto Accessories.',
+        numberOfItems: 13,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1,  name: 'Honda City', url: 'https://beena-auto.vercel.app/models/honda-city' },
+          { '@type': 'ListItem', position: 2,  name: 'Honda Amaze', url: 'https://beena-auto.vercel.app/models/honda-amaze' },
+          { '@type': 'ListItem', position: 3,  name: 'Honda Civic', url: 'https://beena-auto.vercel.app/models/honda-civic' },
+          { '@type': 'ListItem', position: 4,  name: 'Honda Jazz', url: 'https://beena-auto.vercel.app/models/honda-jazz' },
+          { '@type': 'ListItem', position: 5,  name: 'Honda WR-V', url: 'https://beena-auto.vercel.app/models/honda-wr-v' },
+          { '@type': 'ListItem', position: 6,  name: 'Honda CR-V', url: 'https://beena-auto.vercel.app/models/honda-cr-v' },
+          { '@type': 'ListItem', position: 7,  name: 'Honda Elevate', url: 'https://beena-auto.vercel.app/models/honda-elevate' },
+          { '@type': 'ListItem', position: 8,  name: 'BMW 3 Series', url: 'https://beena-auto.vercel.app/models/bmw-3' },
+          { '@type': 'ListItem', position: 9,  name: 'BMW X5', url: 'https://beena-auto.vercel.app/models/bmw-x5' },
+          { '@type': 'ListItem', position: 10, name: 'BMW 5 Series', url: 'https://beena-auto.vercel.app/models/bmw-5' },
+          { '@type': 'ListItem', position: 11, name: 'Mercedes C-Class', url: 'https://beena-auto.vercel.app/models/mercedes-c' },
+          { '@type': 'ListItem', position: 12, name: 'Mercedes E-Class', url: 'https://beena-auto.vercel.app/models/mercedes-e' },
+          { '@type': 'ListItem', position: 13, name: 'Mercedes GLE', url: 'https://beena-auto.vercel.app/models/mercedes-gle' },
+        ],
+      },
+    ],
+  },
+};
 
 const Models = () => {
+  useSEO(MODELS_SEO);
   const [selectedBrand, setSelectedBrand] = useState('All');
 
   const allModels = [

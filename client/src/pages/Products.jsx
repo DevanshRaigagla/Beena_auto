@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { Search, Filter, ArrowRight } from 'lucide-react';
+import { useSEO } from '../seo/useSEO';
 
 export const ALL_PRODUCTS = [
   { id: '0', name: 'Iridium Spark Plug Set', category: 'Engine Parts', oem: '12290-R48-H01', cars: 'Honda City, Amaze, Jazz, WR-V, Civic, BR-V, CR-V', img: '/images/parts-spark-plug.png' },
@@ -107,6 +108,56 @@ export const ALL_PRODUCTS = [
 ];
 
 const Products = () => {
+  useSEO({
+    title: 'Genuine Honda, BMW & Mercedes Spare Parts Catalog | 100+ OEM Parts | Beena Auto Mumbai',
+    description:
+      'Shop 100+ genuine OEM spare parts for Honda City, Amaze, Civic, CR-V, Jazz, Elevate, BMW 3 Series, X5, 5 Series, Mercedes C-Class, E-Class & GLE. Engine, brake, suspension, filters, electrical & more. Mumbai.',
+    keywords:
+      'buy Honda spare parts online India, Honda City brake pads price, Honda Amaze engine parts, genuine Honda oil filter, Honda CVT belt price, Honda timing chain kit, Honda suspension parts price, BMW M-Sport brake pads, BMW engine oil filter, Mercedes AirMatic shock absorber, Mercedes ceramic brake pads, OEM auto parts India, genuine replacement parts India, spare parts catalog online Mumbai, Honda parts OEM number India',
+    canonical: '/products',
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          '@id': 'https://beena-auto.vercel.app/products#webpage',
+          url: 'https://beena-auto.vercel.app/products',
+          name: 'Spare Parts Catalog – Beena Auto Accessories',
+          description: 'Complete catalog of 100+ genuine OEM spare parts for Honda, BMW and Mercedes vehicles.',
+          isPartOf: { '@id': 'https://beena-auto.vercel.app/#website' },
+          breadcrumb: {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beena-auto.vercel.app/' },
+              { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://beena-auto.vercel.app/products' },
+            ],
+          },
+        },
+        {
+          '@type': 'ItemList',
+          name: 'Genuine OEM Auto Spare Parts',
+          description: 'All available genuine Honda, BMW and Mercedes spare parts.',
+          numberOfItems: ALL_PRODUCTS.length,
+          itemListElement: ALL_PRODUCTS.slice(0, 20).map((p, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: p.name,
+            url: `https://beena-auto.vercel.app/products/${p.id}`,
+            item: {
+              '@type': 'Product',
+              name: p.name,
+              description: `Genuine OEM ${p.name} compatible with ${p.cars}. OEM Part: ${p.oem}`,
+              sku: p.oem,
+              mpn: p.oem,
+              category: p.category,
+              brand: { '@type': 'Brand', name: p.cars.split(',')[0].trim().split(' ')[0] },
+              offers: { '@type': 'Offer', availability: 'https://schema.org/InStock', priceCurrency: 'INR', seller: { '@type': 'Organization', name: 'Beena Auto Accessories' } },
+            },
+          })),
+        },
+      ],
+    },
+  });
   const [searchParams] = useSearchParams();
   const categoryParam = searchParams.get('category');
   

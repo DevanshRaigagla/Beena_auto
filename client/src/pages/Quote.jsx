@@ -1,8 +1,78 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle, HelpCircle } from 'lucide-react';
 import axios from 'axios';
+import { useSEO } from '../seo/useSEO';
+
+const QUOTE_SEO = {
+  title: 'Request a Quote | Genuine Honda, BMW & Mercedes Parts Inquiry | Beena Auto Mumbai',
+  description:
+    'Request a price quote for genuine Honda, BMW or Mercedes spare parts. Share your car model, VIN or OEM number. Our experts will get you the exact part at the best price. WhatsApp: +91 8779732651.',
+  keywords:
+    'Honda parts price inquiry Mumbai, request Honda spare parts quote, Honda City parts price, Honda Amaze spare parts cost, genuine Honda parts quotation, BMW parts price inquiry Mumbai, Mercedes parts quote India, VIN based parts identification, OEM number parts search, Honda parts availability check, spare parts inquiry form Mumbai',
+  canonical: '/quote',
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': 'https://beena-auto.vercel.app/quote#webpage',
+        url: 'https://beena-auto.vercel.app/quote',
+        name: 'Request Parts Quote – Beena Auto Accessories',
+        description: 'Submit an inquiry to get a price quote for genuine Honda, BMW or Mercedes spare parts.',
+        isPartOf: { '@id': 'https://beena-auto.vercel.app/#website' },
+        breadcrumb: {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beena-auto.vercel.app/' },
+            { '@type': 'ListItem', position: 2, name: 'Request Quote', item: 'https://beena-auto.vercel.app/quote' },
+          ],
+        },
+      },
+      {
+        '@type': 'Service',
+        name: 'Genuine Auto Parts Identification & Supply',
+        provider: { '@id': 'https://beena-auto.vercel.app/#business' },
+        serviceType: 'Auto Parts Supplier',
+        description: 'Share your vehicle model, VIN or OEM number and our specialists will identify and supply the exact genuine spare part for your Honda, BMW or Mercedes vehicle.',
+        areaServed: { '@type': 'State', name: 'Maharashtra', containedInPlace: { '@type': 'Country', name: 'India' } },
+        hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Genuine OEM Spare Parts' },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'How do I find the right spare part for my Honda?',
+            acceptedAnswer: { '@type': 'Answer', text: 'Share your car model, year and VIN or chassis number via our inquiry form. Our specialists will identify the exact OEM part number and confirm availability.' },
+          },
+          {
+            '@type': 'Question',
+            name: 'Are the parts 100% genuine and original?',
+            acceptedAnswer: { '@type': 'Answer', text: 'Yes. All parts supplied by Beena Auto Accessories are 100% genuine OEM parts sourced directly from authorized Honda, BMW and Mercedes supply chains.' },
+          },
+          {
+            '@type': 'Question',
+            name: 'What is the WhatsApp number for quick inquiry?',
+            acceptedAnswer: { '@type': 'Answer', text: 'You can WhatsApp us directly at +91 8779732651 for instant availability checks and pricing. We respond within business hours (Mon-Sat 10AM-8PM).' },
+          },
+          {
+            '@type': 'Question',
+            name: 'Do you supply Honda CVT belt and timing chain kits?',
+            acceptedAnswer: { '@type': 'Answer', text: 'Yes, we stock Honda CVT Drive Belt (BANDO HMMF), Timing Chain Kits, Timing Chain Tensioners and all related engine components for Honda City, Amaze, Jazz, CR-V and other models.' },
+          },
+          {
+            '@type': 'Question',
+            name: 'What Honda models do you support?',
+            acceptedAnswer: { '@type': 'Answer', text: 'We support all major Honda models including Honda City, Amaze, Civic, Jazz, WR-V, CR-V, BR-V, Accord and Elevate. We also carry BMW and Mercedes-Benz spare parts.' },
+          },
+        ],
+      },
+    ],
+  },
+};
 
 const Quote = () => {
+  useSEO(QUOTE_SEO);
   const [formData, setFormData] = useState({
     name: '',
     mobile: '',

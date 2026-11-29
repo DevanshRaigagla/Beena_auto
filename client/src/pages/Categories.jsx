@@ -2,8 +2,56 @@ import React, { useState } from 'react';
 import { Search, Filter, ShieldCheck, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ALL_PRODUCTS } from './Products';
+import { useSEO } from '../seo/useSEO';
+
+const CATEGORIES_SEO = {
+  title: 'Honda, BMW & Mercedes Spare Parts Categories | Engine, Brake, Suspension & More | Beena Auto',
+  description:
+    'Browse 9 genuine spare parts categories: Engine Parts, Brake Parts, Suspension, Steering, Transmission, Filters, Cooling System, Electrical & Body Parts. Available for Honda, BMW & Mercedes models in Mumbai.',
+  keywords:
+    'Honda engine parts Mumbai, Honda brake pads Mumbai, Honda suspension parts, Honda steering parts, Honda transmission parts, Honda CVT belt, Honda oil filter, Honda air filter, Honda cabin filter, Honda cooling system, Honda electrical parts, BMW engine oil filter, BMW brake pads, BMW shock absorber, Mercedes brake pads, Mercedes cabin filter, AirMatic suspension, genuine spare parts categories, OEM auto parts India, spare parts catalog Mumbai',
+  canonical: '/categories',
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': 'https://beena-auto.vercel.app/categories#webpage',
+        url: 'https://beena-auto.vercel.app/categories',
+        name: 'Spare Parts Categories – Beena Auto Accessories',
+        description: 'Browse genuine spare parts by category: engine, brake, suspension, steering, transmission, filters, cooling, electrical and body parts.',
+        isPartOf: { '@id': 'https://beena-auto.vercel.app/#website' },
+        breadcrumb: {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beena-auto.vercel.app/' },
+            { '@type': 'ListItem', position: 2, name: 'Categories', item: 'https://beena-auto.vercel.app/categories' },
+          ],
+        },
+      },
+      {
+        '@type': 'ItemList',
+        name: 'Spare Parts Categories',
+        description: 'All available spare parts categories for Honda, BMW and Mercedes vehicles.',
+        numberOfItems: 9,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Engine Parts', url: 'https://beena-auto.vercel.app/products?category=engine-parts' },
+          { '@type': 'ListItem', position: 2, name: 'Brake Parts', url: 'https://beena-auto.vercel.app/products?category=brake-parts' },
+          { '@type': 'ListItem', position: 3, name: 'Suspension Parts', url: 'https://beena-auto.vercel.app/products?category=suspension-parts' },
+          { '@type': 'ListItem', position: 4, name: 'Steering Parts', url: 'https://beena-auto.vercel.app/products?category=steering-parts' },
+          { '@type': 'ListItem', position: 5, name: 'Transmission', url: 'https://beena-auto.vercel.app/products?category=transmission' },
+          { '@type': 'ListItem', position: 6, name: 'Filters', url: 'https://beena-auto.vercel.app/products?category=filters' },
+          { '@type': 'ListItem', position: 7, name: 'Cooling System', url: 'https://beena-auto.vercel.app/products?category=cooling-system' },
+          { '@type': 'ListItem', position: 8, name: 'Electrical Parts', url: 'https://beena-auto.vercel.app/products?category=electrical-parts' },
+          { '@type': 'ListItem', position: 9, name: 'Body Parts', url: 'https://beena-auto.vercel.app/products?category=body-parts' },
+        ],
+      },
+    ],
+  },
+};
 
 const Categories = () => {
+  useSEO(CATEGORIES_SEO);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('All');
   

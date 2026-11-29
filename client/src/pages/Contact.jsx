@@ -1,7 +1,66 @@
 import React from 'react';
 import { Mail, Phone, MapPin, Clock, MessageSquare } from 'lucide-react';
+import { useSEO } from '../seo/useSEO';
+
+const CONTACT_SEO = {
+  title: 'Contact Beena Auto Accessories | Honda Parts Mumbai | +91 8779732651 | Lamington Road',
+  description:
+    'Contact Beena Auto Accessories at 428 Lamington Road, Opera House, Mumbai 400004. Call +91 8779732651 or WhatsApp for genuine Honda, BMW & Mercedes spare parts. Open Mon-Sat 10AM-8PM.',
+  keywords:
+    'Beena Auto Accessories contact, Honda parts shop Mumbai phone number, auto parts shop Lamington Road Mumbai, Honda spare parts near me Mumbai, Honda parts Opera House Mumbai, call Honda parts dealer Mumbai, WhatsApp auto parts Mumbai, genuine parts shop Mumbai contact, Beena Auto phone number, spare parts dealer Mumbai 400004',
+  canonical: '/contact',
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ContactPage',
+        '@id': 'https://beena-auto.vercel.app/contact#webpage',
+        url: 'https://beena-auto.vercel.app/contact',
+        name: 'Contact Beena Auto Accessories',
+        description: 'Get in touch with Beena Auto Accessories for genuine Honda, BMW and Mercedes spare parts in Mumbai.',
+        isPartOf: { '@id': 'https://beena-auto.vercel.app/#website' },
+        breadcrumb: {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beena-auto.vercel.app/' },
+            { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://beena-auto.vercel.app/contact' },
+          ],
+        },
+      },
+      {
+        '@type': ['AutoPartsStore', 'LocalBusiness'],
+        '@id': 'https://beena-auto.vercel.app/#business',
+        name: 'Beena Auto Accessories',
+        url: 'https://beena-auto.vercel.app/',
+        image: 'https://beena-auto.vercel.app/logo.png',
+        telephone: '+918779732651',
+        email: 'mjr6142@gmail.com',
+        priceRange: '₹₹',
+        openingHoursSpecification: [
+          { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens: '10:00', closes: '20:00' },
+          { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday'], opens: '00:00', closes: '00:00' },
+        ],
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: '428, Lamington Rd, Opera House',
+          addressLocality: 'Mumbai',
+          addressRegion: 'Maharashtra',
+          postalCode: '400004',
+          addressCountry: 'IN',
+        },
+        geo: { '@type': 'GeoCoordinates', latitude: '18.9548', longitude: '72.8259' },
+        hasMap: 'https://maps.google.com/maps?q=428,+Lamington+Rd,+Opera+House,+Mumbai,+Maharashtra+400004',
+        contactPoint: [
+          { '@type': 'ContactPoint', telephone: '+918779732651', contactType: 'customer support', areaServed: 'IN', availableLanguage: ['English', 'Hindi', 'Marathi'] },
+          { '@type': 'ContactPoint', telephone: '+918779732651', contactType: 'sales' },
+        ],
+      },
+    ],
+  },
+};
 
 const Contact = () => {
+   useSEO(CONTACT_SEO);
    return (
       <div className="bg-white min-h-screen pt-20">
          <section className="bg-gray-50 py-20 border-b border-gray-100 text-center">
