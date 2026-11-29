@@ -1,9 +1,32 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ShieldCheck, Award, Truck } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import bgImage from '../Images/background.png';
+import { ArrowRight, ShieldCheck, Award, Truck, Search, Building2, Star, ChevronDown, MapPin } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import bgImage from '../Images/background.webp';
 import { useSEO } from '../seo/useSEO';
+
+const HOME_FAQS = [
+  {
+    q: 'Are all Honda, BMW & Mercedes spare parts at Beena Auto 100% genuine?',
+    a: 'Yes. Since 1980, Beena Auto Accessories supplies genuine OEM and manufacturer-authorized replacement components for Honda, BMW, and Mercedes-Benz vehicles.',
+  },
+  {
+    q: 'How fast is spare parts delivery in Mumbai and across India?',
+    a: 'In-stock items ordered before 4:00 PM (Mon–Sat) qualify for same-day Mumbai dispatch from our Lamington Road, Opera House store, with reliable pan-India courier shipping.',
+  },
+  {
+    q: 'Can you help find the exact part if I share my VIN or chassis number?',
+    a: 'Yes. Share your car model, year, and 17-digit VIN or chassis number on WhatsApp (+91 8779732651) or our Quote form and our specialists will verify exact fitment.',
+  },
+  {
+    q: 'Do you supply Honda CVT drive belts, timing chains, and i-VTEC / i-DTEC parts?',
+    a: 'Yes, we stock Honda CVT Drive Belts (BANDO HMMF), Timing Chain Kits, Tensioners, clutch kits, brake pads, suspension arms, and cooling components for City, Amaze, Civic, Jazz, WR-V, CR-V, and Elevate.',
+  },
+  {
+    q: 'Do you offer wholesale pricing for workshops, garages, and mechanics?',
+    a: 'Yes. We supply garages and multi-brand workshops across Mumbai and India with priority dispatch and bulk trade quotes.',
+  },
+];
 
 const HOME_SEO = {
   title: 'Beena Auto Accessories | Genuine Honda, BMW & Mercedes Spare Parts Mumbai',
@@ -96,6 +119,14 @@ const HOME_SEO = {
           'https://beena-auto.vercel.app/quote',
         ],
       },
+      {
+        '@type': 'FAQPage',
+        mainEntity: HOME_FAQS.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
     ],
   },
 };
@@ -131,8 +162,17 @@ const fadeUp = { hidden: { opacity: 0, y: 30 }, show: (i) => ({ opacity: 1, y: 0
 
 const Home = () => {
   useSEO(HOME_SEO);
+  const navigate = useNavigate();
   const [selectedBrand, setSelectedBrand] = useState('All');
+  const [heroQuery, setHeroQuery] = useState('');
+  const [openFaq, setOpenFaq] = useState(0);
   const filteredModels = selectedBrand === 'All' ? MODELS : MODELS.filter(m => m.brand === selectedBrand);
+
+  const handleHeroSearch = (e) => {
+    e.preventDefault();
+    const trimmed = heroQuery.trim();
+    navigate(trimmed ? `/products?q=${encodeURIComponent(trimmed)}` : '/products');
+  };
 
   return (
     <div className="overflow-x-hidden">
@@ -143,7 +183,8 @@ const Home = () => {
         <div className="absolute inset-0 z-0">
           <img
             src={bgImage}
-            alt="Genuine Honda Auto Parts"
+            alt="Genuine Honda, BMW and Mercedes Auto Spare Parts in Mumbai"
+            fetchPriority="high"
             className="w-full h-full object-cover opacity-60"
           />
           {/* Gradient overlays */}
@@ -174,11 +215,32 @@ const Home = () => {
               Honda Performance.
             </h1>
 
-            <p className="text-lg text-gray-300 mb-10 leading-relaxed font-light max-w-lg">
-              Original Honda auto accessories and replacement parts designed for durability, reliability, and peak performance.
+            <p className="text-lg text-gray-300 mb-8 leading-relaxed font-light max-w-lg">
+              Original Honda, BMW &amp; Mercedes auto spare parts in Mumbai — engineered for durability, reliability, and peak performance since 1980.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 mb-20">
+            {/* Quick Part Search Bar */}
+            <form onSubmit={handleHeroSearch} className="flex flex-col sm:flex-row gap-2 mb-6 max-w-xl">
+              <div className="relative flex-grow">
+                <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+                <input
+                  type="text"
+                  value={heroQuery}
+                  onChange={(e) => setHeroQuery(e.target.value)}
+                  placeholder="Search part or car (e.g. Honda City brake pads, CVT belt)..."
+                  aria-label="Search spare parts or car model"
+                  className="w-full pl-11 pr-4 py-3.5 rounded-md bg-white text-secondary placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+              </div>
+              <button
+                type="submit"
+                className="bg-primary hover:bg-primary-dark text-white px-6 py-3.5 rounded-md font-bold text-sm whitespace-nowrap transition-colors"
+              >
+                Find Part
+              </button>
+            </form>
+
+            <div className="flex flex-col sm:flex-row gap-4 mb-24">
               <Link
                 to="/categories"
                 className="bg-[#cc0000] hover:bg-[#aa0000] text-white px-8 py-4 rounded-md font-bold flex items-center justify-center transition-all"
@@ -339,6 +401,94 @@ const Home = () => {
                 <p className="text-gray-500 text-sm font-light leading-relaxed">{item.desc}</p>
               </div>
             ))}
+          </div>
+
+          {/* B2B Workshop & Garage Bulk Supply CTA */}
+          <div className="bg-gray-50 border border-gray-200 rounded-3xl p-8 md:p-12 mb-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest mb-3">
+                <Building2 size={16} /> For Workshops, Garages &amp; Fleet Owners
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-secondary mb-3">
+                Need Bulk or Trade Spare Parts Supply in Mumbai?
+              </h2>
+              <p className="text-gray-600 text-sm font-light leading-relaxed">
+                Partner with Beena Auto Accessories (Lamington Road, Opera House) for priority workshop pricing, VIN-verified sourcing, and same-day Mumbai dispatch on Honda, BMW, and Mercedes service kits.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
+              <Link
+                to="/quote?type=workshop"
+                className="bg-secondary hover:bg-black text-white px-7 py-3.5 rounded-xl font-bold text-sm text-center transition-colors"
+              >
+                Workshop Bulk Quote
+              </Link>
+              <a
+                href="https://wa.me/918779732651?text=Hello%20Beena%20Auto%20Accessories.%20I%20am%20a%20workshop%2Fgarage%20looking%20for%20bulk%20spare%20parts%20supply."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#25D366] hover:opacity-90 text-white px-7 py-3.5 rounded-xl font-bold text-sm text-center transition-opacity"
+              >
+                WhatsApp Trade Desk
+              </a>
+            </div>
+          </div>
+
+          {/* Mumbai Hub & Customer Trust / Google Reviews */}
+          <div className="bg-white border border-gray-100 rounded-3xl p-8 md:p-10 shadow-sm mb-16">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div>
+                <div className="flex items-center gap-1 text-amber-500 mb-2">
+                  {[...Array(5)].map((_, idx) => (
+                    <Star key={idx} size={18} fill="currentColor" />
+                  ))}
+                  <span className="ml-2 text-xs font-bold uppercase tracking-wider text-secondary">Trusted Since 1980</span>
+                </div>
+                <h3 className="text-2xl font-bold text-secondary mb-2">Rated by Mumbai Car Owners &amp; Garages</h3>
+                <p className="text-gray-500 text-sm font-light flex items-center gap-2">
+                  <MapPin size={16} className="text-primary shrink-0" />
+                  428, Lamington Rd, Opera House, Mumbai, Maharashtra 400004 • Mon–Sat 10 AM – 8 PM
+                </p>
+              </div>
+              <a
+                href="https://maps.google.com/maps?q=428,+Lamington+Rd,+Opera+House,+Mumbai,+Maharashtra+400004"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center border border-gray-200 hover:border-primary text-secondary hover:text-primary px-6 py-3 rounded-xl font-bold text-sm transition-colors shrink-0"
+              >
+                View Store &amp; Reviews on Google Maps
+              </a>
+            </div>
+          </div>
+
+          {/* Visible FAQ Accordion (matches FAQPage Schema) */}
+          <div className="mb-16">
+            <div className="text-center mb-10">
+              <p className="text-primary font-bold text-xs uppercase tracking-[0.2em] mb-2">Quick Answers</p>
+              <h2 className="text-3xl font-bold text-secondary">Frequently Asked Questions</h2>
+            </div>
+            <div className="space-y-3 max-w-4xl mx-auto">
+              {HOME_FAQS.map((item, idx) => (
+                <div key={idx} className="border border-gray-200 rounded-2xl overflow-hidden bg-gray-50">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
+                    className="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-secondary text-sm md:text-base hover:bg-white transition-colors"
+                  >
+                    <span>{item.q}</span>
+                    <ChevronDown
+                      size={18}
+                      className={`text-primary shrink-0 ml-4 transition-transform ${openFaq === idx ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+                  {openFaq === idx && (
+                    <div className="px-6 pb-5 pt-1 text-gray-600 text-sm font-light leading-relaxed bg-white border-t border-gray-100">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* CTA banner */}

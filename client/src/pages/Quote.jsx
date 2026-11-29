@@ -1,7 +1,31 @@
-import React, { useState } from 'react';
-import { Send, CheckCircle, HelpCircle } from 'lucide-react';
+import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { Send, CheckCircle, HelpCircle, Building2, User, ChevronDown } from 'lucide-react';
 import axios from 'axios';
 import { useSEO } from '../seo/useSEO';
+
+const QUOTE_FAQS = [
+  {
+    q: 'How do I find the right spare part for my Honda?',
+    a: 'Share your car model, year and VIN or chassis number via our inquiry form. Our specialists will identify the exact compatible part and confirm availability.',
+  },
+  {
+    q: 'Are the parts 100% genuine and original?',
+    a: 'Yes. All parts supplied by Beena Auto Accessories are 100% genuine OEM parts sourced directly from authorized Honda, BMW and Mercedes supply chains.',
+  },
+  {
+    q: 'What is the WhatsApp number for quick inquiry?',
+    a: 'You can WhatsApp us directly at +91 8779732651 for instant availability checks and pricing. We respond within business hours (Mon-Sat 10AM-8PM).',
+  },
+  {
+    q: 'Do you supply Honda CVT belt and timing chain kits?',
+    a: 'Yes, we stock Honda CVT Drive Belt (BANDO HMMF), Timing Chain Kits, Timing Chain Tensioners and all related engine components for Honda City, Amaze, Jazz, CR-V and other models.',
+  },
+  {
+    q: 'What Honda models do you support?',
+    a: 'We support all major Honda models including Honda City, Amaze, Civic, Jazz, WR-V, CR-V, BR-V, Accord and Elevate. We also carry BMW and Mercedes-Benz spare parts.',
+  },
+];
 
 const QUOTE_SEO = {
   title: 'Request a Quote | Genuine Honda, BMW & Mercedes Parts Inquiry | Beena Auto Mumbai',
@@ -39,33 +63,11 @@ const QUOTE_SEO = {
       },
       {
         '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'How do I find the right spare part for my Honda?',
-            acceptedAnswer: { '@type': 'Answer', text: 'Share your car model, year and VIN or chassis number via our inquiry form. Our specialists will identify the exact OEM part number and confirm availability.' },
-          },
-          {
-            '@type': 'Question',
-            name: 'Are the parts 100% genuine and original?',
-            acceptedAnswer: { '@type': 'Answer', text: 'Yes. All parts supplied by Beena Auto Accessories are 100% genuine OEM parts sourced directly from authorized Honda, BMW and Mercedes supply chains.' },
-          },
-          {
-            '@type': 'Question',
-            name: 'What is the WhatsApp number for quick inquiry?',
-            acceptedAnswer: { '@type': 'Answer', text: 'You can WhatsApp us directly at +91 8779732651 for instant availability checks and pricing. We respond within business hours (Mon-Sat 10AM-8PM).' },
-          },
-          {
-            '@type': 'Question',
-            name: 'Do you supply Honda CVT belt and timing chain kits?',
-            acceptedAnswer: { '@type': 'Answer', text: 'Yes, we stock Honda CVT Drive Belt (BANDO HMMF), Timing Chain Kits, Timing Chain Tensioners and all related engine components for Honda City, Amaze, Jazz, CR-V and other models.' },
-          },
-          {
-            '@type': 'Question',
-            name: 'What Honda models do you support?',
-            acceptedAnswer: { '@type': 'Answer', text: 'We support all major Honda models including Honda City, Amaze, Civic, Jazz, WR-V, CR-V, BR-V, Accord and Elevate. We also carry BMW and Mercedes-Benz spare parts.' },
-          },
-        ],
+        mainEntity: QUOTE_FAQS.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
       },
     ],
   },
@@ -73,6 +75,10 @@ const QUOTE_SEO = {
 
 const Quote = () => {
   useSEO(QUOTE_SEO);
+  const [searchParams] = useSearchParams();
+  const isWorkshopUrl = searchParams.get('type') === 'workshop';
+  const [inquiryType, setInquiryType] = useState(isWorkshopUrl ? 'Workshop Bulk' : 'Individual');
+  const [openFaq, setOpenFaq] = useState(0);
   const [formData, setFormData] = useState({
     name: '',
     mobile: '',
@@ -94,7 +100,9 @@ const Quote = () => {
     setLoading(true);
     
     try {
-      const message = `*New Parts Inquiry (Beena Auto)*\n\n` +
+      axios.post('/api/inquiries', { ...formData, type: inquiryType }).catch(() => {});
+
+      const message = `*New ${inquiryType} Parts Inquiry (Beena Auto)*\n\n` +
         `*Name:* ${formData.name}\n` +
         `*Mobile:* ${formData.mobile}\n` +
         `*Email:* ${formData.email || 'N/A'}\n` +
@@ -151,6 +159,34 @@ const Quote = () => {
            </div>
 
            <form onSubmit={handleSubmit} className="p-10 md:p-16 grid grid-cols-1 md:grid-cols-2 gap-8 text-sm">
+              <div className="col-span-1 md:col-span-2">
+                <span className="block text-secondary font-bold mb-3 uppercase tracking-wider text-[10px]">Buyer Type</span>
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setInquiryType('Individual')}
+                    className={`py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 border transition-all ${
+                      inquiryType === 'Individual'
+                        ? 'bg-secondary text-white border-secondary'
+                        : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-primary'
+                    }`}
+                  >
+                    <User size={16} /> Individual Car Owner
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setInquiryType('Workshop Bulk')}
+                    className={`py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 border transition-all ${
+                      inquiryType === 'Workshop Bulk'
+                        ? 'bg-primary text-white border-primary'
+                        : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-primary'
+                    }`}
+                  >
+                    <Building2 size={16} /> Workshop / Garage Bulk
+                  </button>
+                </div>
+              </div>
+
               <div className="col-span-1 md:col-span-2">
                 <label className="block text-secondary font-bold mb-3 uppercase tracking-wider text-[10px]">Vehicle Model & Year *</label>
                 <input 
@@ -221,6 +257,33 @@ const Quote = () => {
                  </button>
               </div>
            </form>
+        </div>
+
+        {/* Visible FAQ Accordion (matches FAQPage Schema) */}
+        <div className="mt-14">
+          <h2 className="text-2xl font-bold text-secondary mb-6 text-center italic">Parts Quote &amp; Sourcing FAQs</h2>
+          <div className="space-y-3">
+            {QUOTE_FAQS.map((item, idx) => (
+              <div key={idx} className="border border-gray-200 rounded-2xl overflow-hidden bg-white">
+                <button
+                  type="button"
+                  onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
+                  className="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-secondary text-sm hover:bg-gray-50 transition-colors"
+                >
+                  <span>{item.q}</span>
+                  <ChevronDown
+                    size={18}
+                    className={`text-primary shrink-0 ml-4 transition-transform ${openFaq === idx ? 'rotate-180' : ''}`}
+                  />
+                </button>
+                {openFaq === idx && (
+                  <div className="px-6 pb-4 pt-1 text-gray-600 text-sm font-light leading-relaxed border-t border-gray-100">
+                    {item.a}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>

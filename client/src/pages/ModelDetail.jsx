@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Search, ArrowRight, ArrowLeft, MessageCircle } from 'lucide-react';
+import { Search, ArrowRight, ArrowLeft, MessageCircle, ChevronDown } from 'lucide-react';
 import { ALL_PRODUCTS } from './Products';
 import { useSEO } from '../seo/useSEO';
 
@@ -49,6 +49,7 @@ function getCompatibleProducts(modelName) {
 const ModelDetail = () => {
   const { modelId } = useParams();
   const [searchTerm, setSearchTerm] = useState('');
+  const [openFaq, setOpenFaq] = useState(0);
 
   const model = useMemo(
     () =>
@@ -63,6 +64,28 @@ const ModelDetail = () => {
   const compatibleProducts = useMemo(
     () => getCompatibleProducts(model.name),
     [model]
+  );
+
+  const modelFaqs = useMemo(
+    () => [
+      {
+        q: `Are all ${model.name} spare parts at Beena Auto genuine?`,
+        a: `Yes. All ${model.name} (${model.yearRange}) components supplied by Beena Auto Accessories are 100% genuine OEM and manufacturer-authorized replacement parts.`,
+      },
+      {
+        q: `How do I verify exact fitment for my ${model.name} variant?`,
+        a: `Share your ${model.name} model year, fuel type, or 17-digit VIN/chassis number via WhatsApp (+91 8779732651) or our Quote form and our team will confirm compatibility before dispatch.`,
+      },
+      {
+        q: `How quickly can ${model.name} spare parts be delivered?`,
+        a: `In-stock ${model.name} service, brake, suspension, and cooling parts ship same-day across Mumbai from our Lamington Road store, with pan-India courier dispatch.`,
+      },
+      {
+        q: `Do workshops get bulk rates on ${model.name} parts?`,
+        a: `Yes. Garages and workshops ordering ${model.name} maintenance kits or multiple assemblies receive dedicated B2B trade quotes.`,
+      },
+    ],
+    [model.name, model.yearRange]
   );
 
   const seoConfig = useMemo(() => {
@@ -106,10 +129,18 @@ const ModelDetail = () => {
               url: `https://beena-auto.vercel.app/products/${part.id}`,
             })),
           },
+          {
+            '@type': 'FAQPage',
+            mainEntity: modelFaqs.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          },
         ],
       },
     };
-  }, [model, modelId, compatibleProducts]);
+  }, [model, modelId, compatibleProducts, modelFaqs]);
 
   useSEO(seoConfig);
 
@@ -174,7 +205,33 @@ const ModelDetail = () => {
            </div>
          )}
 
-         <div className="mt-20 py-16 text-center border-t border-gray-100">
+         <div className="mt-16 border-t border-gray-100 pt-14">
+            <h2 className="text-2xl font-bold text-secondary mb-6 text-center italic">{model.name} Spare Parts FAQs</h2>
+            <div className="space-y-3 max-w-3xl mx-auto mb-16">
+              {modelFaqs.map((item, idx) => (
+                <div key={idx} className="border border-gray-200 rounded-2xl overflow-hidden bg-gray-50">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
+                    className="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-secondary text-sm hover:bg-white transition-colors"
+                  >
+                    <span>{item.q}</span>
+                    <ChevronDown
+                      size={18}
+                      className={`text-primary shrink-0 ml-4 transition-transform ${openFaq === idx ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+                  {openFaq === idx && (
+                    <div className="px-6 pb-4 pt-1 text-gray-600 text-sm font-light leading-relaxed bg-white border-t border-gray-100">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+         </div>
+
+         <div className="py-14 text-center border-t border-gray-100">
             <h2 className="text-3xl font-bold text-secondary mb-6 italic">Don't see your specific component?</h2>
             <p className="text-gray-500 max-w-xl mx-auto font-light mb-10 leading-relaxed">
                We have over 50,000 components for the {model.name} ecosystem. Our procurement team can source rare and localized parts directly from Honda manufacturers.

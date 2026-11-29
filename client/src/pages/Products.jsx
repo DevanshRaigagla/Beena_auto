@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { Search, Filter, ArrowRight } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useSEO } from '../seo/useSEO';
 
 export const ALL_PRODUCTS = [
@@ -159,33 +159,45 @@ const Products = () => {
   });
   const [searchParams] = useSearchParams();
   const categoryParam = searchParams.get('category');
-  
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedBrand, setSelectedBrand] = useState(searchParams.get('brand') || 'All');
-  const [filteredProducts, setFilteredProducts] = useState(ALL_PRODUCTS);
+  const queryParam = searchParams.get('q') || '';
+  const brandParam = searchParams.get('brand') || 'All';
 
-  useEffect(() => {
+  const [prevQueryParam, setPrevQueryParam] = useState(queryParam);
+  const [prevBrandParam, setPrevBrandParam] = useState(brandParam);
+  const [searchTerm, setSearchTerm] = useState(queryParam);
+  const [selectedBrand, setSelectedBrand] = useState(brandParam);
+
+  if (queryParam !== prevQueryParam) {
+    setPrevQueryParam(queryParam);
+    setSearchTerm(queryParam);
+  }
+
+  if (brandParam !== prevBrandParam) {
+    setPrevBrandParam(brandParam);
+    setSelectedBrand(brandParam);
+  }
+
+  const filteredProducts = useMemo(() => {
     let filtered = ALL_PRODUCTS;
-    
-    // Filter by URL category param if present
+
     if (categoryParam) {
       const normalizedParam = categoryParam.toLowerCase().replace(/-/g, ' ');
       filtered = filtered.filter(p => p.category.toLowerCase() === normalizedParam);
     }
-    
-    // Filter by text search
-    if (searchTerm) {
-      filtered = filtered.filter(p => 
-        p.name.toLowerCase().includes(searchTerm.toLowerCase())
-      );
+
+    if (searchTerm.trim()) {
+      const tokens = searchTerm.toLowerCase().trim().split(/\s+/);
+      filtered = filtered.filter(p => {
+        const haystack = `${p.name} ${p.category} ${p.cars}`.toLowerCase();
+        return tokens.every(token => haystack.includes(token));
+      });
     }
 
-    // Filter by brand
     if (selectedBrand !== 'All') {
       filtered = filtered.filter(p => p.cars.includes(selectedBrand));
     }
-    
-    setFilteredProducts(filtered);
+
+    return filtered;
   }, [categoryParam, searchTerm, selectedBrand]);
 
   return (
