@@ -108,6 +108,46 @@ async function run() {
     ...Array.from({ length: 101 }, (_, i) => `/products/${i}`),
   ];
 
+  // Dynamically generate sitemap.xml for both dist/ and public/ so every build stays in sync
+  const today = new Date().toISOString().slice(0, 10);
+  const sitemapMeta = (route) => {
+    if (route === '/') return { changefreq: 'weekly', priority: '1.0' };
+    if (route === '/categories' || route === '/models' || route === '/products' || route.startsWith('/spare-parts/')) {
+      return { changefreq: 'weekly', priority: '0.9' };
+    }
+    if (route.startsWith('/models/') || route === '/about') return { changefreq: 'weekly', priority: '0.8' };
+    if (route.startsWith('/products/') || route === '/quote' || route === '/contact') return { changefreq: 'weekly', priority: '0.7' };
+    return { changefreq: 'yearly', priority: '0.4' };
+  };
+
+  const sitemapEntries = routes
+    .map((route) => {
+      const { changefreq, priority } = sitemapMeta(route);
+      return [
+        '  <url>',
+        `    <loc>${BASE_URL}${route}</loc>`,
+        `    <lastmod>${today}</lastmod>`,
+        `    <changefreq>${changefreq}</changefreq>`,
+        `    <priority>${priority}</priority>`,
+        '  </url>',
+      ].join('\n');
+    })
+    .join('\n');
+
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+    '        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"',
+    '        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9',
+    '        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">',
+    sitemapEntries,
+    '</urlset>',
+    '',
+  ].join('\n');
+
+  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+  fs.writeFileSync(path.resolve(__dirname, 'public', 'sitemap.xml'), sitemapXml, 'utf8');
+
   for (const route of routes) {
     const { html: appHtml, seo } = render(route);
     const fullHtml = applySeoToHtml(template, appHtml, seo);

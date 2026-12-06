@@ -78,7 +78,6 @@ const Quote = () => {
   const [searchParams] = useSearchParams();
   const isWorkshopUrl = searchParams.get('type') === 'workshop';
   const [inquiryType, setInquiryType] = useState(isWorkshopUrl ? 'Workshop Bulk' : 'Individual');
-  const [openFaq, setOpenFaq] = useState(0);
   const [formData, setFormData] = useState({
     name: '',
     mobile: '',
@@ -264,24 +263,22 @@ const Quote = () => {
           <h2 className="text-2xl font-bold text-secondary mb-6 text-center italic">Parts Quote &amp; Sourcing FAQs</h2>
           <div className="space-y-3">
             {QUOTE_FAQS.map((item, idx) => (
-              <div key={idx} className="border border-gray-200 rounded-2xl overflow-hidden bg-white">
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
-                  className="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-secondary text-sm hover:bg-gray-50 transition-colors"
-                >
+              <details
+                key={idx}
+                open={idx === 0}
+                className="group border border-gray-200 rounded-2xl overflow-hidden bg-white"
+              >
+                <summary className="list-none cursor-pointer w-full px-6 py-4 text-left flex items-center justify-between font-bold text-secondary text-sm hover:bg-gray-50 transition-colors [&::-webkit-details-marker]:hidden">
                   <span>{item.q}</span>
                   <ChevronDown
                     size={18}
-                    className={`text-primary shrink-0 ml-4 transition-transform ${openFaq === idx ? 'rotate-180' : ''}`}
+                    className="text-primary shrink-0 ml-4 transition-transform group-open:rotate-180"
                   />
-                </button>
-                {openFaq === idx && (
-                  <div className="px-6 pb-4 pt-1 text-gray-600 text-sm font-light leading-relaxed border-t border-gray-100">
-                    {item.a}
-                  </div>
-                )}
-              </div>
+                </summary>
+                <div className="px-6 pb-4 pt-1 text-gray-600 text-sm font-light leading-relaxed border-t border-gray-100">
+                  {item.a}
+                </div>
+              </details>
             ))}
           </div>
         </div>

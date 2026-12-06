@@ -49,7 +49,6 @@ function getCompatibleProducts(modelName) {
 const ModelDetail = () => {
   const { modelId } = useParams();
   const [searchTerm, setSearchTerm] = useState('');
-  const [openFaq, setOpenFaq] = useState(0);
 
   const model = useMemo(
     () =>
@@ -209,24 +208,22 @@ const ModelDetail = () => {
             <h2 className="text-2xl font-bold text-secondary mb-6 text-center italic">{model.name} Spare Parts FAQs</h2>
             <div className="space-y-3 max-w-3xl mx-auto mb-16">
               {modelFaqs.map((item, idx) => (
-                <div key={idx} className="border border-gray-200 rounded-2xl overflow-hidden bg-gray-50">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
-                    className="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-secondary text-sm hover:bg-white transition-colors"
-                  >
+                <details
+                  key={idx}
+                  open={idx === 0}
+                  className="group border border-gray-200 rounded-2xl overflow-hidden bg-gray-50"
+                >
+                  <summary className="list-none cursor-pointer w-full px-6 py-4 text-left flex items-center justify-between font-bold text-secondary text-sm hover:bg-white transition-colors [&::-webkit-details-marker]:hidden">
                     <span>{item.q}</span>
                     <ChevronDown
                       size={18}
-                      className={`text-primary shrink-0 ml-4 transition-transform ${openFaq === idx ? 'rotate-180' : ''}`}
+                      className="text-primary shrink-0 ml-4 transition-transform group-open:rotate-180"
                     />
-                  </button>
-                  {openFaq === idx && (
-                    <div className="px-6 pb-4 pt-1 text-gray-600 text-sm font-light leading-relaxed bg-white border-t border-gray-100">
-                      {item.a}
-                    </div>
-                  )}
-                </div>
+                  </summary>
+                  <div className="px-6 pb-4 pt-1 text-gray-600 text-sm font-light leading-relaxed bg-white border-t border-gray-100">
+                    {item.a}
+                  </div>
+                </details>
               ))}
             </div>
          </div>

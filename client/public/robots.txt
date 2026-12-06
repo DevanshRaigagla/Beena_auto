@@ -6,10 +6,12 @@ User-agent: *
 Allow: /
 Allow: /about
 Allow: /categories
+Allow: /spare-parts/
 Allow: /models
 Allow: /products
 Allow: /quote
 Allow: /contact
+Allow: /policies
 
 # Block backend API routes from being indexed
 Disallow: /api/
