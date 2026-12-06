@@ -4,6 +4,7 @@ import { ArrowRight, ShieldCheck, Award, Truck, Search, Building2, Star, Chevron
 import { Link, useNavigate } from 'react-router-dom';
 import bgImage from '../Images/background.webp';
 import { useSEO } from '../seo/useSEO';
+import VehicleSelectorBar from '../components/VehicleSelectorBar';
 
 const HOME_FAQS = [
   {
@@ -254,6 +255,13 @@ const Home = () => {
               </Link>
             </div>
           </motion.div>
+        </div>
+
+        {/* Step-by-Step Vehicle Selector ("Find Your Car") */}
+        <div className="relative z-20 w-full px-4 sm:px-6 lg:px-8 mt-6">
+          <div className="max-w-7xl mx-auto">
+            <VehicleSelectorBar variant="hero" targetPath="/products" />
+          </div>
         </div>
 
         {/* Bottom Stats Bar (flex flow — never overlaps buttons) */}

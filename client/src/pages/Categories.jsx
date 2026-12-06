@@ -1,8 +1,14 @@
 import { useState } from 'react';
-import { Search, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Search, ShieldCheck, ArrowRight, Car, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ALL_PRODUCTS } from './Products';
 import { useSEO } from '../seo/useSEO';
+import {
+  useSavedVehicle,
+  clearSavedVehicle,
+  doesProductMatchVehicle,
+  formatVehicleLabel,
+} from '../data/vehicles';
 
 const CATEGORIES_SEO = {
   title: 'Honda, BMW & Mercedes Spare Parts Categories | Engine, Brake, Suspension & More | Beena Auto',
@@ -54,12 +60,14 @@ const Categories = () => {
   useSEO(CATEGORIES_SEO);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('All');
-  
+  const savedVehicle = useSavedVehicle();
+
   const getCount = (categoryName) => {
     return ALL_PRODUCTS.filter(p => {
       const matchCategory = p.category === categoryName;
       const matchBrand = selectedBrand === 'All' ? true : p.cars.includes(selectedBrand);
-      return matchCategory && matchBrand;
+      const matchVehicle = savedVehicle ? doesProductMatchVehicle(p, savedVehicle) : true;
+      return matchCategory && matchBrand && matchVehicle;
     }).length;
   };
 
@@ -124,6 +132,25 @@ const Categories = () => {
 
       <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="sr-only">Browse Spare Parts by Category</h2>
+        {savedVehicle && (
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3 bg-secondary text-white px-5 py-3 rounded-2xl shadow-sm">
+            <div className="flex items-center gap-2.5 text-sm">
+              <Car size={18} className="text-[#e32636] shrink-0" aria-hidden="true" />
+              <span>
+                Showing category counts for{' '}
+                <strong className="font-bold">{formatVehicleLabel(savedVehicle)}</strong>
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => clearSavedVehicle()}
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-full transition-colors"
+            >
+              <X size={14} aria-hidden="true" />
+              Clear Vehicle
+            </button>
+          </div>
+        )}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
            {categories.filter(c => c.name.toLowerCase().includes(searchTerm.toLowerCase())).map((cat, idx) => (
              <div key={idx} className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-100 group cursor-pointer">

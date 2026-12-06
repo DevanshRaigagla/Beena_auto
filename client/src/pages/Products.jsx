@@ -1,8 +1,15 @@
 import { useState, useMemo } from 'react';
 import { useSearchParams, useParams, Link } from 'react-router-dom';
-import { Search } from 'lucide-react';
+import { Search, Car, X } from 'lucide-react';
 import { useSEO } from '../seo/useSEO';
 import { CATEGORIES, CATEGORY_BY_SLUG } from '../data/categories';
+import VehicleSelectorBar from '../components/VehicleSelectorBar';
+import {
+  useSavedVehicle,
+  clearSavedVehicle,
+  doesProductMatchVehicle,
+  formatVehicleLabel,
+} from '../data/vehicles';
 
 export const ALL_PRODUCTS = [
   { id: '0', name: 'Iridium Spark Plug Set', category: 'Engine Parts', oem: '12290-R48-H01', cars: 'Honda City, Amaze, Jazz, WR-V, Civic, BR-V, CR-V', img: '/images/parts-spark-plug.png' },
@@ -211,6 +218,7 @@ const Products = () => {
   const [prevBrandParam, setPrevBrandParam] = useState(brandParam);
   const [searchTerm, setSearchTerm] = useState(queryParam);
   const [selectedBrand, setSelectedBrand] = useState(brandParam);
+  const savedVehicle = useSavedVehicle();
 
   if (queryParam !== prevQueryParam) {
     setPrevQueryParam(queryParam);
@@ -225,6 +233,10 @@ const Products = () => {
   const filteredProducts = useMemo(() => {
     let filtered = categoryProducts;
 
+    if (savedVehicle) {
+      filtered = filtered.filter(p => doesProductMatchVehicle(p, savedVehicle));
+    }
+
     if (searchTerm.trim()) {
       const tokens = searchTerm.toLowerCase().trim().split(/\s+/);
       filtered = filtered.filter(p => {
@@ -238,7 +250,7 @@ const Products = () => {
     }
 
     return filtered;
-  }, [categoryProducts, searchTerm, selectedBrand]);
+  }, [categoryProducts, savedVehicle, searchTerm, selectedBrand]);
 
   return (
     <div className="bg-gray-50 min-h-screen pt-20">
@@ -306,6 +318,34 @@ const Products = () => {
 
       <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="sr-only">Available Spare Parts</h2>
+
+        {/* Vehicle Garage Filter */}
+        <div className="mb-8 space-y-3">
+          {savedVehicle && (
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-secondary text-white px-5 py-3 rounded-2xl shadow-sm">
+              <div className="flex items-center gap-2.5 text-sm">
+                <Car size={18} className="text-[#e32636] shrink-0" aria-hidden="true" />
+                <span>
+                  Showing compatible parts for{' '}
+                  <strong className="font-bold">{formatVehicleLabel(savedVehicle)}</strong>
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => clearSavedVehicle()}
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-full transition-colors"
+              >
+                <X size={14} aria-hidden="true" />
+                Clear Vehicle
+              </button>
+            </div>
+          )}
+          <VehicleSelectorBar
+            variant="light"
+            targetPath={activeCategory ? `/spare-parts/${activeCategory.slug}` : '/products'}
+          />
+        </div>
+
         <div className="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
           <div className="relative w-full md:w-1/2">
              <input 
