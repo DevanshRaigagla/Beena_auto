@@ -68,7 +68,7 @@ const Models = () => {
     { id: 'honda-elevate', name: 'Honda Elevate', type: 'Compact SUV',      brand: 'Honda',    img: '/images/honda-elevate.png' },
     
     { id: 'bmw-3',         name: 'BMW 3 Series',  type: 'Luxury Sedan',     brand: 'BMW',      img: '/images/3series.png' },
-    { id: 'bmw-x5',        name: 'BMW X5',        type: 'Luxury SUV',       brand: 'BMW',      img: 'https://images.unsplash.com/photo-1608660601449-cd0586e92b3a?auto=format&fit=crop&w=800&q=80' },
+    { id: 'bmw-x5',        name: 'BMW X5',        type: 'Luxury SUV',       brand: 'BMW',      img: '/images/bmw-x5.webp' },
     { id: 'bmw-5',         name: 'BMW 5 Series',  type: 'Executive Sedan',  brand: 'BMW',      img: 'https://images.unsplash.com/photo-1556800572-1b8aeef2c54f?auto=format&fit=crop&w=800&q=80' },
     
     { id: 'mercedes-c',    name: 'Mercedes C-Class', type: 'Luxury Sedan',   brand: 'Mercedes', img: '/images/c-class.png' },

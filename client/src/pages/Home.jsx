@@ -139,7 +139,7 @@ const MODELS = [
   { id: 'honda-cr-v', brand: 'Honda', name: 'Honda CR-V', type: 'Premium SUV', img: '/images/honda-crv.png' },
   { id: 'honda-elevate', brand: 'Honda', name: 'Honda Elevate', type: 'Compact SUV', img: '/images/honda-elevate.png' },
   { id: 'bmw-3', brand: 'BMW', name: 'BMW 3 Series', type: 'Luxury Sedan', img: '/images/3series.png' },
-  { id: 'bmw-x5', brand: 'BMW', name: 'BMW X5', type: 'Luxury SUV', img: 'https://images.unsplash.com/photo-1608660601449-cd0586e92b3a?auto=format&fit=crop&w=800&q=80' },
+  { id: 'bmw-x5', brand: 'BMW', name: 'BMW X5', type: 'Luxury SUV', img: '/images/bmw-x5.webp' },
   { id: 'bmw-5', brand: 'BMW', name: 'BMW 5 Series', type: 'Executive Sedan', img: 'https://images.unsplash.com/photo-1556800572-1b8aeef2c54f?auto=format&fit=crop&w=800&q=80' },
   { id: 'mercedes-c', brand: 'Mercedes', name: 'Mercedes C-Class', type: 'Luxury Sedan', img: '/images/c-class.png' },
   { id: 'mercedes-e', brand: 'Mercedes', name: 'Mercedes E-Class', type: 'Executive Sedan', img: '/images/E-class.png' },
