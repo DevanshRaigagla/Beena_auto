@@ -30,9 +30,11 @@ require('./config/db');
 // ── Routes ────────────────────────────────────────────────────────────────
 const productRoutes = require('./routes/productRoutes');
 const inquiryRoutes = require('./routes/inquiryRoutes');
+const chatRoutes = require('./routes/chatRoutes');
 
 app.use('/api/products', productRoutes);
 app.use('/api/inquiries', inquiryRoutes);
+app.use('/api/chat', chatRoutes);
 
 app.get('/', (req, res) => {
   res.send('Beena Auto API is running...');

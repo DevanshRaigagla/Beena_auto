@@ -1,7 +1,7 @@
-import React from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import WhatsAppButton from './WhatsAppButton';
+import PartsAssistant from './PartsAssistant';
 
 const Layout = ({ children }) => {
   return (
@@ -14,6 +14,7 @@ const Layout = ({ children }) => {
         {children}
       </main>
       <Footer />
+      <PartsAssistant />
       <WhatsAppButton />
     </div>
   );
