@@ -28,6 +28,7 @@ export function render(url) {
             <Route path="/categories" element={<Categories />} />
             <Route path="/models" element={<Models />} />
             <Route path="/models/:modelId" element={<ModelDetail />} />
+            <Route path="/spare-parts/:categorySlug" element={<Products />} />
             <Route path="/products" element={<Products />} />
             <Route path="/products/:id" element={<ProductDetails />} />
             <Route path="/quote" element={<Quote />} />

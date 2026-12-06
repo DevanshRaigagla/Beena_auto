@@ -96,8 +96,14 @@ async function run() {
     'mercedes-c', 'mercedes-e', 'mercedes-gle',
   ];
 
+  const categorySlugs = [
+    'engine-parts', 'brake-parts', 'suspension-parts', 'steering-parts',
+    'transmission', 'filters', 'cooling-system', 'electrical-parts', 'body-parts',
+  ];
+
   const routes = [
     ...staticRoutes,
+    ...categorySlugs.map((c) => `/spare-parts/${c}`),
     ...modelIds.map((m) => `/models/${m}`),
     ...Array.from({ length: 101 }, (_, i) => `/products/${i}`),
   ];

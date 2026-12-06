@@ -32,11 +32,11 @@ const Footer = () => {
           <div>
             <p className="text-white font-bold mb-6 uppercase tracking-wider text-sm">Categories</p>
             <ul className="space-y-4 text-sm mt-2">
-              <li><Link to="/products?category=engine-parts" className="hover:text-white transition-colors">Engine Parts</Link></li>
-              <li><Link to="/products?category=brake-parts" className="hover:text-white transition-colors">Brake Parts</Link></li>
-              <li><Link to="/products?category=suspension-parts" className="hover:text-white transition-colors">Suspension</Link></li>
-              <li><Link to="/products?category=electrical-parts" className="hover:text-white transition-colors">Electricals</Link></li>
-              <li><Link to="/products?category=body-parts" className="hover:text-white transition-colors">Body Parts</Link></li>
+              <li><Link to="/spare-parts/engine-parts" className="hover:text-white transition-colors">Engine Parts</Link></li>
+              <li><Link to="/spare-parts/brake-parts" className="hover:text-white transition-colors">Brake Parts</Link></li>
+              <li><Link to="/spare-parts/suspension-parts" className="hover:text-white transition-colors">Suspension</Link></li>
+              <li><Link to="/spare-parts/electrical-parts" className="hover:text-white transition-colors">Electricals</Link></li>
+              <li><Link to="/spare-parts/body-parts" className="hover:text-white transition-colors">Body Parts</Link></li>
             </ul>
           </div>
 

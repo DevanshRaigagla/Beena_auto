@@ -361,7 +361,7 @@ const Home = () => {
             {HOME_CATEGORIES.map((cat) => (
               <Link
                 key={cat.slug}
-                to={`/products?category=${cat.slug}`}
+                to={`/spare-parts/${cat.slug}`}
                 className="p-4 rounded-2xl bg-gray-50 border border-gray-100 hover:border-primary hover:bg-primary/5 transition-all text-center font-semibold text-sm text-secondary"
               >
                 {cat.name}

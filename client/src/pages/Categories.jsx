@@ -35,15 +35,15 @@ const CATEGORIES_SEO = {
         description: 'All available spare parts categories for Honda, BMW and Mercedes vehicles.',
         numberOfItems: 9,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Engine Parts', url: 'https://beena-auto.vercel.app/products?category=engine-parts' },
-          { '@type': 'ListItem', position: 2, name: 'Brake Parts', url: 'https://beena-auto.vercel.app/products?category=brake-parts' },
-          { '@type': 'ListItem', position: 3, name: 'Suspension Parts', url: 'https://beena-auto.vercel.app/products?category=suspension-parts' },
-          { '@type': 'ListItem', position: 4, name: 'Steering Parts', url: 'https://beena-auto.vercel.app/products?category=steering-parts' },
-          { '@type': 'ListItem', position: 5, name: 'Transmission', url: 'https://beena-auto.vercel.app/products?category=transmission' },
-          { '@type': 'ListItem', position: 6, name: 'Filters', url: 'https://beena-auto.vercel.app/products?category=filters' },
-          { '@type': 'ListItem', position: 7, name: 'Cooling System', url: 'https://beena-auto.vercel.app/products?category=cooling-system' },
-          { '@type': 'ListItem', position: 8, name: 'Electrical Parts', url: 'https://beena-auto.vercel.app/products?category=electrical-parts' },
-          { '@type': 'ListItem', position: 9, name: 'Body Parts', url: 'https://beena-auto.vercel.app/products?category=body-parts' },
+          { '@type': 'ListItem', position: 1, name: 'Engine Parts', url: 'https://beena-auto.vercel.app/spare-parts/engine-parts' },
+          { '@type': 'ListItem', position: 2, name: 'Brake Parts', url: 'https://beena-auto.vercel.app/spare-parts/brake-parts' },
+          { '@type': 'ListItem', position: 3, name: 'Suspension Parts', url: 'https://beena-auto.vercel.app/spare-parts/suspension-parts' },
+          { '@type': 'ListItem', position: 4, name: 'Steering Parts', url: 'https://beena-auto.vercel.app/spare-parts/steering-parts' },
+          { '@type': 'ListItem', position: 5, name: 'Transmission', url: 'https://beena-auto.vercel.app/spare-parts/transmission' },
+          { '@type': 'ListItem', position: 6, name: 'Filters', url: 'https://beena-auto.vercel.app/spare-parts/filters' },
+          { '@type': 'ListItem', position: 7, name: 'Cooling System', url: 'https://beena-auto.vercel.app/spare-parts/cooling-system' },
+          { '@type': 'ListItem', position: 8, name: 'Electrical Parts', url: 'https://beena-auto.vercel.app/spare-parts/electrical-parts' },
+          { '@type': 'ListItem', position: 9, name: 'Body Parts', url: 'https://beena-auto.vercel.app/spare-parts/body-parts' },
         ],
       },
     ],
@@ -139,7 +139,7 @@ const Categories = () => {
                 </div>
                 <div className="p-6 flex justify-between items-center">
                   <span className="text-sm text-gray-500">{cat.count} Items Available</span>
-                  <Link to={`/products?category=${cat.name.toLowerCase().replace(' ', '-')}&brand=${selectedBrand}`} className="text-primary font-bold flex items-center hover:translate-x-2 transition-transform">
+                  <Link to={`/spare-parts/${cat.name.toLowerCase().replace(' ', '-')}${selectedBrand !== 'All' ? `?brand=${selectedBrand}` : ''}`} className="text-primary font-bold flex items-center hover:translate-x-2 transition-transform">
                     Explore <ArrowRight size={18} className="ml-2" />
                   </Link>
                 </div>
