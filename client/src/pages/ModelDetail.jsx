@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Search, ArrowRight, ArrowLeft, MessageCircle, ChevronDown } from 'lucide-react';
-import { ALL_PRODUCTS } from './Products';
+import { ALL_PRODUCTS } from '../data/products';
 import { useSEO } from '../seo/useSEO';
 
 const MODELS_DATA = {

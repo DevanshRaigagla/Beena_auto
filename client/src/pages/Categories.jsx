@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Search, ShieldCheck, ArrowRight, Car, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ALL_PRODUCTS } from './Products';
+import { ALL_PRODUCTS } from '../data/products';
 import { useSEO } from '../seo/useSEO';
 import {
   useSavedVehicle,

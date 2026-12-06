@@ -34,9 +34,14 @@ async function initDB() {
       "vinNumber" VARCHAR(255),
       notes TEXT,
       type VARCHAR(50) NOT NULL DEFAULT 'Inquiry',
+      "attachmentName" VARCHAR(255) DEFAULT '',
+      "attachmentData" TEXT DEFAULT '',
       status VARCHAR(50) NOT NULL DEFAULT 'Pending',
       "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
+
+    ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS "attachmentName" VARCHAR(255) DEFAULT '';
+    ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS "attachmentData" TEXT DEFAULT '';
   `);
 
   // ── Seed sample products (only if table is empty) ────────────────────────

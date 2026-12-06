@@ -4,8 +4,8 @@ const Inquiry = {
   // POST /api/inquiries
   async create(data) {
     const insertQuery = `
-      INSERT INTO inquiries (name, mobile, email, "carModel", "partName", "vinNumber", notes, type, status)
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+      INSERT INTO inquiries (name, mobile, email, "carModel", "partName", "vinNumber", notes, type, "attachmentName", "attachmentData", status)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
       RETURNING id
     `;
     const res = await db.query(insertQuery, [
@@ -17,6 +17,8 @@ const Inquiry = {
       data.vinNumber || '',
       data.notes || '',
       data.type || 'Inquiry',
+      data.attachmentName || '',
+      data.attachmentData || '',
       'Pending',
     ]);
     const fetchRes = await db.query('SELECT * FROM inquiries WHERE id = $1', [res.rows[0].id]);
