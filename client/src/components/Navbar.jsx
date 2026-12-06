@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Phone } from 'lucide-react';
 
@@ -41,7 +41,8 @@ const Navbar = () => {
           <Link to="/" className="flex-shrink-0 flex items-center gap-3 group">
             <img
               src={solidBg ? '/logo-mark.png' : '/logo-mark-dark.png'}
-              alt="Beena Auto Accessories"
+              alt=""
+              aria-hidden="true"
               className="h-11 w-11 object-contain transition-transform duration-300 group-hover:scale-105"
               width="44"
               height="44"
@@ -89,6 +90,7 @@ const Navbar = () => {
           <div className="hidden md:flex items-center gap-4">
             <a
               href="tel:+918779732651"
+              aria-label="Call Beena Auto Accessories"
               className={`flex items-center gap-2 font-bold text-sm transition-colors ${solidBg ? 'text-primary' : 'text-white'}`}
             >
               <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${solidBg ? 'bg-primary/10' : 'bg-white/20'}`}>
@@ -106,8 +108,12 @@ const Navbar = () => {
 
           {/* Mobile toggle */}
           <div className="md:hidden flex items-center gap-3">
-            <a href="tel:+918779732651" className={solidBg ? 'text-primary' : 'text-white'}>
-              <Phone size={22} />
+            <a
+              href="tel:+918779732651"
+              aria-label="Call Beena Auto Accessories"
+              className={solidBg ? 'text-primary' : 'text-white'}
+            >
+              <Phone size={22} aria-hidden="true" />
             </a>
             <button
               onClick={() => setIsOpen(!isOpen)}
