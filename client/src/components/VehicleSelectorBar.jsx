@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Car, ChevronRight, RotateCcw } from 'lucide-react';
+import { Car, ChevronRight, ChevronDown, RotateCcw } from 'lucide-react';
 import {
   VEHICLE_CATALOG,
   useSavedVehicle,
@@ -73,8 +73,15 @@ const VehicleSelectorBar = ({ variant = 'hero', targetPath = '/products', onSele
 
   const isHero = variant === 'hero';
   const selectClass = isHero
-    ? 'w-full bg-white/10 text-white border border-white/20 rounded-xl px-3 py-2.5 text-xs font-medium focus:outline-none focus:border-primary disabled:opacity-40 cursor-pointer [&>option]:bg-slate-900 [&>option]:text-white'
-    : 'w-full bg-gray-50 text-secondary border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-medium focus:outline-none focus:border-primary disabled:opacity-40 cursor-pointer';
+    ? 'w-full appearance-none bg-white/10 text-white border border-white/20 rounded-xl pl-3.5 pr-8 py-2.5 text-xs font-medium focus:outline-none focus:border-primary disabled:opacity-40 cursor-pointer [&>option]:bg-slate-900 [&>option]:text-white'
+    : 'w-full appearance-none bg-gray-50 text-secondary border border-gray-200 rounded-xl pl-3.5 pr-8 py-2.5 text-xs font-medium focus:outline-none focus:border-primary disabled:opacity-40 cursor-pointer';
+
+  const steps = [
+    { label: 'Select Brand', placeholder: '1. Brand (e.g. Honda)', value: brand, onChange: handleBrandChange, options: brands, disabled: false },
+    { label: 'Select Model', placeholder: '2. Model (e.g. City)', value: model, onChange: handleModelChange, options: models, disabled: !brand },
+    { label: 'Select Generation or Year', placeholder: '3. Gen / Year (e.g. 4th Gen)', value: generation, onChange: handleGenerationChange, options: generations, disabled: !model },
+    { label: 'Select Engine or Transmission', placeholder: '4. Engine / Trans (e.g. i-VTEC CVT)', value: engine, onChange: handleEngineChange, options: engines, disabled: !generation },
+  ];
 
   return (
     <form
@@ -118,69 +125,38 @@ const VehicleSelectorBar = ({ variant = 'hero', targetPath = '/products', onSele
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 items-center">
-        <select
-          value={brand}
-          onChange={(e) => handleBrandChange(e.target.value)}
-          aria-label="Select Brand"
-          className={selectClass}
-        >
-          <option value="">1. Brand (e.g. Honda)</option>
-          {brands.map((b) => (
-            <option key={b} value={b}>
-              {b}
-            </option>
-          ))}
-        </select>
-
-        <select
-          value={model}
-          onChange={(e) => handleModelChange(e.target.value)}
-          disabled={!brand}
-          aria-label="Select Model"
-          className={selectClass}
-        >
-          <option value="">2. Model (e.g. City)</option>
-          {models.map((m) => (
-            <option key={m} value={m}>
-              {m}
-            </option>
-          ))}
-        </select>
-
-        <select
-          value={generation}
-          onChange={(e) => handleGenerationChange(e.target.value)}
-          disabled={!model}
-          aria-label="Select Generation or Year"
-          className={selectClass}
-        >
-          <option value="">3. Gen / Year (e.g. 4th Gen)</option>
-          {generations.map((g) => (
-            <option key={g} value={g}>
-              {g}
-            </option>
-          ))}
-        </select>
-
-        <select
-          value={engine}
-          onChange={(e) => handleEngineChange(e.target.value)}
-          disabled={!generation}
-          aria-label="Select Engine or Transmission"
-          className={selectClass}
-        >
-          <option value="">4. Engine / Trans (e.g. i-VTEC CVT)</option>
-          {engines.map((eng) => (
-            <option key={eng} value={eng}>
-              {eng}
-            </option>
-          ))}
-        </select>
+        {steps.map((step) => (
+          <div key={step.label} className="relative w-full">
+            <select
+              value={step.value}
+              onChange={(e) => step.onChange(e.target.value)}
+              disabled={step.disabled}
+              aria-label={step.label}
+              className={selectClass}
+            >
+              <option value="">{step.placeholder}</option>
+              {step.options.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              size={14}
+              aria-hidden="true"
+              className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 ${
+                step.disabled
+                  ? isHero ? 'text-white/30' : 'text-gray-300'
+                  : isHero ? 'text-white/75' : 'text-gray-500'
+              }`}
+            />
+          </div>
+        ))}
 
         <button
           type="submit"
           disabled={!brand}
-          className="w-full bg-primary hover:bg-primary-dark disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-lg shadow-primary/20"
+          className="w-full sm:col-span-2 lg:col-span-1 bg-primary hover:bg-primary-dark disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-lg shadow-primary/20"
         >
           <span>{hasSaved ? 'Update & Filter' : 'Find Parts'}</span>
           <ChevronRight size={15} aria-hidden="true" />

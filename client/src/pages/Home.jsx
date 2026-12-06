@@ -266,17 +266,17 @@ const Home = () => {
 
         {/* Bottom Stats Bar (flex flow — never overlaps buttons) */}
         <div className="relative z-20 w-full px-4 sm:px-6 lg:px-8 mt-4">
-          <div className="max-w-7xl mx-auto bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl px-6 py-4 flex flex-col sm:flex-row justify-around items-center gap-4">
-            <div className="flex items-center gap-4 text-white">
-              <div className="p-2.5 bg-white/5 rounded-full border border-white/10"><ShieldCheck size={22} className="text-[#e32636]" /></div>
+          <div className="max-w-7xl mx-auto bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl px-5 py-4 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-center">
+            <div className="flex items-center gap-4 text-white sm:justify-center">
+              <div className="p-2.5 bg-white/5 rounded-full border border-white/10 shrink-0"><ShieldCheck size={22} className="text-[#e32636]" aria-hidden="true" /></div>
               <div>
                 <p className="text-sm font-bold mb-0.5">100% Genuine Parts</p>
                 <p className="text-xs text-gray-400 font-light">Authorized &amp; trusted quality</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 text-white">
-              <div className="p-2.5 bg-white/5 rounded-full border border-white/10"><Award size={22} className="text-[#e32636]" /></div>
+            <div className="flex items-center gap-4 text-white sm:justify-center">
+              <div className="p-2.5 bg-white/5 rounded-full border border-white/10 shrink-0"><Award size={22} className="text-[#e32636]" aria-hidden="true" /></div>
               <div>
                 <p className="text-sm font-bold mb-0.5">46 Years of Experience</p>
                 <p className="text-xs text-gray-400 font-light">Serving car owners and workshops</p>
