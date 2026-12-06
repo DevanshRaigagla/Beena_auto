@@ -168,7 +168,7 @@ const ModelDetail = () => {
       {/* Parts Search in Model */}
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
          <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-16 px-8 py-6 bg-gray-50 rounded-[2rem] border border-gray-100">
-            <h3 className="text-2xl font-bold text-secondary italic">Find Precise Parts for {model.name}</h3>
+            <h2 className="text-2xl font-bold text-secondary italic">Find Precise Parts for {model.name}</h2>
             <div className="relative max-w-md w-full">
                <input 
                  type="text" 
@@ -189,7 +189,7 @@ const ModelDetail = () => {
                  </div>
                  <div className="p-8 flex flex-col flex-grow">
                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">{part.category}</p>
-                    <h4 className="text-xl font-bold text-secondary mb-4 italic leading-tight">{part.name}</h4>
+                    <h3 className="text-xl font-bold text-secondary mb-4 italic leading-tight">{part.name}</h3>
                     <div className="flex gap-4 mt-auto">
                        <Link to={`/products/${part.id}`} className="flex-grow bg-gray-100 text-gray-600 py-3 rounded-lg text-center font-bold text-xs hover:bg-gray-200 transition-colors uppercase tracking-widest font-bold">Details</Link>
                        <a href={`https://wa.me/918779732651?text=Hi,%20I'm%20interested%20in%20the%20${encodeURIComponent(part.name)}%20(Ref%20%23${part.id})%20for%20my%20${encodeURIComponent(model.name)}.`} target="_blank" rel="noopener noreferrer" aria-label={`Ask on WhatsApp about ${part.name}`} className="bg-primary text-white p-3 rounded-lg hover:bg-primary-dark transition-colors"><MessageCircle size={18} /></a>

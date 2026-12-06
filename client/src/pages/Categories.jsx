@@ -77,22 +77,15 @@ const Categories = () => {
 
   return (
     <div className="bg-gray-50 min-h-screen pt-20">
-      {/* Static Title Section (Mobile Only) */}
-      <section className="bg-white pt-6 pb-2 md:hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-           <h1 className="text-2xl font-bold text-secondary mb-1">Spare Parts Categories</h1>
-           <p className="text-gray-500 text-sm">Find the exact component using our catalog.</p>
-        </div>
-      </section>
-
       {/* Compact Sticky Header */}
       <div className="bg-white/95 backdrop-blur-md border-b border-gray-100 py-3 sticky top-20 z-40 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
              
-             {/* Desktop Title */}
-             <div className="hidden md:block">
+             {/* Page Title (single semantic H1 across viewports) */}
+             <div>
                <h1 className="text-2xl font-bold text-secondary mb-0">Spare Parts Categories</h1>
+               <p className="text-gray-500 text-xs md:hidden">Find the exact component using our catalog.</p>
              </div>
 
              <div className="flex flex-col md:flex-row md:items-center gap-3 md:ml-auto w-full md:w-auto">
@@ -130,6 +123,7 @@ const Categories = () => {
       </div>
 
       <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="sr-only">Browse Spare Parts by Category</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
            {categories.filter(c => c.name.toLowerCase().includes(searchTerm.toLowerCase())).map((cat, idx) => (
              <div key={idx} className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-100 group cursor-pointer">

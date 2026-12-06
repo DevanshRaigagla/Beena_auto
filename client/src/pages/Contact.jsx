@@ -75,7 +75,7 @@ const Contact = () => {
                         <Phone size={24} />
                      </div>
                      <div>
-                        <h4 className="text-xl font-bold text-secondary mb-1 italic">Call Our Experts</h4>
+                        <h2 className="text-xl font-bold text-secondary mb-1 italic">Call Our Experts</h2>
                         <p className="text-gray-500 font-light">Direct ordering.</p>
                         <a href="tel:+91 8779732651" className="text-primary font-bold text-lg mt-2 inline-block">+91 8779732651</a>
                      </div>
@@ -86,7 +86,7 @@ const Contact = () => {
                         <MessageSquare size={24} />
                      </div>
                      <div>
-                        <h4 className="text-xl font-bold text-secondary mb-1 italic">Quick WhatsApp</h4>
+                        <h2 className="text-xl font-bold text-secondary mb-1 italic">Quick WhatsApp</h2>
                         <p className="text-gray-500 font-light">Instant availability checks.</p>
                         <a href="https://wa.me/918779732651" target="_blank" rel="noreferrer" className="text-primary font-bold text-lg mt-2 inline-block">Message Support</a>
                      </div>
@@ -97,16 +97,16 @@ const Contact = () => {
                         <Mail size={24} />
                      </div>
                      <div>
-                        <h4 className="text-xl font-bold text-secondary mb-1 italic">Email Support</h4>
+                        <h2 className="text-xl font-bold text-secondary mb-1 italic">Email Support</h2>
                         <p className="text-gray-500 font-light">Bulk orders & dealership inquiries.</p>
                         <a href="mailto:mjr6142@gmail.com" className="text-primary font-bold text-lg mt-2 inline-block">mjr6142@gmail.com</a>
                      </div>
                   </div>
 
                   <div className="bg-secondary rounded-[2rem] p-10 text-white relative overflow-hidden">
-                     <h4 className="text-2xl font-bold mb-6 italic flex items-center">
+                     <h2 className="text-2xl font-bold mb-6 italic flex items-center">
                         <Clock size={24} className="mr-3 text-primary" /> Working Hours
-                     </h4>
+                     </h2>
                      <div className="space-y-4 font-light text-sm text-gray-400">
                         <div className="flex justify-between border-b border-white/5 pb-4">
                            <span>Monday - Saturday</span> <span>10:00 AM - 8:00 PM</span>
@@ -120,9 +120,9 @@ const Contact = () => {
 
                <div className="space-y-8">
                   <div className="bg-gray-50 p-10 rounded-[2rem] border border-gray-100">
-                     <h4 className="text-2xl font-bold mb-6 italic text-secondary flex items-center">
+                     <h2 className="text-2xl font-bold mb-6 italic text-secondary flex items-center">
                         <MapPin size={24} className="mr-3 text-primary" /> Our Location
-                     </h4>
+                     </h2>
                      <p className="text-gray-500 font-light mb-8">
                         428, Lamington Rd, Opera House, Mumbai, Maharashtra 400004
                      </p>

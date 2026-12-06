@@ -7,7 +7,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           <div>
-            <h3 className="text-white text-xl font-bold mb-6">Beena Auto <span className="text-primary italic font-normal text-sm">Accessories</span></h3>
+            <p className="text-white text-xl font-bold mb-6">Beena Auto <span className="text-primary italic font-normal text-sm">Accessories</span></p>
             <p className="text-sm leading-relaxed">
               Premium multi-brand 4-Wheeler spare parts specialist. Providing genuine quality and precision engineering for all your automotive needs.
             </p>
@@ -19,7 +19,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-white font-bold mb-6 uppercase tracking-wider text-sm">Quick Links</h4>
+            <p className="text-white font-bold mb-6 uppercase tracking-wider text-sm">Quick Links</p>
             <ul className="space-y-4 text-sm mt-2">
               <li><Link to="/categories" className="hover:text-white transition-colors">Spare Parts Categories</Link></li>
               <li><Link to="/models" className="hover:text-white transition-colors">Car Models</Link></li>
@@ -30,7 +30,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-white font-bold mb-6 uppercase tracking-wider text-sm">Categories</h4>
+            <p className="text-white font-bold mb-6 uppercase tracking-wider text-sm">Categories</p>
             <ul className="space-y-4 text-sm mt-2">
               <li><Link to="/products?category=engine-parts" className="hover:text-white transition-colors">Engine Parts</Link></li>
               <li><Link to="/products?category=brake-parts" className="hover:text-white transition-colors">Brake Parts</Link></li>
@@ -41,7 +41,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-white font-bold mb-6 uppercase tracking-wider text-sm">Contact Info</h4>
+            <p className="text-white font-bold mb-6 uppercase tracking-wider text-sm">Contact Info</p>
             <ul className="space-y-4 text-sm mt-2">
               <li className="flex items-start">
                 <MapPin size={18} className="mr-3 text-primary shrink-0" />

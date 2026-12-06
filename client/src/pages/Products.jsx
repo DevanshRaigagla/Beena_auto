@@ -232,6 +232,7 @@ const Products = () => {
       </section>
 
       <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="sr-only">Available Spare Parts</h2>
         <div className="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
           <div className="relative w-full md:w-1/2">
              <input 
@@ -256,7 +257,7 @@ const Products = () => {
                  </div>
                  <div className="p-6 flex flex-col flex-grow">
                     <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-1">{part.category}</p>
-                    <h4 className="text-lg font-bold text-secondary mb-2 italic leading-tight">{part.name}</h4>
+                    <h3 className="text-lg font-bold text-secondary mb-2 italic leading-tight">{part.name}</h3>
                     
                     <div className="mt-auto">
                        <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-4 border-t border-gray-100 pt-4">

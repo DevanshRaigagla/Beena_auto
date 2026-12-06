@@ -210,9 +210,8 @@ const Home = () => {
             </motion.div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] mb-4 text-white tracking-tight">
-              Genuine Parts.<br />
-              <span className="text-[#e32636]">Perfect Fit.</span><br />
-              Honda Performance.
+              Genuine Honda, <span className="text-[#e32636]">BMW &amp; Mercedes</span><br />
+              Spare Parts in Mumbai.
             </h1>
 
             <p className="text-base text-gray-300 mb-6 leading-relaxed font-light max-w-lg">
@@ -264,7 +263,7 @@ const Home = () => {
             <div className="flex items-center gap-4 text-white">
               <div className="p-2.5 bg-white/5 rounded-full border border-white/10"><ShieldCheck size={22} className="text-[#e32636]" /></div>
               <div>
-                <h4 className="text-sm font-bold mb-0.5">100% Genuine Parts</h4>
+                <p className="text-sm font-bold mb-0.5">100% Genuine Parts</p>
                 <p className="text-xs text-gray-400 font-light">Authorized &amp; trusted quality</p>
               </div>
             </div>
@@ -272,7 +271,7 @@ const Home = () => {
             <div className="flex items-center gap-4 text-white">
               <div className="p-2.5 bg-white/5 rounded-full border border-white/10"><Award size={22} className="text-[#e32636]" /></div>
               <div>
-                <h4 className="text-sm font-bold mb-0.5">46 Years of Experience</h4>
+                <p className="text-sm font-bold mb-0.5">46 Years of Experience</p>
                 <p className="text-xs text-gray-400 font-light">Serving car owners and workshops</p>
               </div>
             </div>
@@ -353,7 +352,7 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <p className="text-primary font-bold text-xs uppercase tracking-[0.2em] mb-2">Shop By Category</p>
-            <h2 className="text-3xl font-bold text-secondary mb-3">Genuine Honda, BMW &amp; Mercedes Spare Parts in Mumbai</h2>
+            <h2 className="text-3xl font-bold text-secondary mb-3">Shop Spare Parts by Category</h2>
             <p className="text-gray-500 max-w-2xl mx-auto font-light text-sm">
               Supplying workshops and car owners from 428 Lamington Road, Opera House, Mumbai since 1980.
             </p>
@@ -381,6 +380,7 @@ const Home = () => {
       {/* ── TRUST / GUARANTEE ──────────────────────────────────────────── */}
       <section className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="sr-only">Why Choose Beena Auto Accessories</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
             {[
               { icon: <ShieldCheck size={32} />, title: '100% Genuine OEM', desc: 'Authentic replacement parts for Honda, BMW & Mercedes vehicles sourced from trusted OEM channels.' },
@@ -438,7 +438,7 @@ const Home = () => {
                   ))}
                   <span className="ml-2 text-xs font-bold uppercase tracking-wider text-secondary">Trusted Since 1980</span>
                 </div>
-                <h3 className="text-2xl font-bold text-secondary mb-2">Rated by Mumbai Car Owners &amp; Garages</h3>
+                <h2 className="text-2xl font-bold text-secondary mb-2">Rated by Mumbai Car Owners &amp; Garages</h2>
                 <p className="text-gray-500 text-sm font-light flex items-center gap-2">
                   <MapPin size={16} className="text-primary shrink-0" />
                   428, Lamington Rd, Opera House, Mumbai, Maharashtra 400004 • Mon–Sat 10 AM – 8 PM

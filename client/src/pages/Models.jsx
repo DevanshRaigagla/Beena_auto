@@ -108,6 +108,7 @@ const Models = () => {
       </section>
 
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="sr-only">Supported Vehicle Models</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
            {filteredModels.map((model, idx) => (
               <motion.div 
@@ -131,7 +132,7 @@ const Models = () => {
                  {/* Info */}
                  <div className="p-6 border-t border-gray-100">
                     <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-primary mb-1">Genuine {model.brand}</p>
-                    <h2 className="text-xl font-bold text-secondary mb-5 italic">{model.name}</h2>
+                    <h3 className="text-xl font-bold text-secondary mb-5 italic">{model.name}</h3>
                     <Link 
                       to={`/models/${model.id}`} 
                       className="flex items-center justify-center gap-2 text-sm font-bold bg-secondary text-white px-5 py-3 rounded-xl hover:bg-primary transition-all duration-300"

@@ -1025,7 +1025,7 @@ const ProductDetails = () => {
              </div>
 
              <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 mb-8">
-               <h4 className="text-xs font-bold text-secondary mb-3 uppercase tracking-widest">Compatible Models</h4>
+               <h2 className="text-xs font-bold text-secondary mb-3 uppercase tracking-widest">Compatible Models</h2>
                <div className="flex flex-wrap gap-2 text-xs">
                  {product.modelCompatibility.map((model, idx) => (
                    <span key={idx} className="bg-white px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 shadow-sm">{model}</span>

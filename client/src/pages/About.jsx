@@ -87,10 +87,10 @@ const About = () => {
             </p>
             <div className="grid grid-cols-2 gap-8">
               <div>
-                <h4 className="text-primary font-bold text-3xl mb-1">Since 1980</h4>
+                <p className="text-primary font-bold text-3xl mb-1">Since 1980</p>
               </div>
               <div>
-                <h4 className="text-primary font-bold text-3xl mb-1">50k+</h4>
+                <p className="text-primary font-bold text-3xl mb-1">50k+</p>
                 <p className="text-gray-500 text-sm">Parts in Catalog</p>
               </div>
             </div>
@@ -118,7 +118,7 @@ const About = () => {
                 <Target size={32} />
               </div>
               <div>
-                <h3 className="text-2xl font-bold text-secondary mb-4">Our Mission</h3>
+                <h2 className="text-2xl font-bold text-secondary mb-4">Our Mission</h2>
                 <p className="text-gray-600 leading-relaxed">
                   To provide car owners and professional workshops with the most reliable, genuine Honda spare parts, ensuring vehicle longevity and safety on every road.
                 </p>
@@ -129,7 +129,7 @@ const About = () => {
                 <Eye size={32} />
               </div>
               <div>
-                <h3 className="text-2xl font-bold text-secondary mb-4">Our Vision</h3>
+                <h2 className="text-2xl font-bold text-secondary mb-4">Our Vision</h2>
                 <p className="text-gray-600 leading-relaxed">
                   To become the nation's leading and most trusted online destination for authentic automotive components, set apart by our technical expertise and customer-first approach.
                 </p>
@@ -152,7 +152,7 @@ const About = () => {
               <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-50 rounded-2xl text-primary mb-6">
                 {strength.icon}
               </div>
-              <h4 className="text-xl font-bold text-secondary mb-4">{strength.title}</h4>
+              <h3 className="text-xl font-bold text-secondary mb-4">{strength.title}</h3>
               <p className="text-gray-500 leading-relaxed text-sm">{strength.desc}</p>
             </div>
           ))}
