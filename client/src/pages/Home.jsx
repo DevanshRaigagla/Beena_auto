@@ -185,102 +185,104 @@ const Home = () => {
             src={bgImage}
             alt="Genuine Honda, BMW and Mercedes Auto Spare Parts in Mumbai"
             fetchPriority="high"
-            className="w-full h-full object-cover opacity-60"
+            className="w-full h-full object-cover opacity-55"
           />
           {/* Gradient overlays */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/70 to-black/45" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/40" />
         </div>
 
-        {/* Content */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-auto py-4">
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, ease: 'easeOut' }}
-            className="max-w-2xl"
-          >
+        {/* Main Split Content */}
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-auto py-4 sm:py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left: Brand Headline, Quick Search & CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#b81d24] text-white rounded-sm text-[10px] font-bold uppercase tracking-widest mb-5"
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: 'easeOut' }}
+              className="lg:col-span-7"
             >
-              <span className="font-serif italic font-bold">H</span> GENUINE HONDA PARTS SPECIALIST
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#b81d24] text-white rounded-sm text-[10px] font-bold uppercase tracking-widest mb-4">
+                <span>EST. 1980 · HONDA, BMW &amp; MERCEDES OEM SPECIALIST</span>
+              </div>
+
+              <h1 className="text-3xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] mb-4 text-white tracking-tight">
+                Genuine Honda, <span className="text-[#e32636]">BMW &amp; Mercedes</span><br className="hidden sm:inline" /> Spare Parts in Mumbai.
+              </h1>
+
+              <p className="text-sm sm:text-base text-gray-300 mb-6 leading-relaxed font-light max-w-xl">
+                100% authentic OEM spare parts stocked at 428 Lamington Road, Opera House — engineered for durability, exact fitment, and same-day Mumbai dispatch.
+              </p>
+
+              {/* Quick Part / Keyword Search Bar */}
+              <form
+                onSubmit={handleHeroSearch}
+                className="w-full max-w-xl flex items-center bg-white/10 backdrop-blur-md border border-white/20 focus-within:border-white/55 rounded-full p-1.5 mb-5 shadow-2xl transition-colors"
+              >
+                <Search size={18} className="text-gray-300 ml-3.5 mr-2 shrink-0" aria-hidden="true" />
+                <input
+                  type="text"
+                  value={heroQuery}
+                  onChange={(e) => setHeroQuery(e.target.value)}
+                  placeholder="Search part or car (e.g. City brake pads, CVT belt)..."
+                  aria-label="Search spare parts or car model"
+                  className="w-full bg-transparent text-white placeholder-gray-300/75 text-xs sm:text-sm py-2 pr-3 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="bg-[#cc0000] hover:bg-[#aa0000] text-white px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-colors"
+                >
+                  Search
+                </button>
+              </form>
+
+              <div className="grid grid-cols-2 sm:flex sm:flex-row gap-3">
+                <Link
+                  to="/categories"
+                  className="bg-[#cc0000] hover:bg-[#aa0000] text-white px-4 sm:px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all shadow-lg shadow-[#cc0000]/20"
+                >
+                  <span>Explore Catalog</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/quote"
+                  className="bg-white/5 hover:bg-white/15 text-white border border-white/25 px-4 sm:px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center transition-all"
+                >
+                  Request a Quote
+                </Link>
+              </div>
             </motion.div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] mb-4 text-white tracking-tight">
-              Genuine Honda, <span className="text-[#e32636]">BMW &amp; Mercedes</span><br />
-              Spare Parts in Mumbai.
-            </h1>
-
-            <p className="text-base text-gray-300 mb-6 leading-relaxed font-light max-w-lg">
-              Original Honda, BMW &amp; Mercedes auto spare parts in Mumbai — engineered for durability, reliability, and peak performance since 1980.
-            </p>
-
-            {/* Curved Glassmorphic Part Search Bar */}
-            <form
-              onSubmit={handleHeroSearch}
-              className="w-full max-w-lg flex items-center bg-black/55 backdrop-blur-md border border-white/25 focus-within:border-white/60 rounded-full p-1.5 mb-5 shadow-2xl transition-colors"
+            {/* Right: Interactive Step-by-Step Vehicle Selector */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
+              className="lg:col-span-5"
             >
-              <Search size={18} className="text-gray-300 ml-4 mr-2.5 shrink-0" />
-              <input
-                type="text"
-                value={heroQuery}
-                onChange={(e) => setHeroQuery(e.target.value)}
-                placeholder="Search parts or car (e.g. City brake pads)..."
-                aria-label="Search spare parts or car model"
-                className="w-full bg-transparent text-white placeholder-gray-300/80 text-sm py-2 pr-3 focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-colors"
-              >
-                Search
-              </button>
-            </form>
-
-            <div className="flex flex-col sm:flex-row gap-3.5">
-              <Link
-                to="/categories"
-                className="bg-[#cc0000] hover:bg-[#aa0000] text-white px-7 py-3.5 rounded-md font-bold text-sm flex items-center justify-center transition-all"
-              >
-                Explore Parts Catalog <ArrowRight size={18} className="ml-2" />
-              </Link>
-              <Link
-                to="/quote"
-                className="bg-transparent hover:bg-white/10 text-white border border-white/40 px-7 py-3.5 rounded-md font-bold text-sm flex items-center justify-center transition-all"
-              >
-                Request a Quote
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Step-by-Step Vehicle Selector ("Find Your Car") */}
-        <div className="relative z-20 w-full px-4 sm:px-6 lg:px-8 mt-6">
-          <div className="max-w-7xl mx-auto">
-            <VehicleSelectorBar variant="hero" targetPath="/products" />
+              <VehicleSelectorBar variant="hero" targetPath="/products" />
+            </motion.div>
           </div>
         </div>
 
-        {/* Bottom Stats Bar (flex flow — never overlaps buttons) */}
-        <div className="relative z-20 w-full px-4 sm:px-6 lg:px-8 mt-4">
-          <div className="max-w-7xl mx-auto bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl px-5 py-4 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-center">
-            <div className="flex items-center gap-4 text-white sm:justify-center">
-              <div className="p-2.5 bg-white/5 rounded-full border border-white/10 shrink-0"><ShieldCheck size={22} className="text-[#e32636]" aria-hidden="true" /></div>
-              <div>
-                <p className="text-sm font-bold mb-0.5">100% Genuine Parts</p>
-                <p className="text-xs text-gray-400 font-light">Authorized &amp; trusted quality</p>
-              </div>
+        {/* Slim Bottom Trust Strip */}
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 mt-4">
+          <div className="max-w-7xl mx-auto border-t border-white/10 pt-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-white/85">
+            <div className="flex items-center gap-2.5">
+              <ShieldCheck size={18} className="text-[#e32636] shrink-0" aria-hidden="true" />
+              <span className="text-xs font-medium">100% Genuine OEM</span>
             </div>
-
-            <div className="flex items-center gap-4 text-white sm:justify-center">
-              <div className="p-2.5 bg-white/5 rounded-full border border-white/10 shrink-0"><Award size={22} className="text-[#e32636]" aria-hidden="true" /></div>
-              <div>
-                <p className="text-sm font-bold mb-0.5">46 Years of Experience</p>
-                <p className="text-xs text-gray-400 font-light">Serving car owners and workshops</p>
-              </div>
+            <div className="flex items-center gap-2.5">
+              <Award size={18} className="text-[#e32636] shrink-0" aria-hidden="true" />
+              <span className="text-xs font-medium">46 Years Since 1980</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <MapPin size={18} className="text-[#e32636] shrink-0" aria-hidden="true" />
+              <span className="text-xs font-medium">Opera House, Mumbai</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Truck size={18} className="text-[#e32636] shrink-0" aria-hidden="true" />
+              <span className="text-xs font-medium">Same-Day Dispatch</span>
             </div>
           </div>
         </div>
