@@ -1,3 +1,4 @@
+import { ALL_PRODUCTS } from './src/data/products.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -88,6 +89,7 @@ async function run() {
     '/quote',
     '/contact',
     '/policies',
+    '/faq',
   ];
 
   const modelIds = [
@@ -105,11 +107,10 @@ async function run() {
     ...staticRoutes,
     ...categorySlugs.map((c) => `/spare-parts/${c}`),
     ...modelIds.map((m) => `/models/${m}`),
-    ...Array.from({ length: 101 }, (_, i) => `/products/${i}`),
+    ...ALL_PRODUCTS.map(({ id }) => `/products/${id}`),
   ];
 
   // Dynamically generate sitemap.xml for both dist/ and public/ so every build stays in sync
-  const today = new Date().toISOString().slice(0, 10);
   const sitemapMeta = (route) => {
     if (route === '/') return { changefreq: 'weekly', priority: '1.0' };
     if (route === '/categories' || route === '/models' || route === '/products' || route.startsWith('/spare-parts/')) {
@@ -126,7 +127,6 @@ async function run() {
       return [
         '  <url>',
         `    <loc>${BASE_URL}${route}</loc>`,
-        `    <lastmod>${today}</lastmod>`,
         `    <changefreq>${changefreq}</changefreq>`,
         `    <priority>${priority}</priority>`,
         '  </url>',

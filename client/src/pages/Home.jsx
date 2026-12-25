@@ -8,6 +8,10 @@ import VehicleSelectorBar from '../components/VehicleSelectorBar';
 
 const HOME_FAQS = [
   {
+    q: 'Where can I buy genuine Honda spare parts in Mumbai?',
+    a: 'Beena Auto Accessories supplies Honda spare parts at 428, Lamington Road, Opera House, Mumbai. Send your model, year and part name on WhatsApp at +91 8779732651 to check availability before visiting.',
+  },
+  {
     q: 'Are all Honda, BMW & Mercedes spare parts at Beena Auto 100% genuine?',
     a: 'Yes. Since 1980, Beena Auto Accessories supplies genuine OEM and manufacturer-authorized replacement components for Honda, BMW, and Mercedes-Benz vehicles.',
   },
@@ -489,6 +493,9 @@ const Home = () => {
                   </div>
                 </details>
               ))}
+              <Link to="/faq" className="block text-center font-bold text-secondary underline underline-offset-4 py-3">
+                More questions about fitment, quotes and delivery &rarr;
+              </Link>
             </div>
           </div>
 

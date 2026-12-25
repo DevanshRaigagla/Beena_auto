@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { MessageCircle, ShieldCheck, Truck, RotateCcw, ArrowLeft } from 'lucide-react';
 import { useSEO } from '../seo/useSEO';
+import { ALL_PRODUCTS } from '../data/products';
+import NotFound from './NotFound';
 
 const getMaskedOemPrefix = (oem = '') => {
   if (!oem) return 'OEM-';
@@ -925,30 +927,26 @@ const ProductDetails = () => {
   const { id } = useParams();
 
   const product = useMemo(
-    () =>
-      MOCK_PRODUCTS[id] || {
-        name: 'Genuine Honda Replacement Part',
-        oemNumber: 'OEM-HNDA-' + id,
-        category: 'Genuine Parts',
-        modelCompatibility: ['All Honda Models'],
-        description:
-          'Precision-engineered genuine Honda replacement part. Guaranteed to perfectly fit your vehicle and perform up to factory standards.',
-        stockStatus: 'Available to Order',
-        imagePath: '/images/parts-accessories.png',
-      },
+    () => ALL_PRODUCTS.some((catalogProduct) => catalogProduct.id === id)
+      ? MOCK_PRODUCTS[id] || null
+      : null,
     [id]
   );
 
   const seoConfig = useMemo(() => {
+    if (!product) {
+      return {
+        title: 'Product Not Found | Beena Auto Accessories',
+        description: 'This product is not listed in the Beena Auto Accessories catalog.',
+        canonical: `/products/${id}`,
+        noindex: true,
+      };
+    }
+
     const brand = (product.modelCompatibility?.[0] || 'Honda').split(' ')[0];
     const imageUrl = product.imagePath?.startsWith('http')
       ? product.imagePath
       : `https://beena-auto.vercel.app${product.imagePath}`;
-    const availability =
-      product.stockStatus === 'In Stock'
-        ? 'https://schema.org/InStock'
-        : 'https://schema.org/PreOrder';
-
     return {
       title: `${product.name} | ${product.category} | Beena Auto Mumbai`,
       description: `${product.description} Compatible with ${product.modelCompatibility.join(', ')}. Genuine ${brand} replacement part available at Beena Auto Accessories, Lamington Road, Mumbai.`,
@@ -967,14 +965,6 @@ const ProductDetails = () => {
             category: product.category,
             image: imageUrl,
             brand: { '@type': 'Brand', name: brand },
-            offers: {
-              '@type': 'Offer',
-              url: `https://beena-auto.vercel.app/products/${id}`,
-              availability,
-              itemCondition: 'https://schema.org/NewCondition',
-              priceCurrency: 'INR',
-              seller: { '@type': 'Organization', name: 'Beena Auto Accessories' },
-            },
           },
           {
             '@type': 'BreadcrumbList',
@@ -990,6 +980,8 @@ const ProductDetails = () => {
   }, [product, id]);
 
   useSEO(seoConfig);
+
+  if (!product) return <NotFound />;
 
   return (
     <div className="bg-white pb-20 pt-20">
@@ -1031,6 +1023,10 @@ const ProductDetails = () => {
                    <span key={idx} className="bg-white px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 shadow-sm">{model}</span>
                  ))}
                </div>
+               <p className="mt-4 text-sm leading-relaxed text-gray-600">
+                 To check whether {product.name} fits your car, send the model year, fuel type and transmission with your enquiry.{' '}
+                 <Link to="/faq" className="font-bold text-secondary underline underline-offset-2">How to confirm fitment</Link>
+               </p>
              </div>
 
              <p className="text-gray-600 leading-relaxed font-light mb-10 text-lg">
@@ -1042,7 +1038,7 @@ const ProductDetails = () => {
                   Send Inquiry
                 </Link>
                 <a 
-                  href={`https://wa.me/918779732651?text=${encodeURIComponent(`Hello Beena Auto Accessories. I am interested in ${product.name}. Please share details.`)}`}
+                  href={`https://wa.me/918779732651?text=${encodeURIComponent(`Hello Beena Auto Accessories. Please confirm fitment, price and availability for ${product.name} (BA-${id}). My vehicle model, year, fuel type and transmission are `)}`}
                   target="_blank"
                   rel="noreferrer"
                   className="flex-grow bg-[#25D366] text-white py-4 rounded-xl font-bold flex items-center justify-center hover:scale-105 transition-transform shadow-xl shadow-green-500/10"

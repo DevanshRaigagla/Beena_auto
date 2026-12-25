@@ -26,6 +26,7 @@ const Footer = () => {
               <li><Link to="/quote" className="hover:text-white transition-colors">Request a Quote</Link></li>
               <li><Link to="/about" className="hover:text-white transition-colors">About Story</Link></li>
               <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
+              <li><Link to="/faq" className="hover:text-white transition-colors">Spare Parts FAQs</Link></li>
             </ul>
           </div>
 

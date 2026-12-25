@@ -68,6 +68,10 @@ const ModelDetail = () => {
   const modelFaqs = useMemo(
     () => [
       {
+        q: `How much do ${model.name} spare parts cost?`,
+        a: `Prices depend on the specific part and vehicle variant. Request a quote with your ${model.name} model year, fuel type, transmission, part name and quantity. Add a delivery PIN code for shipping costs.`,
+      },
+      {
         q: `Are all ${model.name} spare parts at Beena Auto genuine?`,
         a: `Yes. All ${model.name} (${model.yearRange}) components supplied by Beena Auto Accessories are 100% genuine OEM and manufacturer-authorized replacement parts.`,
       },

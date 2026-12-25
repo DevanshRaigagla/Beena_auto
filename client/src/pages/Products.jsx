@@ -101,7 +101,6 @@ const Products = () => {
                 sku: `BA-${p.id}`,
                 category: p.category,
                 brand: { '@type': 'Brand', name: p.cars.split(',')[0].trim().split(' ')[0] },
-                offers: { '@type': 'Offer', availability: 'https://schema.org/InStock', priceCurrency: 'INR', seller: { '@type': 'Organization', name: 'Beena Auto Accessories' } },
               },
             })),
           },

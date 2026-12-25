@@ -14,6 +14,7 @@ const Quote = lazy(() => import('./pages/Quote'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Products = lazy(() => import('./pages/Products'));
 const Policies = lazy(() => import('./pages/Policies'));
+const FAQ = lazy(() => import('./pages/FAQ'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Model specific routes
@@ -41,6 +42,7 @@ function App() {
               <Route path="/quote" element={<Quote />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/policies" element={<Policies />} />
+              <Route path="/faq" element={<FAQ />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Layout>

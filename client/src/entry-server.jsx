@@ -13,6 +13,7 @@ import ProductDetails from './pages/ProductDetails';
 import Quote from './pages/Quote';
 import Contact from './pages/Contact';
 import Policies from './pages/Policies';
+import FAQ from './pages/FAQ';
 import NotFound from './pages/NotFound';
 
 export function render(url) {
@@ -34,6 +35,7 @@ export function render(url) {
             <Route path="/quote" element={<Quote />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/policies" element={<Policies />} />
+            <Route path="/faq" element={<FAQ />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Layout>
