@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { X, Send, ChevronRight, MapPin, MessageCircle, Sparkles, EyeOff } from 'lucide-react';
+import { X, Send, ChevronRight, MapPin, MessageCircle, Sparkles, EyeOff, Move } from 'lucide-react';
 import axios from 'axios';
 import { getAssistantReply } from '../utils/assistantEngine';
 import { useSavedVehicle, formatVehicleLabel } from '../data/vehicles';
@@ -63,10 +63,14 @@ const AutoBotMascot = ({ size = 56 }) => (
     <rect x="22" y="20" width="36" height="24" rx="10" fill="#090D16" stroke="#334155" strokeWidth="1.2" />
 
     {/* Glowing expressive eyes */}
-    <rect x="28.5" y="27" width="7" height="10" rx="3.5" fill="#EF4444" />
-    <rect x="44.5" y="27" width="7" height="10" rx="3.5" fill="#EF4444" />
-    <circle cx="31" cy="29.5" r="1.5" fill="#FFFFFF" />
-    <circle cx="47" cy="29.5" r="1.5" fill="#FFFFFF" />
+    <g className="mascot-eye">
+      <rect x="28.5" y="27" width="7" height="10" rx="3.5" fill="#EF4444" />
+      <circle cx="31" cy="29.5" r="1.5" fill="#FFFFFF" />
+    </g>
+    <g className="mascot-eye">
+      <rect x="44.5" y="27" width="7" height="10" rx="3.5" fill="#EF4444" />
+      <circle cx="47" cy="29.5" r="1.5" fill="#FFFFFF" />
+    </g>
   </svg>
 );
 
@@ -91,6 +95,24 @@ const QUICK_CARDS = [
   },
 ];
 
+const ASSISTANT_POSITION_KEY = 'beena-auto-assistant-position';
+
+const clampAssistantPosition = (left, top, width = 180, height = 70) => {
+  const margin = 8;
+  return {
+    left: Math.min(Math.max(left, margin), Math.max(margin, window.innerWidth - width - margin)),
+    top: Math.min(Math.max(top, margin), Math.max(margin, window.innerHeight - height - margin)),
+  };
+};
+
+const saveAssistantPosition = (next) => {
+  try {
+    window.localStorage.setItem(ASSISTANT_POSITION_KEY, JSON.stringify(next));
+  } catch {
+    // The widget remains movable when storage is unavailable.
+  }
+};
+
 const PartsAssistant = () => {
   const savedVehicle = useSavedVehicle();
   const [isOpen, setIsOpen] = useState(false);
@@ -106,6 +128,47 @@ const PartsAssistant = () => {
   ]);
   const endRef = useRef(null);
   const msgCounterRef = useRef(1);
+  const floatingButtonRef = useRef(null);
+  const dragRef = useRef(null);
+  const suppressClickRef = useRef(false);
+  const [position, setPosition] = useState(null);
+  const [isDragging, setIsDragging] = useState(false);
+
+  useEffect(() => {
+    const readSavedPosition = () => {
+      try {
+        const saved = JSON.parse(window.localStorage.getItem(ASSISTANT_POSITION_KEY) || 'null');
+        if (Number.isFinite(saved?.left) && Number.isFinite(saved?.top)) {
+          return { left: saved.left, top: saved.top };
+        }
+      } catch {
+        // Ignore unavailable or invalid stored preferences.
+      }
+      return null;
+    };
+
+    const frame = window.requestAnimationFrame(() => {
+      const rect = floatingButtonRef.current?.getBoundingClientRect();
+      const saved = readSavedPosition();
+      const left = saved?.left ?? 16;
+      const top = saved?.top ?? window.innerHeight - (rect?.height || 70) - 24;
+      setPosition(clampAssistantPosition(left, top, rect?.width, rect?.height));
+    });
+
+    const handleResize = () => {
+      const rect = floatingButtonRef.current?.getBoundingClientRect();
+      setPosition((current) => {
+        if (!current) return current;
+        return clampAssistantPosition(current.left, current.top, rect?.width, rect?.height);
+      });
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
 
   useEffect(() => {
     if (isOpen) {
@@ -172,17 +235,138 @@ const PartsAssistant = () => {
     sendQuery(input);
   };
 
+  const handlePointerDown = (event) => {
+    if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      left: rect.left,
+      top: rect.top,
+      width: rect.width,
+      height: rect.height,
+      moved: false,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handlePointerMove = (event) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    const deltaX = event.clientX - drag.startX;
+    const deltaY = event.clientY - drag.startY;
+    if (!drag.moved && Math.hypot(deltaX, deltaY) < 5) return;
+
+    drag.moved = true;
+    setIsDragging(true);
+    setPosition(clampAssistantPosition(
+      drag.left + deltaX,
+      drag.top + deltaY,
+      drag.width,
+      drag.height,
+    ));
+  };
+
+  const handlePointerEnd = (event) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    dragRef.current = null;
+    setIsDragging(false);
+    if (!drag.moved) return;
+
+    suppressClickRef.current = true;
+    const next = clampAssistantPosition(
+      drag.left + event.clientX - drag.startX,
+      drag.top + event.clientY - drag.startY,
+      drag.width,
+      drag.height,
+    );
+    setPosition(next);
+    saveAssistantPosition(next);
+  };
+
+  const handleFloatingClick = () => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
+    if (isHidden) {
+      setIsHidden(false);
+      setIsOpen(true);
+    } else {
+      setIsOpen((open) => !open);
+    }
+  };
+
+  const handleFloatingKeyDown = (event) => {
+    const movement = {
+      ArrowUp: [0, -12],
+      ArrowDown: [0, 12],
+      ArrowLeft: [-12, 0],
+      ArrowRight: [12, 0],
+    }[event.key];
+    if (!movement) return;
+
+    event.preventDefault();
+    const rect = floatingButtonRef.current?.getBoundingClientRect();
+    const start = position || { left: rect?.left || 16, top: rect?.top || 16 };
+    const next = clampAssistantPosition(
+      start.left + movement[0],
+      start.top + movement[1],
+      rect?.width,
+      rect?.height,
+    );
+    setPosition(next);
+    saveAssistantPosition(next);
+  };
+
+  const floatingStyle = position
+    ? { left: `${position.left}px`, top: `${position.top}px` }
+    : undefined;
+  const floatingClass = position
+    ? 'fixed z-[60] flex flex-col items-start'
+    : 'fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-[60] flex flex-col items-start';
+  const drawerStyle = position
+    ? (() => {
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const drawerWidth = Math.min(390, viewportWidth - 32);
+        const left = Math.min(Math.max(16, position.left), viewportWidth - drawerWidth - 16);
+        const handleHeight = 70;
+        const spaceAbove = Math.max(16, position.top - 12);
+        const spaceBelow = Math.max(16, viewportHeight - position.top - handleHeight - 12);
+        const openBelow = spaceBelow > spaceAbove;
+        return {
+          position: 'fixed',
+          left: `${left}px`,
+          width: `min(390px, calc(100vw - 2rem))`,
+          maxHeight: `${Math.min(viewportHeight * 0.76, Math.max(spaceAbove, spaceBelow))}px`,
+          ...(openBelow
+            ? { top: `${position.top + handleHeight + 12}px` }
+            : { bottom: `${viewportHeight - position.top + 12}px` }),
+        };
+      })()
+    : undefined;
+
   if (isHidden) {
     return (
-      <div className="fixed bottom-6 left-5 z-[60]">
+      <div className={floatingClass} style={floatingStyle}>
         <button
           type="button"
-          onClick={() => {
-            setIsHidden(false);
-            setIsOpen(true);
-          }}
-          aria-label="Show Beena Auto AI Parts Assistant"
-          className="bg-zinc-900 hover:bg-black text-white border border-white/15 px-3.5 py-2 rounded-full shadow-xl text-xs font-bold flex items-center gap-2 transition-all"
+          ref={floatingButtonRef}
+          onClick={handleFloatingClick}
+          onKeyDown={handleFloatingKeyDown}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerEnd}
+          onPointerCancel={handlePointerEnd}
+          aria-label="Show Beena Auto AI Parts Assistant. Drag to move; use arrow keys to reposition."
+          title="Drag to move · Click to open"
+          style={{ touchAction: 'none' }}
+          className={`bg-zinc-900 hover:bg-black text-white border border-white/15 px-3.5 py-2 rounded-full shadow-xl text-xs font-bold flex items-center gap-2 transition-colors ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
         >
           <Sparkles size={14} className="text-[#e32636]" aria-hidden="true" />
           <span>Beena AI</span>
@@ -192,12 +376,13 @@ const PartsAssistant = () => {
   }
 
   return (
-    <div className="fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-[60] flex flex-col items-start">
+    <div className={floatingClass} style={floatingStyle}>
       {/* Assistant Drawer */}
       {isOpen && (
         <div
           role="dialog"
           aria-label="Beena Auto AI Parts Assistant"
+          style={drawerStyle}
           className="mb-3 w-[calc(100vw-2rem)] sm:w-[390px] max-h-[76vh] bg-zinc-950/95 backdrop-blur-xl text-white border border-white/15 rounded-3xl shadow-2xl flex flex-col overflow-hidden"
         >
           {/* Header */}
@@ -376,9 +561,18 @@ const PartsAssistant = () => {
       {/* Floating Mascot Trigger */}
       <button
         type="button"
-        onClick={() => setIsOpen((v) => !v)}
+        ref={floatingButtonRef}
+        onClick={handleFloatingClick}
+        onKeyDown={handleFloatingKeyDown}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
         aria-label={isOpen ? 'Close Beena Auto AI Parts Assistant' : 'Open Beena Auto AI Parts Assistant'}
-        className="group relative flex items-center gap-2 focus:outline-none"
+        aria-description="Drag to move. Use the arrow keys to reposition."
+        title="Drag to move · Click to open"
+        style={{ touchAction: 'none' }}
+        className={`group relative flex items-center gap-2 focus:outline-none ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
       >
         <span className="transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-1 drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]">
           <AutoBotMascot size={62} />
@@ -387,6 +581,7 @@ const PartsAssistant = () => {
           <span className="hidden sm:inline-flex items-center gap-1.5 bg-zinc-900/90 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1.5 rounded-full border border-white/15 shadow-lg group-hover:border-[#cc0000] transition-colors">
             <span className="w-1.5 h-1.5 rounded-full bg-[#e32636] animate-pulse" />
             Ask Beena AI
+            <Move size={11} className="text-gray-400" aria-hidden="true" />
           </span>
         )}
       </button>
