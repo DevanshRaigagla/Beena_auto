@@ -24,10 +24,6 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
-
   // On home: transparent until scrolled; on all other pages: always solid white
   const solidBg = !isHome || scrolled;
 
@@ -44,7 +40,7 @@ const Navbar = () => {
         <div className="flex justify-between h-20 items-center">
 
           {/* Logo */}
-          <Link to="/" className="flex-shrink-0 flex items-center gap-3 group">
+          <Link to="/" onClick={() => setIsOpen(false)} className="flex-shrink-0 flex items-center gap-3 group">
             <img
               src={solidBg ? '/logo-mark.png' : '/logo-mark-dark.png'}
               alt=""

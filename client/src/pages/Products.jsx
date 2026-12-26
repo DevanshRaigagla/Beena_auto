@@ -117,7 +117,7 @@ const Products = () => {
         ],
       },
     };
-  }, [activeCategory, categoryProducts]);
+  }, [activeCategory, categoryProducts, categorySlug]);
 
   useSEO(seoConfig);
 

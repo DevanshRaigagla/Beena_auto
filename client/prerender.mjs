@@ -159,6 +159,13 @@ async function run() {
     fs.writeFileSync(outFile, fullHtml, 'utf8');
   }
 
+  // Vercel serves this file with an HTTP 404 for paths that do not match a
+  // prerendered route. Keep the not-found content and noindex metadata useful
+  // while allowing the platform to return the correct status code.
+  const { html: notFoundHtml, seo: notFoundSeo } = render('/not-found');
+  const fullNotFoundHtml = applySeoToHtml(template, notFoundHtml, notFoundSeo);
+  fs.writeFileSync(path.join(distDir, '404.html'), fullNotFoundHtml, 'utf8');
+
   fs.rmSync(ssrDir, { recursive: true, force: true });
   console.log(`✅ Pre-rendered ${routes.length} routes into client/dist`);
 }
