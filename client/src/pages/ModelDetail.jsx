@@ -69,7 +69,7 @@ const ModelDetail = () => {
       },
       {
         q: `Are all ${model.name} spare parts at Beena Auto genuine?`,
-        a: `Yes. All ${model.name} (${model.yearRange}) components supplied by Beena Auto Accessories are 100% genuine OEM and manufacturer-authorized replacement parts.`,
+        a: `Beena Auto supplies genuine OEM and manufacturer-authorized replacement components. Ask us to confirm the source and exact fitment for your ${model.name}.`,
       },
       {
         q: `How do I verify exact fitment for my ${model.name} variant?`,
@@ -77,7 +77,7 @@ const ModelDetail = () => {
       },
       {
         q: `How quickly can ${model.name} spare parts be delivered?`,
-        a: `In-stock ${model.name} service, brake, suspension, and cooling parts ship same-day across Mumbai from our Lamington Road store, with pan-India courier dispatch.`,
+        a: `Dispatch timing depends on stock and destination. Contact the team with your ${model.name} model year and part details to confirm dispatch and courier options.`,
       },
       {
         q: `Do workshops get bulk rates on ${model.name} parts?`,
@@ -104,7 +104,6 @@ const ModelDetail = () => {
     return {
       title: `${model.name} Genuine Spare Parts (${model.yearRange}) | Beena Auto Mumbai`,
       description: `Shop ${compatibleProducts.length}+ genuine OEM spare parts for ${model.name} (${model.yearRange}). Engine, brake, suspension, filters & electrical components in Mumbai.`,
-      keywords: `${model.name} spare parts, ${model.name} OEM parts, ${model.name} brake pads, ${model.name} engine parts, ${model.name} suspension parts Mumbai, Beena Auto Accessories`,
       canonical: `/models/${modelId}`,
       ogImage,
       schema: {
@@ -249,7 +248,7 @@ const ModelDetail = () => {
          <div className="py-14 text-center border-t border-gray-100">
             <h2 className="text-3xl font-bold text-secondary mb-6 italic">Don't see your specific component?</h2>
             <p className="text-gray-500 max-w-xl mx-auto font-light mb-10 leading-relaxed">
-               We have over 50,000 components for the {model.name} ecosystem. Our procurement team can source rare and localized parts directly from Honda manufacturers.
+               Send your vehicle year, variant, engine or fuel type, and part reference. Our team will check availability, source and fitment before preparing a quote.
             </p>
             <Link to="/quote" className="inline-flex items-center bg-secondary text-white px-10 py-4 rounded-xl font-bold hover:bg-primary transition-all uppercase tracking-widest text-sm italic">
                Send Custom Inquiry <ArrowRight size={18} className="ml-3" />

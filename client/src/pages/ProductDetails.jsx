@@ -957,7 +957,6 @@ const ProductDetails = () => {
       };
     }
 
-    const brand = (product.modelCompatibility?.[0] || 'Honda').split(' ')[0];
     const fitmentSummary = product.modelCompatibility.slice(0, 2).join(' and ');
     const imageUrl = product.imagePath?.startsWith('http')
       ? product.imagePath
@@ -965,22 +964,11 @@ const ProductDetails = () => {
     return {
       title: `${product.name} | ${product.category} | Beena Auto Mumbai`,
       description: `Find ${product.name} for ${fitmentSummary}. Ask Beena Auto Accessories in Mumbai to confirm exact fitment, price and availability.`,
-      keywords: `${product.name}, ${product.category}, ${product.modelCompatibility.join(', ')}, genuine ${brand} spare parts Mumbai, ${brand} ${product.name} price Mumbai, Beena Auto Accessories`,
       canonical: `/products/${id}`,
       ogImage: imageUrl,
       schema: {
         '@context': 'https://schema.org',
         '@graph': [
-          {
-            '@type': 'Product',
-            '@id': `https://beena-auto.vercel.app/products/${id}#product`,
-            name: product.name,
-            description: product.description,
-            sku: `BA-${id}`,
-            category: product.category,
-            image: imageUrl,
-            brand: { '@type': 'Brand', name: brand },
-          },
           {
             '@type': 'BreadcrumbList',
             itemListElement: [

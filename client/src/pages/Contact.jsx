@@ -5,8 +5,6 @@ const CONTACT_SEO = {
   title: 'Contact Beena Auto Accessories | Honda Parts Mumbai | +91 8779732651 | Lamington Road',
   description:
     'Contact Beena Auto Accessories at 428 Lamington Road, Opera House, Mumbai 400004. Call +91 8779732651 or WhatsApp for genuine Honda, BMW & Mercedes spare parts. Open Mon-Sat 10AM-8PM.',
-  keywords:
-    'Beena Auto Accessories contact, Honda parts shop Mumbai phone number, auto parts shop Lamington Road Mumbai, Honda spare parts near me Mumbai, Honda parts Opera House Mumbai, call Honda parts dealer Mumbai, WhatsApp auto parts Mumbai, genuine parts shop Mumbai contact, Beena Auto phone number, spare parts dealer Mumbai 400004',
   canonical: '/contact',
   schema: {
     '@context': 'https://schema.org',

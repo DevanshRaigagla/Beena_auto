@@ -46,14 +46,13 @@ function injectSchema(schema) {
  * @param {Object} config
  * @param {string} config.title        – Full page <title>
  * @param {string} config.description  – Meta description (150-160 chars)
- * @param {string} config.keywords     – Comma-separated keyword string
  * @param {string} config.canonical    – Canonical URL path e.g. '/categories'
  * @param {Object} [config.schema]     – JSON-LD object (any Schema.org type)
  * @param {string} [config.ogImage]    – OG image URL (defaults to logo)
  * @param {boolean} [config.noindex]   – Set true for 404/private pages
  */
 export function useSEO(config) {
-  const { title, description, keywords, canonical, schema, ogImage, noindex = false } = config;
+  const { title, description, canonical, schema, ogImage, noindex = false } = config;
   const captureSeo = useContext(SeoContext);
 
   if (captureSeo) {
@@ -66,7 +65,6 @@ export function useSEO(config) {
 
     // Core meta
     setMeta('description', description);
-    setMeta('keywords', keywords);
 
     // Robots
     if (noindex) {
@@ -97,5 +95,5 @@ export function useSEO(config) {
 
     // JSON-LD Schema
     injectSchema(schema);
-  }, [title, description, keywords, canonical, schema, ogImage, noindex]);
+  }, [title, description, canonical, schema, ogImage, noindex]);
 }

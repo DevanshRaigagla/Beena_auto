@@ -45,7 +45,7 @@ const Policies = () => {
             <Truck size={24} className="text-primary mr-3" /> Shipping Information
           </h2>
           <p className="text-gray-600 leading-relaxed font-light">
-            Same-day dispatch is available across Mumbai for in-stock items ordered before 4:00 PM (Mon–Sat). Pan-India courier and transport shipping is available for workshops, garages, and individual car owners with tracking details shared via WhatsApp.
+            Dispatch timing depends on item availability and destination. Courier and transport options are confirmed when you request a quote.
           </p>
         </section>
 

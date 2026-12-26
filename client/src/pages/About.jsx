@@ -5,9 +5,7 @@ import { useSEO } from '../seo/useSEO';
 const ABOUT_SEO = {
   title: 'About Beena Auto Accessories | Genuine Honda Parts Supplier Since 1980 | Mumbai',
   description:
-    'Beena Auto Accessories is a trusted genuine Honda, BMW & Mercedes spare parts supplier in Mumbai since 1980. 46 years of experience, 50,000+ parts in catalog, authorized dealer support. Located at Lamington Road, Opera House.',
-  keywords:
-    'about Beena Auto Accessories, Honda parts dealer Mumbai, authorized Honda spare parts supplier India, genuine OEM auto parts dealer Mumbai, Honda parts shop Lamington Road, auto parts supplier Mumbai since 1980, 46 years auto parts experience Mumbai, Honda certified dealer Mumbai, wholesale Honda parts India, Honda City Amaze Civic parts dealer',
+    'Beena Auto Accessories supplies Honda, BMW and Mercedes-Benz spare parts from 428 Lamington Road, Opera House, Mumbai. Serving local car owners and workshops since 1980.',
   canonical: '/about',
   schema: {
     '@context': 'https://schema.org',
@@ -34,8 +32,7 @@ const ABOUT_SEO = {
         url: 'https://beena-auto.vercel.app/',
         logo: { '@type': 'ImageObject', url: 'https://beena-auto.vercel.app/logo.png' },
         foundingDate: '1980',
-        description: 'Premier distributor of 100% genuine Honda, BMW and Mercedes spare parts in Mumbai with over 46 years of experience.',
-        numberOfEmployees: { '@type': 'QuantitativeValue', value: 10 },
+        description: 'Supplier of genuine OEM and manufacturer-authorized replacement components for Honda, BMW and Mercedes-Benz vehicles in Mumbai.',
         address: {
           '@type': 'PostalAddress',
           streetAddress: '428, Lamington Rd, Opera House',
@@ -80,18 +77,18 @@ const About = () => {
           <div>
             <h2 className="text-3xl font-bold text-secondary mb-6">Our Story</h2>
             <p className="text-gray-600 mb-6 leading-relaxed">
-              Founded with a passion for automotive perfection, Beena Auto Accessories started as a small local supplier in the heart of the automotive district. Today, we stand as a premier distributor of genuine Honda spare parts.
+              Beena Auto Accessories has supplied vehicle spare parts from Mumbai's automotive district since 1980. Our team helps car owners and workshops find parts for Honda, BMW and Mercedes-Benz vehicles.
             </p>
             <p className="text-gray-600 mb-8 leading-relaxed">
-              We understand that your vehicle is more than just a machine; it's an investment and a reliable companion. That's why we committed ourselves to providing only 100% authentic components that meet the rigorous standards of Honda engineering.
+              Share your vehicle model, year and part reference so our team can confirm the part source and fitment before you request a quote.
             </p>
             <div className="grid grid-cols-2 gap-8">
               <div>
                 <p className="text-primary font-bold text-3xl mb-1">Since 1980</p>
               </div>
               <div>
-                <p className="text-primary font-bold text-3xl mb-1">50k+</p>
-                <p className="text-gray-500 text-sm">Parts in Catalog</p>
+                <p className="text-primary font-bold text-3xl mb-1">Parts</p>
+                <p className="text-gray-500 text-sm">Browse the catalog</p>
               </div>
             </div>
           </div>
@@ -144,7 +141,7 @@ const About = () => {
         <h2 className="text-3xl font-bold text-secondary mb-16 text-center">Business Strengths</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
           {[
-            { icon: <TrendingUp size={32} />, title: "Ready Stock", desc: "We maintain a massive inventory of fast-moving and critical components for all Honda models." },
+            { icon: <TrendingUp size={32} />, title: "Parts Catalog", desc: "Browse listed components and contact our team to confirm current stock and fitment for your vehicle." },
             { icon: <ShieldCheck size={32} />, title: "Technical Expertise", desc: "Our specialists help you identify the precise OEM number for your specific vehicle trim." },
             { icon: <Users size={32} />, title: "Fleet Solutions", desc: "Specialized support and priority fulfillment for fleet owners and large scale workshops." }
           ].map((strength, idx) => (

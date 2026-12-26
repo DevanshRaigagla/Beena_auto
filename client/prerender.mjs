@@ -43,7 +43,6 @@ function applySeoToHtml(template, appHtml, seo) {
   }
 
   out = replaceMeta(out, 'name', 'description', seo.description);
-  out = replaceMeta(out, 'name', 'keywords', seo.keywords);
 
   if (seo.noindex) {
     out = replaceMeta(out, 'name', 'robots', 'noindex, nofollow');
@@ -66,10 +65,15 @@ function applySeoToHtml(template, appHtml, seo) {
 
   if (seo.schema) {
     const jsonLd = JSON.stringify(seo.schema, null, 2).replace(/<\/script/gi, '<\\/script');
-    out = out.replace(
-      /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
-      `<script type="application/ld+json" data-page-schema="true">\n${jsonLd}\n    </script>`
-    );
+    const schemaScript = `<script type="application/ld+json" data-page-schema="true">\n${jsonLd}\n    </script>`;
+    const templateSchema = /<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/i;
+    out = templateSchema.test(out)
+      ? out.replace(templateSchema, schemaScript)
+      : out.replace('</head>', `  ${schemaScript}\n  </head>`);
+  } else {
+    // The HTML template's default store schema only describes the homepage.
+    // Do not copy it onto pages that have no page-specific structured data.
+    out = out.replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i, '');
   }
 
   return out;

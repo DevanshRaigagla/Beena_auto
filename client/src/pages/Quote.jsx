@@ -40,8 +40,8 @@ const QUOTE_FAQS = [
     a: 'Share your car model, year and VIN or chassis number via our inquiry form. Our specialists will identify the exact compatible part and confirm availability.',
   },
   {
-    q: 'Are the parts 100% genuine and original?',
-    a: 'Yes. All parts supplied by Beena Auto Accessories are 100% genuine OEM parts sourced directly from authorized Honda, BMW and Mercedes supply chains.',
+    q: 'What types of parts do you supply?',
+    a: 'We supply genuine OEM and manufacturer-authorized replacement components for Honda, BMW and Mercedes-Benz vehicles. The quote confirms the offered part source, reference and fitment.',
   },
   {
     q: 'What is the WhatsApp number for quick inquiry?',
@@ -49,7 +49,7 @@ const QUOTE_FAQS = [
   },
   {
     q: 'Do you supply Honda CVT belt and timing chain kits?',
-    a: 'Yes, we stock Honda CVT Drive Belt (BANDO HMMF), Timing Chain Kits, Timing Chain Tensioners and all related engine components for Honda City, Amaze, Jazz, CR-V and other models.',
+    a: 'Our catalog lists Honda CVT drive belts, timing chain kits and related engine components. Share your model year and vehicle details so we can confirm exact fitment and current availability.',
   },
   {
     q: 'What Honda models do you support?',
@@ -61,8 +61,6 @@ const QUOTE_SEO = {
   title: 'Request a Quote | Genuine Honda, BMW & Mercedes Parts Inquiry | Beena Auto Mumbai',
   description:
     'Request a price quote for genuine Honda, BMW or Mercedes spare parts. Share your car model, VIN or OEM number. Our experts will get you the exact part at the best price. WhatsApp: +91 8779732651.',
-  keywords:
-    'Honda parts price inquiry Mumbai, request Honda spare parts quote, Honda City parts price, Honda Amaze spare parts cost, genuine Honda parts quotation, BMW parts price inquiry Mumbai, Mercedes parts quote India, VIN based parts identification, OEM number parts search, Honda parts availability check, spare parts inquiry form Mumbai',
   canonical: '/quote',
   schema: {
     '@context': 'https://schema.org',

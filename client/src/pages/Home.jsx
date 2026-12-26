@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ShieldCheck, Award, Truck, Search, Building2, Star, ChevronDown, MapPin } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Award, Truck, Search, Building2, ChevronDown, MapPin } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import bgImage from '../Images/background.webp';
 import { useSEO } from '../seo/useSEO';
@@ -12,12 +12,12 @@ const HOME_FAQS = [
     a: 'Beena Auto Accessories supplies Honda spare parts at 428, Lamington Road, Opera House, Mumbai. Send your model, year and part name on WhatsApp at +91 8779732651 to check availability before visiting.',
   },
   {
-    q: 'Are all Honda, BMW & Mercedes spare parts at Beena Auto 100% genuine?',
-    a: 'Yes. Since 1980, Beena Auto Accessories supplies genuine OEM and manufacturer-authorized replacement components for Honda, BMW, and Mercedes-Benz vehicles.',
+    q: 'How can I check the source and fitment of a Honda, BMW or Mercedes-Benz part?',
+    a: 'Share your vehicle model, year and part reference. Beena Auto can confirm whether the item is genuine OEM or a manufacturer-authorized replacement and check fitment before you request a quote.',
   },
   {
     q: 'How fast is spare parts delivery in Mumbai and across India?',
-    a: 'In-stock items ordered before 4:00 PM (Mon–Sat) qualify for same-day Mumbai dispatch from our Lamington Road, Opera House store, with reliable pan-India courier shipping.',
+    a: 'Dispatch timing depends on stock and destination. Contact the team with the part and delivery PIN code to confirm dispatch and courier options.',
   },
   {
     q: 'Can you help find the exact part if I share my VIN or chassis number?',
@@ -25,7 +25,7 @@ const HOME_FAQS = [
   },
   {
     q: 'Do you supply Honda CVT drive belts, timing chains, and i-VTEC / i-DTEC parts?',
-    a: 'Yes, we stock Honda CVT Drive Belts (BANDO HMMF), Timing Chain Kits, Tensioners, clutch kits, brake pads, suspension arms, and cooling components for City, Amaze, Civic, Jazz, WR-V, CR-V, and Elevate.',
+    a: 'The catalog lists Honda CVT belts, timing chain kits, clutch kits, brake pads, suspension arms and cooling components. Contact us with your model, year and part details to confirm current availability and fitment.',
   },
   {
     q: 'Do you offer wholesale pricing for workshops, garages, and mechanics?',
@@ -36,9 +36,7 @@ const HOME_FAQS = [
 const HOME_SEO = {
   title: 'Beena Auto Accessories | Genuine Honda, BMW & Mercedes Spare Parts Mumbai',
   description:
-    'Buy 100% genuine Honda, BMW & Mercedes spare parts in Mumbai. Engine, brake, suspension, transmission & electrical parts for City, Amaze, Civic, CR-V, 3 Series, C-Class & more. 46 years of trust since 1980.',
-  keywords:
-    'genuine Honda spare parts Mumbai, Honda City parts, Honda Amaze parts, Honda Civic spare parts, Honda CR-V parts, Honda Jazz parts, Honda WR-V parts, Honda Elevate parts, Honda BR-V parts, Honda Accord parts, Honda i-VTEC engine parts, Honda i-DTEC diesel parts, BMW spare parts Mumbai, BMW 3 Series parts, BMW X5 parts, BMW 5 Series parts, BMW spare parts Opera House Mumbai, Mercedes spare parts Mumbai, Mercedes C-Class parts, Mercedes E-Class parts, Mercedes GLE parts, Mercedes spare parts Opera House Mumbai, engine parts, brake pads, brake disc, suspension parts, steering parts, transmission parts, oil filter, air filter, CVT belt, timing chain, spark plug, Beena Auto Accessories, auto parts shop Lamington Road Mumbai, 4 wheeler spare parts Lamington Road, car spare parts wholesale Mumbai, genuine OEM parts India',
+    'Find Honda, BMW and Mercedes-Benz engine, brake, suspension and electrical parts in Mumbai. Browse Honda City parts and brake pads, or visit Beena Auto at Lamington Road.',
   canonical: '/',
   schema: {
     '@context': 'https://schema.org',
@@ -48,12 +46,7 @@ const HOME_SEO = {
         '@id': 'https://beena-auto.vercel.app/#website',
         url: 'https://beena-auto.vercel.app/',
         name: 'Beena Auto Accessories',
-        description: '100% Genuine Honda, BMW & Mercedes spare parts supplier in Mumbai since 1980.',
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: { '@type': 'EntryPoint', urlTemplate: 'https://beena-auto.vercel.app/products?q={search_term_string}' },
-          'query-input': 'required name=search_term_string',
-        },
+        description: 'Honda, BMW and Mercedes-Benz spare parts supplier at Lamington Road, Mumbai since 1980.',
       },
       {
         '@type': 'WebPage',
@@ -70,7 +63,7 @@ const HOME_SEO = {
         url: 'https://beena-auto.vercel.app/',
         logo: 'https://beena-auto.vercel.app/logo.png',
         image: 'https://beena-auto.vercel.app/logo.png',
-        description: '100% genuine Honda, BMW & Mercedes spare parts supplier at Lamington Road, Opera House, Mumbai since 1980.',
+        description: 'Honda, BMW and Mercedes-Benz spare parts supplier at Lamington Road, Opera House, Mumbai since 1980.',
         telephone: '+918779732651',
         email: 'mjr6142@gmail.com',
         priceRange: '₹₹',
@@ -109,7 +102,6 @@ const HOME_SEO = {
             { '@type': 'OfferCatalog', name: 'Filters' },
           ],
         },
-        sameAs: [],
       },
       {
         '@type': 'SiteNavigationElement',
@@ -215,7 +207,7 @@ const Home = () => {
               </h1>
 
               <p className="text-sm sm:text-base text-gray-300 mb-6 leading-relaxed font-light max-w-xl">
-                100% authentic OEM spare parts stocked at 428 Lamington Road, Opera House — engineered for durability, exact fitment, and same-day Mumbai dispatch.
+                Browse Honda City brake pads, engine, suspension and electrical parts. Visit Beena Auto at 428 Lamington Road, Opera House, or share your vehicle details to confirm source and fitment.
               </p>
 
               {/* Quick Part / Keyword Search Bar */}
@@ -274,7 +266,7 @@ const Home = () => {
           <div className="max-w-7xl mx-auto border-t border-white/10 pt-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-white/85">
             <div className="flex items-center gap-2.5">
               <ShieldCheck size={18} className="text-[#e32636] shrink-0" aria-hidden="true" />
-              <span className="text-xs font-medium">100% Genuine OEM</span>
+              <span className="text-xs font-medium">OEM &amp; Authorized Replacement Parts</span>
             </div>
             <div className="flex items-center gap-2.5">
               <Award size={18} className="text-[#e32636] shrink-0" aria-hidden="true" />
@@ -286,7 +278,7 @@ const Home = () => {
             </div>
             <div className="flex items-center gap-2.5">
               <Truck size={18} className="text-[#e32636] shrink-0" aria-hidden="true" />
-              <span className="text-xs font-medium">Same-Day Dispatch</span>
+              <span className="text-xs font-medium">Mumbai &amp; Pan-India Dispatch</span>
             </div>
           </div>
         </div>
@@ -396,9 +388,9 @@ const Home = () => {
           <h2 className="sr-only">Why Choose Beena Auto Accessories</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
             {[
-              { icon: <ShieldCheck size={32} />, title: '100% Genuine OEM', desc: 'Authentic replacement parts for Honda, BMW & Mercedes vehicles sourced from trusted OEM channels.' },
+              { icon: <ShieldCheck size={32} />, title: 'OEM & Authorized Replacement Parts', desc: 'Ask our team to confirm the part source and fitment for your vehicle.' },
               { icon: <Award size={32} />, title: '46 Years Trust', desc: 'Serving car owners, workshops & garages since 1980 from 428 Lamington Road, Opera House, Mumbai.' },
-              { icon: <Truck size={32} />, title: 'Fast Mumbai & Pan-India Dispatch', desc: 'Same-day Mumbai dispatch for in-stock engine, brake, suspension & CVT components across India.' },
+              { icon: <Truck size={32} />, title: 'Mumbai & Pan-India Dispatch', desc: 'Dispatch timing and courier options are confirmed based on stock and destination.' },
             ].map((item, idx) => (
               <div key={idx} className="text-center p-8 rounded-2xl bg-gray-50 border border-gray-100">
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 text-primary mb-5">
@@ -420,7 +412,7 @@ const Home = () => {
                 Need Bulk or Trade Spare Parts Supply in Mumbai?
               </h2>
               <p className="text-gray-600 text-sm font-light leading-relaxed">
-                Partner with Beena Auto Accessories (Lamington Road, Opera House) for priority workshop pricing, VIN-verified sourcing, and same-day Mumbai dispatch on Honda, BMW, and Mercedes service kits.
+                Partner with Beena Auto Accessories at Lamington Road, Opera House for priority workshop pricing, sourcing support and vehicle fitment checks for Honda, BMW and Mercedes-Benz parts.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
@@ -446,12 +438,9 @@ const Home = () => {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
                 <div className="flex items-center gap-1 text-amber-500 mb-2">
-                  {[...Array(5)].map((_, idx) => (
-                    <Star key={idx} size={18} fill="currentColor" />
-                  ))}
                   <span className="ml-2 text-xs font-bold uppercase tracking-wider text-secondary">Trusted Since 1980</span>
                 </div>
-                <h2 className="text-2xl font-bold text-secondary mb-2">Rated by Mumbai Car Owners &amp; Garages</h2>
+                <h2 className="text-2xl font-bold text-secondary mb-2">Visit Beena Auto in Mumbai</h2>
                 <p className="text-gray-500 text-sm font-light flex items-center gap-2">
                   <MapPin size={16} className="text-primary shrink-0" />
                   428, Lamington Rd, Opera House, Mumbai, Maharashtra 400004 • Mon–Sat 10 AM – 8 PM

@@ -71,7 +71,7 @@ export function getAssistantReply(query, savedVehicle = null) {
   // 4. Delivery / Shipping / Dispatch / Pan India
   if (/\b(deliver|delivery|shipping|dispatch|courier|pan india|same day|how long)\b/.test(q)) {
     return {
-      text: 'In-stock items ordered before 4:00 PM (Mon–Sat) qualify for same-day Mumbai dispatch from Opera House. We also ship Pan-India via trusted express couriers.',
+      text: 'Dispatch timing depends on stock and destination. Contact the team with the part and delivery PIN code to confirm dispatch and courier options.',
       actions: [
         { label: 'Request Quote & Shipping', to: '/quote' },
         { label: 'Shipping Policy', to: '/policies#shipping' },
@@ -82,7 +82,7 @@ export function getAssistantReply(query, savedVehicle = null) {
   // 5. VIN / Chassis / RC photo / Compatibility unsure
   if (/\b(vin|chassis|rc|photo|picture|upload|compatible|compatibility|fitment|fit|genuine|original)\b/.test(q) && !/\b(brake|filter|spark|clutch|cvt|radiator|shock|alternator|pump|belt|chain|bumper|lamp|mirror|sensor|tie rod|bearing)\b/.test(q)) {
     return {
-      text: 'All parts at Beena Auto (Est. 1980) are 100% genuine OEM. Skip typing your 17-digit VIN — snap or upload a photo of your RC book or old part on our Quote page and our specialists will match the exact fitment.',
+      text: 'Beena Auto supplies genuine OEM and manufacturer-authorized replacement components. Ask the team to confirm the source and fitment for your vehicle. You can share your vehicle details or upload a part photo on the Quote page.',
       actions: [
         { label: 'Upload RC / Part Photo', to: '/quote' },
         { label: 'Share on WhatsApp', href: 'https://wa.me/918779732651?text=Hi%20Beena%20Auto%2C%20please%20verify%20part%20compatibility%20for%20my%20car.' },
