@@ -100,7 +100,8 @@ const Categories = () => {
                {/* Search Bar */}
                <div className="relative w-full md:w-64 lg:w-80">
                  <input 
-                   type="text" 
+                   type="search"
+                   aria-label="Search spare parts categories"
                    placeholder="Search categories..." 
                    className="w-full pl-11 pr-4 py-2 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-light shadow-sm text-sm"
                    value={searchTerm}
@@ -114,7 +115,9 @@ const Categories = () => {
                  {['All', 'Honda', 'BMW', 'Mercedes'].map(brand => (
                  <button
                    key={brand}
+                   type="button"
                    onClick={() => setSelectedBrand(brand)}
+                   aria-pressed={selectedBrand === brand}
                    className={`px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all ${
                      selectedBrand === brand 
                        ? 'bg-secondary text-white shadow-md' 

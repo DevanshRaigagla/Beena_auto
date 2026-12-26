@@ -7,11 +7,11 @@ import NotFound from './NotFound';
 
 const getMaskedOemPrefix = (oem = '') => {
   if (!oem) return 'OEM-';
-  const splitIdx = Math.max(4, Math.ceil(oem.length / 2));
-  return oem.slice(0, splitIdx);
+  const visibleLength = Math.max(4, Math.ceil(oem.length / 2));
+  return oem.slice(0, visibleLength);
 };
 
-const MOCK_PRODUCTS = {
+const PRODUCT_DETAILS = {
           '0': {
             name: 'Iridium Spark Plug Set (x4)',
             oemNumber: '12290-R48-H01',
@@ -925,12 +925,26 @@ const MOCK_PRODUCTS = {
 
 const ProductDetails = () => {
   const { id } = useParams();
+  const catalogProduct = useMemo(
+    () => ALL_PRODUCTS.find((item) => item.id === id) || null,
+    [id]
+  );
 
   const product = useMemo(
-    () => ALL_PRODUCTS.some((catalogProduct) => catalogProduct.id === id)
-      ? MOCK_PRODUCTS[id] || null
-      : null,
-    [id]
+    () => {
+      const details = PRODUCT_DETAILS[id];
+      if (!catalogProduct || !details) return null;
+
+      return {
+        ...details,
+        name: catalogProduct.name,
+        category: catalogProduct.category,
+        oemNumber: catalogProduct.oem,
+        imagePath: catalogProduct.img,
+        modelCompatibility: catalogProduct.cars.split(',').map((model) => model.trim()),
+      };
+    },
+    [catalogProduct, id]
   );
 
   const seoConfig = useMemo(() => {
@@ -986,7 +1000,16 @@ const ProductDetails = () => {
   return (
     <div className="bg-white pb-20 pt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Link to="/categories" className="inline-flex items-center text-gray-500 hover:text-primary mb-8 font-light italic">
+        <nav aria-label="Breadcrumb" className="mb-6">
+          <ol className="flex flex-wrap items-center gap-2 text-sm text-gray-500">
+            <li><Link className="hover:text-primary underline underline-offset-2" to="/">Home</Link></li>
+            <li aria-hidden="true">/</li>
+            <li><Link className="hover:text-primary underline underline-offset-2" to="/products">Parts catalog</Link></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-secondary">{product.name}</li>
+          </ol>
+        </nav>
+        <Link to="/products" className="inline-flex items-center text-gray-500 hover:text-primary mb-8 font-light italic">
           <ArrowLeft size={16} className="mr-2" /> Back to Catalog
         </Link>
 
@@ -994,7 +1017,7 @@ const ProductDetails = () => {
           {/* Images */}
           <div className="space-y-6">
             <div className="bg-gray-50 rounded-3xl overflow-hidden aspect-square border border-gray-100 flex items-center justify-center p-12">
-               <img src={product.imagePath} alt={product.name} className="max-w-full max-h-full object-contain rounded-2xl shadow-xl" />
+               <img src={product.imagePath} alt={product.name} fetchPriority="high" decoding="async" className="max-w-full max-h-full object-contain rounded-2xl shadow-xl" />
             </div>
           </div>
 

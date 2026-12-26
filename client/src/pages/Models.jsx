@@ -93,7 +93,9 @@ const Models = () => {
               {['All', 'Honda', 'BMW', 'Mercedes'].map(brand => (
                 <button
                   key={brand}
+                  type="button"
                   onClick={() => setSelectedBrand(brand)}
+                  aria-pressed={selectedBrand === brand}
                   className={`px-6 py-2.5 rounded-full text-sm font-bold uppercase tracking-widest transition-all ${
                     selectedBrand === brand 
                       ? 'bg-secondary text-white shadow-lg' 
@@ -123,6 +125,9 @@ const Models = () => {
                    <img 
                       src={model.img} 
                       alt={model.name} 
+                      width="640"
+                      height="420"
+                      decoding="async"
                       className={`w-full h-full group-hover:scale-105 transition-transform duration-700 ${model.brand === 'Honda' ? 'object-contain drop-shadow-lg' : 'object-cover'}`}
                    />
                    <span className="absolute top-4 right-4 bg-white text-[9px] font-bold uppercase tracking-widest text-gray-500 px-2.5 py-1 rounded-full border border-gray-200 shadow-sm">

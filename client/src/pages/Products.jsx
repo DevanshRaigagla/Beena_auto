@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { useSearchParams, useParams, Link } from 'react-router-dom';
 import { Search, Car, X } from 'lucide-react';
 import { useSEO } from '../seo/useSEO';
+import NotFound from './NotFound';
 import { CATEGORIES, CATEGORY_BY_SLUG } from '../data/categories';
 import VehicleSelectorBar from '../components/VehicleSelectorBar';
 import {
@@ -35,6 +36,15 @@ const Products = () => {
   }, [activeCategory, normalizedSlug]);
 
   const seoConfig = useMemo(() => {
+    if (categorySlug && !activeCategory) {
+      return {
+        title: 'Category Not Found | Beena Auto Accessories',
+        description: 'This spare parts category is not listed in the Beena Auto Accessories catalog.',
+        canonical: `/spare-parts/${categorySlug}`,
+        noindex: true,
+      };
+    }
+
     const canonicalPath = activeCategory ? `/spare-parts/${activeCategory.slug}` : '/products';
     const pageUrl = `https://beena-auto.vercel.app${canonicalPath}`;
     const listProducts = activeCategory ? categoryProducts : ALL_PRODUCTS.slice(0, 20);
@@ -149,10 +159,25 @@ const Products = () => {
     return filtered;
   }, [categoryProducts, savedVehicle, searchTerm, selectedBrand]);
 
+  if (categorySlug && !activeCategory) return <NotFound />;
+
   return (
     <div className="bg-gray-50 min-h-screen pt-20">
       <section className="bg-white py-16 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+           <nav aria-label="Breadcrumb" className="mb-6">
+             <ol className="flex flex-wrap justify-center items-center gap-2 text-sm text-gray-500">
+               <li><Link className="hover:text-primary underline underline-offset-2" to="/">Home</Link></li>
+               <li aria-hidden="true">/</li>
+               {activeCategory ? (
+                 <>
+                   <li><Link className="hover:text-primary underline underline-offset-2" to="/products">Parts catalog</Link></li>
+                   <li aria-hidden="true">/</li>
+                   <li aria-current="page" className="text-secondary">{activeCategory.name}</li>
+                 </>
+               ) : <li aria-current="page" className="text-secondary">Parts catalog</li>}
+             </ol>
+           </nav>
            <h1 className="text-4xl md:text-5xl font-extrabold text-secondary mb-4 italic">
              {activeCategory
                ? activeCategory.h1
@@ -172,7 +197,9 @@ const Products = () => {
              {['All', 'Honda', 'BMW', 'Mercedes'].map(brand => (
                <button
                  key={brand}
+                type="button"
                  onClick={() => setSelectedBrand(brand)}
+                aria-pressed={selectedBrand === brand}
                  className={`px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all ${
                    selectedBrand === brand 
                      ? 'bg-secondary text-white shadow-md' 
@@ -246,7 +273,8 @@ const Products = () => {
         <div className="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
           <div className="relative w-full md:w-1/2">
              <input 
-               type="text" 
+               type="search"
+               aria-label="Search spare parts by name"
                placeholder="Search by part name..." 
                className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-light"
                value={searchTerm}
@@ -254,7 +282,7 @@ const Products = () => {
              />
              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
           </div>
-          <div className="text-gray-500 text-sm font-bold uppercase tracking-widest">
+          <div aria-live="polite" className="text-gray-500 text-sm font-bold uppercase tracking-widest">
              {filteredProducts.length} Parts Found
           </div>
         </div>
@@ -263,7 +291,7 @@ const Products = () => {
            {filteredProducts.map((part) => (
               <div key={part.id} className="bg-white rounded-3xl overflow-hidden border border-gray-100 hover:shadow-2xl transition-all group flex flex-col">
                  <div className="h-48 bg-gray-50 flex items-center justify-center p-6 relative">
-                    <img src={part.img} alt={part.name} loading="lazy" className="max-w-full max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500" />
+                    <img src={part.img} alt={part.name} loading="lazy" decoding="async" className="max-w-full max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500" />
                  </div>
                  <div className="p-6 flex flex-col flex-grow">
                     <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-1">{part.category}</p>

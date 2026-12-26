@@ -1,8 +1,9 @@
 import { useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Search, ArrowRight, ArrowLeft, MessageCircle, ChevronDown } from 'lucide-react';
+import { Search, ArrowRight, MessageCircle, ChevronDown } from 'lucide-react';
 import { ALL_PRODUCTS } from '../data/products';
 import { useSEO } from '../seo/useSEO';
+import NotFound from './NotFound';
 
 const MODELS_DATA = {
   'honda-city':    { name: 'Honda City',    yearRange: '1998 - 2024', img: '/images/honda-city-gen.png'    },
@@ -51,22 +52,17 @@ const ModelDetail = () => {
   const [searchTerm, setSearchTerm] = useState('');
 
   const model = useMemo(
-    () =>
-      MODELS_DATA[modelId] || {
-        name: modelId.toUpperCase(),
-        yearRange: 'All Models',
-        img: 'https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=1200&q=80',
-      },
+    () => MODELS_DATA[modelId] || null,
     [modelId]
   );
 
   const compatibleProducts = useMemo(
-    () => getCompatibleProducts(model.name),
+    () => model ? getCompatibleProducts(model.name) : [],
     [model]
   );
 
   const modelFaqs = useMemo(
-    () => [
+    () => model ? [
       {
         q: `How much do ${model.name} spare parts cost?`,
         a: `Prices depend on the specific part and vehicle variant. Request a quote with your ${model.name} model year, fuel type, transmission, part name and quantity. Add a delivery PIN code for shipping costs.`,
@@ -87,11 +83,20 @@ const ModelDetail = () => {
         q: `Do workshops get bulk rates on ${model.name} parts?`,
         a: `Yes. Garages and workshops ordering ${model.name} maintenance kits or multiple assemblies receive dedicated B2B trade quotes.`,
       },
-    ],
-    [model.name, model.yearRange]
+    ] : [],
+    [model]
   );
 
   const seoConfig = useMemo(() => {
+    if (!model) {
+      return {
+        title: 'Vehicle Model Not Found | Beena Auto Accessories',
+        description: 'This vehicle model is not listed in the Beena Auto Accessories catalog.',
+        canonical: `/models/${modelId}`,
+        noindex: true,
+      };
+    }
+
     const ogImage = model.img.startsWith('http')
       ? model.img
       : `https://beena-auto.vercel.app${model.img}`;
@@ -147,6 +152,8 @@ const ModelDetail = () => {
 
   useSEO(seoConfig);
 
+  if (!model) return <NotFound />;
+
   const displayedProducts = compatibleProducts.filter(p => 
     p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     p.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -156,13 +163,19 @@ const ModelDetail = () => {
   return (
     <div className="bg-white min-h-screen pt-20">
       {/* Hero */}
-      <section className="relative h-[60vh] overflow-hidden flex items-end bg-white">
-         <img src={model.img} alt={model.name} className="absolute inset-0 w-full h-full object-cover object-center" />
+      <section className="relative min-h-[24rem] h-[60vh] overflow-hidden flex items-end bg-white">
+         <img src={model.img} alt={`${model.name} parts catalog`} fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover object-center" />
          <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/40 to-transparent"></div>
          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 text-white">
-            <Link to="/models" className="inline-flex items-center text-gray-400 hover:text-white mb-6 text-xs uppercase tracking-widest transition-colors font-bold">
-               <ArrowLeft size={14} className="mr-2" /> Back to Models
-            </Link>
+            <nav aria-label="Breadcrumb" className="mb-6">
+              <ol className="flex flex-wrap items-center gap-2 text-xs text-white/80">
+                <li><Link className="hover:text-white underline underline-offset-2" to="/">Home</Link></li>
+                <li aria-hidden="true">/</li>
+                <li><Link className="hover:text-white underline underline-offset-2" to="/models">Car models</Link></li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-white">{model.name}</li>
+              </ol>
+            </nav>
             <h1 className="text-6xl font-extrabold italic uppercase tracking-tighter mb-2">{model.name}</h1>
             <p className="text-primary font-bold tracking-[0.3em] uppercase text-sm">Ecosystem & Components • {model.yearRange}</p>
          </div>
@@ -174,7 +187,8 @@ const ModelDetail = () => {
             <h2 className="text-2xl font-bold text-secondary italic">Find Precise Parts for {model.name}</h2>
             <div className="relative max-w-md w-full">
                <input 
-                 type="text" 
+                 type="search"
+                 aria-label={`Search parts for ${model.name}`}
                  placeholder={`Search ${model.name} parts...`} 
                  className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-light"
                  value={searchTerm}

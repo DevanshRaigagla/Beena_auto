@@ -6,6 +6,7 @@ const NotFound = () => {
   useSEO({
     title: '404 – Page Not Found | Beena Auto Accessories',
     description: 'The requested page or auto spare part could not be found in our catalog.',
+    canonical: '/404',
     noindex: true,
   });
 

@@ -24,11 +24,16 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
+
   // On home: transparent until scrolled; on all other pages: always solid white
   const solidBg = !isHome || scrolled;
 
   return (
     <nav
+      aria-label="Primary navigation"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${
         solidBg
           ? 'bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm'
@@ -74,6 +79,7 @@ const Navbar = () => {
                 <Link
                   key={to}
                   to={to}
+                  aria-current={active ? 'page' : undefined}
                   className={`text-sm font-medium transition-colors relative group ${
                     solidBg
                       ? active ? 'text-primary' : 'text-gray-600 hover:text-primary'
@@ -117,9 +123,12 @@ const Navbar = () => {
               <Phone size={22} aria-hidden="true" />
             </a>
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
               className={`transition-colors ${solidBg ? 'text-gray-700' : 'text-white'}`}
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
+              aria-controls="mobile-primary-navigation"
             >
               {isOpen ? <X size={26} /> : <Menu size={26} />}
             </button>
@@ -129,13 +138,14 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {isOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 shadow-xl animate-fade-up">
+        <div id="mobile-primary-navigation" className="md:hidden bg-white border-t border-gray-100 shadow-xl animate-fade-up">
           <div className="px-4 py-2">
             {NAV_LINKS.map(({ to, label }) => (
               <Link
                 key={to}
                 to={to}
                 onClick={() => setIsOpen(false)}
+                aria-current={location.pathname === to ? 'page' : undefined}
                 className={`flex items-center justify-between px-4 py-4 text-sm font-medium border-b border-gray-50 last:border-0 transition-colors ${
                   location.pathname === to ? 'text-primary' : 'text-gray-700 hover:text-primary'
                 }`}
