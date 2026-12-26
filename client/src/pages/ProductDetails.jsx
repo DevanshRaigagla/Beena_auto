@@ -958,12 +958,13 @@ const ProductDetails = () => {
     }
 
     const brand = (product.modelCompatibility?.[0] || 'Honda').split(' ')[0];
+    const fitmentSummary = product.modelCompatibility.slice(0, 2).join(' and ');
     const imageUrl = product.imagePath?.startsWith('http')
       ? product.imagePath
       : `https://beena-auto.vercel.app${product.imagePath}`;
     return {
       title: `${product.name} | ${product.category} | Beena Auto Mumbai`,
-      description: `${product.description} Compatible with ${product.modelCompatibility.join(', ')}. Genuine ${brand} replacement part available at Beena Auto Accessories, Lamington Road, Mumbai.`,
+      description: `Find ${product.name} for ${fitmentSummary}. Ask Beena Auto Accessories in Mumbai to confirm exact fitment, price and availability.`,
       keywords: `${product.name}, ${product.category}, ${product.modelCompatibility.join(', ')}, genuine ${brand} spare parts Mumbai, ${brand} ${product.name} price Mumbai, Beena Auto Accessories`,
       canonical: `/products/${id}`,
       ogImage: imageUrl,
